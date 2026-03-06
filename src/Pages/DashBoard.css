@@ -1,0 +1,220 @@
+ .navbar {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 15px 30px;
+   background: #fff;
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+   height: 29px;
+   /* width: 100%; */
+ }
+
+ .main-content {
+   width: 100%;
+   display: flex;
+   flex-direction: column;
+ }
+
+ /* LEFT */
+ .nav-left {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+ }
+
+ .logo {
+   width: 70px;
+   height: auto;
+   margin-bottom: 0%;
+   margin-top: 23px;
+ }
+
+ .university-name {
+   font-size: 20px;
+   font-weight: bold;
+ }
+
+ /* RIGHT */
+ .nav-right {
+   display: flex;
+   align-items: center;
+   gap: 15px;
+ }
+
+ .icon-btn {
+   background: transparent;
+   border: none;
+   cursor: pointer;
+   padding: 6px;
+   display: flex;
+   align-items: center;
+ }
+
+ body.dark .icon-btn {
+   color: white;
+   border-radius: 6px;
+ }
+
+ .logOut {
+   background: red;
+   color: white;
+   border: none;
+   cursor: pointer;
+   padding: 10px;
+   font-size: medium;
+   font-weight: bold;
+ }
+
+ .logOut:hover {
+   background: rgb(129, 31, 31);
+   color: white;
+ }
+
+ /* footer styling */
+ .footer {
+   padding: 3px;
+   background: #dbd8d8;
+   text-align: center;
+   margin-bottom: 0%;
+   font-size: small;
+ }
+
+ body.dark footer {
+   background: #2c2c3f;
+ }
+
+ body.dark footer p {
+   color: white;
+ }
+
+ /* toggle styling */
+ body.dark {
+   background-color: #1e1e2f;
+   color: white;
+ }
+
+ body.dark .navbar {
+   background-color: #1e1e2f;
+ }
+
+
+ /* hero section */
+ .hero-section {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   height: 300px;
+   background: #f4f6fb;
+   padding: 0px;
+   /* border-radius: 10px; */
+   overflow: hidden;
+   position: relative;
+ }
+
+ /* LEFT TEXT */
+ .hero-left {
+   max-width: 50%;
+   z-index: 2;
+   padding-left: 40px;
+ }
+
+ .hero-left h1 {
+   font-size: 28px;
+   margin-bottom: 10px;
+   color: #1e3a8a;
+ }
+
+ .hero-left h3 {
+   font-size: 20px;
+   margin-bottom: 10px;
+   color: #2563eb;
+ }
+
+ .hero-left p {
+   font-size: 14px;
+   color: #444;
+ }
+
+ /* now added */
+ body.dark .hero-section {
+   background: #2c2c3f;
+ }
+
+ body.dark h1,
+ body.dark h3,
+ body.dark p {
+   color: white;
+ }
+
+ /* RIGHT IMAGE */
+ .hero-right {
+   width: 70%;
+   height: 100%;
+   background-image: url("../assets/Aboutbg.jpg");
+   background-size: cover;
+   background-position: center;
+   position: relative;
+ }
+
+ .hero-right::before {
+   content: "";
+   position: absolute;
+   inset: 0;
+   background: linear-gradient(to left,
+       rgba(255, 255, 255, 0) 0%,
+       rgba(255, 255, 255, 0.1) 60%,
+       #f4f6fb 100%);
+ }
+
+ /* hero cart */
+ .stat-card {
+   display: flex;
+   align-items: center;
+   justify-content: space-around;
+   gap: 5px;
+   background: white;
+   padding: 20px;
+   margin: 2px;
+   border-radius: 15px;
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+   width: 200px;
+ }
+
+ .icon-box {
+   width: 45px;
+   height: 45px;
+   border-radius: 12px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+ }
+
+ .stat-content h2 {
+   margin: 0;
+   font-size: 20px;
+ }
+
+ .stat-title {
+   margin: 3px 0;
+   font-size: 14px;
+   font-weight: 600;
+ }
+
+ .stat-subtitle {
+   font-size: 12px;
+   color: gray;
+ }
+
+ .stat-card-container {
+   margin-left: 20px;
+ }
+
+ body.dark .stat-card {
+   background-color: #2c2c3f;
+ }
+
+ body.dark .stat-content h2,
+ body.dark .stat-title,
+ body.dark .stat-subtitle {
+   color: white;
+ }
