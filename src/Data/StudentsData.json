@@ -1,0 +1,132 @@
+{
+  "students":[
+    {"studentId":"S001","name":"Ayesha Khan","email":"ayesha1@uni.edu","semester":1},
+    {"studentId":"S002","name":"Fatima Ali","email":"fatima2@uni.edu","semester":1},
+    {"studentId":"S003","name":"Hina Ahmed","email":"hina3@uni.edu","semester":1},
+    {"studentId":"S004","name":"Mariam Asif","email":"mariam4@uni.edu","semester":1},
+    {"studentId":"S005","name":"Sara Noor","email":"sara5@uni.edu","semester":1},
+    {"studentId":"S006","name":"Iqra Malik","email":"iqra6@uni.edu","semester":1},
+    {"studentId":"S007","name":"Laiba Shah","email":"laiba7@uni.edu","semester":1},
+
+    {"studentId":"S008","name":"Zainab Raza","email":"zainab8@uni.edu","semester":2},
+    {"studentId":"S009","name":"Komal Tariq","email":"komal9@uni.edu","semester":2},
+    {"studentId":"S010","name":"Mahnoor Khalid","email":"mahnoor10@uni.edu","semester":2},
+    {"studentId":"S011","name":"Aliza Sheikh","email":"aliza11@uni.edu","semester":2},
+    {"studentId":"S012","name":"Areeba Saeed","email":"areeba12@uni.edu","semester":2},
+    {"studentId":"S013","name":"Hafsa Qureshi","email":"hafsa13@uni.edu","semester":2},
+    {"studentId":"S014","name":"Sadia Hassan","email":"sadia14@uni.edu","semester":2},
+
+    {"studentId":"S015","name":"Noor Batool","email":"noor15@uni.edu","semester":3},
+    {"studentId":"S016","name":"Amna Saleem","email":"amna16@uni.edu","semester":3},
+    {"studentId":"S017","name":"Rabia Khan","email":"rabia17@uni.edu","semester":3},
+    {"studentId":"S018","name":"Iqra Javed","email":"iqra18@uni.edu","semester":3},
+    {"studentId":"S019","name":"Sidra Yousaf","email":"sidra19@uni.edu","semester":3},
+    {"studentId":"S020","name":"Saba Ahmed","email":"saba20@uni.edu","semester":3},
+    {"studentId":"S021","name":"Ayesha Tariq","email":"ayesha21@uni.edu","semester":3},
+
+    {"studentId":"S022","name":"Mehwish Ali","email":"mehwish22@uni.edu","semester":4},
+    {"studentId":"S023","name":"Nimra Iqbal","email":"nimra23@uni.edu","semester":4},
+    {"studentId":"S024","name":"Kiran Rauf","email":"kiran24@uni.edu","semester":4},
+    {"studentId":"S025","name":"Zoya Ashraf","email":"zoya25@uni.edu","semester":4},
+    {"studentId":"S026","name":"Huda Tariq","email":"huda26@uni.edu","semester":4},
+    {"studentId":"S027","name":"Sania Malik","email":"sania27@uni.edu","semester":4},
+    {"studentId":"S028","name":"Bushra Zahid","email":"bushra28@uni.edu","semester":4},
+
+    {"studentId":"S029","name":"Ayesha Rehman","email":"ayesha29@uni.edu","semester":5},
+    {"studentId":"S030","name":"Laiba Imran","email":"laiba30@uni.edu","semester":5},
+    {"studentId":"S031","name":"Mahnoor Tariq","email":"mahnoor31@uni.edu","semester":5},
+    {"studentId":"S032","name":"Sidra Fatima","email":"sidra32@uni.edu","semester":5},
+    {"studentId":"S033","name":"Sana Ali","email":"sana33@uni.edu","semester":5},
+    {"studentId":"S034","name":"Zainab Tariq","email":"zainab34@uni.edu","semester":5},
+    {"studentId":"S035","name":"Hiba Khan","email":"hiba35@uni.edu","semester":5},
+
+    {"studentId":"S036","name":"Amna Ashfaq","email":"amna36@uni.edu","semester":6},
+    {"studentId":"S037","name":"Rabia Tariq","email":"rabia37@uni.edu","semester":6},
+    {"studentId":"S038","name":"Noor Ahmed","email":"noor38@uni.edu","semester":6},
+    {"studentId":"S039","name":"Areeba Malik","email":"areeba39@uni.edu","semester":6},
+    {"studentId":"S040","name":"Maha Khalid","email":"maha40@uni.edu","semester":6},
+    {"studentId":"S041","name":"Kiran Shah","email":"kiran41@uni.edu","semester":6},
+    {"studentId":"S042","name":"Iqra Raza","email":"iqra42@uni.edu","semester":6},
+
+    {"studentId":"S043","name":"Sadia Tariq","email":"sadia43@uni.edu","semester":7},
+    {"studentId":"S044","name":"Fatima Noor","email":"fatima44@uni.edu","semester":7},
+    {"studentId":"S045","name":"Alina Ahmed","email":"alina45@uni.edu","semester":7},
+    {"studentId":"S046","name":"Mahnoor Iqbal","email":"mahnoor46@uni.edu","semester":7},
+    {"studentId":"S047","name":"Hira Khan","email":"hira47@uni.edu","semester":7},
+    {"studentId":"S048","name":"Sana Malik","email":"sana48@uni.edu","semester":7},
+    {"studentId":"S049","name":"Laiba Fatima","email":"laiba49@uni.edu","semester":7},
+
+    {"studentId":"S050","name":"Zoya Tariq","email":"zoya50@uni.edu","semester":8},
+    {"studentId":"S051","name":"Noor Malik","email":"noor51@uni.edu","semester":8},
+    {"studentId":"S052","name":"Saba Khan","email":"saba52@uni.edu","semester":8},
+    {"studentId":"S053","name":"Ayesha Raza","email":"ayesha53@uni.edu","semester":8},
+    {"studentId":"S054","name":"Sidra Malik","email":"sidra54@uni.edu","semester":8},
+    {"studentId":"S055","name":"Huda Ahmed","email":"huda55@uni.edu","semester":8},
+    {"studentId":"S056","name":"Areeba Tariq","email":"areeba56@uni.edu","semester":8},
+    {"studentId":"S057","name":"Nimra Fatima","email":"nimra57@uni.edu","semester":8},
+    {"studentId":"S058","name":"Maha Raza","email":"maha58@uni.edu","semester":8},
+    {"studentId":"S059","name":"Kiran Ahmed","email":"kiran59@uni.edu","semester":8},
+    {"studentId":"S060","name":"Zainab Malik","email":"zainab60@uni.edu","semester":8}
+  ],
+
+  "teachers":[
+    {"teacherId":"T01","name":"Dr Ahmed","subjects":["Programming Fundamentals","Data Structures","Algorithms"]},
+    {"teacherId":"T02","name":"Dr Sara","subjects":["Database Systems","Advanced DBMS"]},
+    {"teacherId":"T03","name":"Dr Ali","subjects":["Operating Systems","Computer Networks"]},
+    {"teacherId":"T04","name":"Dr Hina","subjects":["Artificial Intelligence","Machine Learning"]},
+    {"teacherId":"T05","name":"Dr Kamran","subjects":["Software Engineering","Software Testing"]},
+    {"teacherId":"T06","name":"Dr Bilal","subjects":["Web Technologies","Mobile App Development"]},
+    {"teacherId":"T07","name":"Dr Ayesha","subjects":["Computer Graphics","Digital Image Processing"]},
+    {"teacherId":"T08","name":"Dr Farah","subjects":["Compiler Construction","Theory of Automata"]}
+  ],
+
+ "courses": [
+  {"courseId":"C101","name":"Programming Fundamentals","semester":1,"teacherId":"T01","creditHours":3},
+  {"courseId":"C102","name":"Digital Logic Design","semester":1,"teacherId":"T01","creditHours":3},
+  {"courseId":"C103","name":"Functional English","semester":1,"teacherId":"T05","creditHours":2},
+  {"courseId":"C104","name":"ICT Applications","semester":1,"teacherId":"T06","creditHours":2},
+  {"courseId":"C105","name":"Islamic Studies","semester":1,"teacherId":"T05","creditHours":2},
+
+  {"courseId":"C201","name":"Object Oriented Programming","semester":2,"teacherId":"T01","creditHours":3},
+  {"courseId":"C202","name":"Computer Organization","semester":2,"teacherId":"T03","creditHours":3},
+  {"courseId":"C203","name":"Computer Networks","semester":2,"teacherId":"T03","creditHours":3},
+  {"courseId":"C204","name":"Expository Writing","semester":2,"teacherId":"T05","creditHours":2},
+  {"courseId":"C205","name":"Discrete Structures","semester":2,"teacherId":"T01","creditHours":3},
+
+  {"courseId":"C301","name":"Data Structures","semester":3,"teacherId":"T01","creditHours":3},
+  {"courseId":"C302","name":"Artificial Intelligence","semester":3,"teacherId":"T04","creditHours":3},
+  {"courseId":"C303","name":"Software Engineering","semester":3,"teacherId":"T05","creditHours":3},
+  {"courseId":"C304","name":"Applied Physics","semester":3,"teacherId":"T07","creditHours":2},
+  {"courseId":"C305","name":"Calculus","semester":3,"teacherId":"T08","creditHours":3},
+
+  {"courseId":"C401","name":"Analysis of Algorithms","semester":4,"teacherId":"T01","creditHours":3},
+  {"courseId":"C402","name":"Database Systems","semester":4,"teacherId":"T02","creditHours":3},
+  {"courseId":"C403","name":"Operating Systems","semester":4,"teacherId":"T03","creditHours":3},
+  {"courseId":"C404","name":"Entrepreneurship","semester":4,"teacherId":"T05","creditHours":2},
+  {"courseId":"C405","name":"Arts & Humanities","semester":4,"teacherId":"T05","creditHours":2},
+
+  {"courseId":"C501","name":"Computer Architecture","semester":5,"teacherId":"T03","creditHours":3},
+  {"courseId":"C502","name":"Advanced DBMS","semester":5,"teacherId":"T02","creditHours":3},
+  {"courseId":"C503","name":"Computer Graphics","semester":5,"teacherId":"T07","creditHours":3},
+  {"courseId":"C504","name":"Information Security","semester":5,"teacherId":"T06","creditHours":3},
+  {"courseId":"C505","name":"Multivariable Calculus","semester":5,"teacherId":"T08","creditHours":3},
+
+  {"courseId":"C601","name":"Theory of Automata","semester":6,"teacherId":"T08","creditHours":3},
+  {"courseId":"C602","name":"Object Oriented Analysis","semester":6,"teacherId":"T05","creditHours":3},
+  {"courseId":"C603","name":"Digital Image Processing","semester":6,"teacherId":"T07","creditHours":3},
+  {"courseId":"C604","name":"Web Technologies","semester":6,"teacherId":"T06","creditHours":3},
+  {"courseId":"C605","name":"Probability & Statistics","semester":6,"teacherId":"T08","creditHours":3},
+
+  {"courseId":"C701","name":"Compiler Construction","semester":7,"teacherId":"T08","creditHours":3},
+  {"courseId":"C702","name":"Parallel Computing","semester":7,"teacherId":"T03","creditHours":3},
+  {"courseId":"C703","name":"Mobile App Development","semester":7,"teacherId":"T06","creditHours":3},
+  {"courseId":"C704","name":"Linear Algebra","semester":7,"teacherId":"T08","creditHours":3},
+  {"courseId":"C705","name":"Internship","semester":7,"teacherId":"T05","creditHours":3},
+
+  {"courseId":"C801","name":"Software Testing","semester":8,"teacherId":"T05","creditHours":3},
+  {"courseId":"C802","name":"Visual Programming","semester":8,"teacherId":"T06","creditHours":3},
+  {"courseId":"C803","name":"Introduction to Marketing","semester":8,"teacherId":"T05","creditHours":2},
+  {"courseId":"C804","name":"Final Year Project I","semester":8,"teacherId":"T04","creditHours":3},
+  {"courseId":"C805","name":"Final Year Project II","semester":8,"teacherId":"T04","creditHours":3}
+]
+}

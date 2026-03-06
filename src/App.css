@@ -1,0 +1,84 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+}
+
+
+
+
+                       /* dashboard */
+.dashboard-container {
+  display: flex;
+  height: auto;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 310px;
+  background: linear-gradient(200deg, #1e3c72, #2a5298);
+  color: white;
+  padding: 20px;
+}
+body.dark .sidebar{
+  background-color: linear-gradient(200deg, #1e1e2f, #2c2c3f);
+  color: white;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  padding: 8px;
+  margin-bottom: 8px;
+  font-size: small;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.sidebar li .icon {
+  margin-right: 10px;
+}
+
+.sidebar li:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar li.active {
+  background-color: #4e8cff;
+}
+.contact-btn {
+  padding: 8px 14px;
+  border: none;
+  background: #1e3c72;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.contact-btn:hover {
+  background: #2c2c3f;
+}
+
+body.dark .auth-card {
+  background-color: #2c2c3f;
+}
+body.dark .form input {
+  background: transparent;
+  color: #ffffff;
+  border-color: #4b5563;
+}
+
+body.dark .form input::placeholder {
+  color: #cbd5e1;
+}
