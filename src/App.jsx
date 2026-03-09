@@ -4,15 +4,18 @@ import Dashboard from "./Pages/DashBoard";
 import "./App.css";
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-
+  // const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [auth, setAuth] = useState({
+  isAuthenticated: false,
+  userData: null
+});
   return (
     <>
-      {isLoggedIn ? (
-        <Dashboard />
-      ) : (
-        <AuthPage onAuth={setIsLoggedIn} />
-      )}
+      {auth.isAuthenticated ? (
+   <Dashboard user={auth.userData} />
+) : (
+   <AuthPage onAuth={setAuth} />
+)}
     </>
   );
 }

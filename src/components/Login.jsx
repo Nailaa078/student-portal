@@ -1,12 +1,29 @@
 import { useState } from "react";
+import StudentsData from "../Data/StudentsData.json";
+
 function LoginForm({ onAuth }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    const student = StudentsData.students.find(
+      (s) => s.email.toLowerCase() === email.toLowerCase()
+    );
+
+    if (!student) {
+      alert("Student not found. Please check your email.");
+      return;
+    }
+
     alert("Login Submitted");
-    onAuth(true);
+
+    onAuth({
+      isAuthenticated: true,
+      userData: student,
+    });
+
     setEmail("");
     setPassword("");
   };

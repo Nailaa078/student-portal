@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   LayoutDashboard,
   BookOpen,
@@ -7,10 +6,9 @@ import {
   BarChart3,
   User,
   Info
-} from "lucide-react";  
+} from "lucide-react";
 
-function Sidebar() {
-  const [active, setActive] = useState("Dashboard");
+function Sidebar({ active, setActive }) {
 const menuItems = [
     {name: "Dashboard", icon: LayoutDashboard},
     {name: "Courses", icon: BookOpen},

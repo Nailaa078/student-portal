@@ -24,7 +24,12 @@ function RegisterForm({ onAuth }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     alert("Register Submitted");
-      onAuth(true);
+      
+    onAuth({
+    isAuthenticated: true,
+    userData: formData
+  });
+  
     setFormData({
       fullName: "",
       rollNo: "",
