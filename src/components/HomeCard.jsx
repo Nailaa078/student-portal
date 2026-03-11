@@ -9,7 +9,7 @@ function HomeCard({ icon: Icon, value, title, subtitle, bgColor, iconColor }) {
       </div>
 
       <div className="stat-content">
-        <h2>{value}</h2>
+        {/* <h2>{value}</h2> */}
         <p className="stat-title">{title}</p>
         <span className="stat-subtitle">{subtitle}</span>
       </div>

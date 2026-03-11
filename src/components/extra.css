@@ -1,32 +1,8 @@
-.courses-container {
-  padding: 20px;
+
+body.dark .coursesCard {
+    background: linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #42a5f5 100%);
 }
 
-.courses-container h2 {
-  margin-bottom: 20px;
-}
-
-.courses-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.course-card {
-  width: 250px;
-  padding: 15px;
-  border-radius: 12px;
-  background: #f4f6ff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  transition: 0.3s;
-}
-
-.course-card:hover {
-  transform: translateY(-5px);
-  background: #e8edff;
-}
-
-.course-card h3 {
-  font-size: 16px;
-  margin-bottom: 10px;
+body.dark .coursesCard .MuiTypography-h5 {
+    color: #ffffff !important;
 }

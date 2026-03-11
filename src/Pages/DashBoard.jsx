@@ -4,56 +4,24 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import HomeCard from "../components/HomeCard";
 import Courses from "../components/Courses";
-import { BookOpen, Users, User, Trophy,} from "lucide-react";
-import "./Dashboard.css";
+
+import { stats } from "../assets/StatsHome";
+
+import "./DashBoard.css";
 
 import coursesData from "../Data/StudentsData.json";
 
 function Dashboard({ user }) {
   const [active, setActive] = useState("Dashboard");
-   const stats = [
-    {
-      icon: BookOpen,
-      value: 6,
-      title: "Enrolled Courses",
-      subtitle: "Current Semester",
-      bgColor: "#E6EEFF",
-      iconColor: "#2563EB",
-    },
-    {
-      icon: Users,
-      value: 18,
-      title: "Weekly Classes",
-      subtitle: "Total lecture hours",
-      bgColor: "#F3E8FF",
-      iconColor: "#9333EA",
-    },
-    {
-      icon: User,
-      value: 5,
-      title: "My Instructors",
-      subtitle: "Active this term",
-      bgColor: "#E8F8F1",
-      iconColor: "#16A34A",
-    },
-    {
-      icon: Trophy,
-      value: "3.82",
-      title: "Current GPA",
-      subtitle: "Last semester result",
-      bgColor: "#FFF4E0",
-      iconColor: "#F59E0B",
-    },
-  ];
 
-  const studentSemester = user?.semester;       // my change
+  const studentSemester = user?.semester;
   const filteredCourses = coursesData.courses.filter(
-  (course) => course.semester === Number(studentSemester)
-);  // my change
+    (course) => course.semester === Number(studentSemester)
+  );
   return (
     <div>
       <div className="dashboard-container">
-        <Sidebar active={active} setActive={setActive} />
+        <Sidebar active={active} setActive={setActive} user={user} />
         <div className="main-content">
           <Header />
           {active === "Courses" ? (
@@ -63,26 +31,29 @@ function Dashboard({ user }) {
               {/* Hero Section */}
               <div className="hero-section">
                 <div className="hero-left">
-                  <h1>Welcome,----</h1>
-                  <h3>Welcome to LCWU</h3>
-                  <p>
-                    Your advanced learning center offering diverse courses
-                    and academic excellence.
-                  </p>
+                  <h1>Welcome to LCWU</h1>
+                  <p>Your advanced learning center offering diverse courses and academic excellence.</p>
                 </div>
                 <div className="hero-right"></div>
               </div>
 
-              <div style={{ display: "flex", gap: "20px", flexWrap: "wrap" }}>
+              <div className="stats-grid" style={{ 
+                display: "grid", 
+                gridTemplateColumns: "repeat(3, 1fr)", 
+                gap: "20px", 
+                padding: "25px 30px",
+                maxWidth: "1200px",
+                margin: "0 auto"
+              }}>
                 {stats.map((item, index) => (
                   <HomeCard
                     key={index}
-                    icon={item.icon}
-                    value={item.value}
-                    title={item.title}
-                    subtitle={item.subtitle}
-                    bgColor={item.bgColor}
-                    iconColor={item.iconColor}
+                    icon={stats[index].icon}
+                    value={stats[index].value}
+                    title={stats[index].title}
+                    subtitle={stats[index].subtitle}
+                    bgColor={stats[index].bgColor}
+                    iconColor={stats[index].iconColor}
                   />
                 ))}
               </div>

@@ -8,7 +8,7 @@ import {
   Info
 } from "lucide-react";
 
-function Sidebar({ active, setActive }) {
+function Sidebar({ active, setActive, user }) {
 const menuItems = [
     {name: "Dashboard", icon: LayoutDashboard},
     {name: "Courses", icon: BookOpen},
@@ -21,7 +21,7 @@ const menuItems = [
 
   return (
     <div className="sidebar">
-      <h2>Dashboard Menu</h2>
+      <h2>{user?.name || "Student"}</h2>
       <ul>
         {menuItems.map((item) => {
             const Icon = item.icon;

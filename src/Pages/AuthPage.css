@@ -6,6 +6,7 @@
   align-items: center;
 }
 
+
 .auth-card {
   background: white;
   width: 380px;
@@ -37,6 +38,10 @@
 .tabs button.active {
   background-color: #2f6fed;
   color: white;
+}
+
+body.dark .tabs button.active {
+  background: linear-gradient(90deg, #1976d2 0%, #42a5f5 100%);
 }
 
 .form {
@@ -72,6 +77,14 @@
 
 .btn:hover {
   background-color: #1e4fcc;
+}
+
+body.dark .btn {
+  background: linear-gradient(90deg, #1976d2 0%, #42a5f5 100%);
+}
+
+body.dark .btn:hover {
+  background: linear-gradient(90deg, #0d47a1 0%, #1976d2 100%);
 }
 
 .bottom-text {

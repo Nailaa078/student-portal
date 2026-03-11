@@ -23,11 +23,11 @@ function RegisterForm({ onAuth }) {
   // handle form submit
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Register Submitted");
+    alert("Data added successfully");
       
     onAuth({
     isAuthenticated: true,
-    userData: formData
+    userData: { ...formData, name: formData.fullName }
   });
   
     setFormData({
@@ -113,7 +113,6 @@ function RegisterForm({ onAuth }) {
         onChange={handleChange}
         required
       />
-
       <button type="submit" className="btn">
         Register
       </button>
