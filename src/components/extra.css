@@ -2,7 +2,24 @@
 body.dark .coursesCard {
     background: linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #42a5f5 100%);
 }
-
 body.dark .coursesCard .MuiTypography-h5 {
     color: #ffffff !important;
+}
+
+body.dark .address-card {
+    background: white !important;
+    color: black !important;
+}
+
+body.dark .address-card .MuiTypography-root {
+    color: black !important;
+}
+
+body.dark .address-card strong {
+    color: black !important;
+}
+
+body.dark .map-container iframe {
+    border: 2px solid #333 !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }

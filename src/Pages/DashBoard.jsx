@@ -4,68 +4,105 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import HomeCard from "../components/HomeCard";
 import Courses from "../components/Courses";
+import StudentInfo from "./studentInfro";
 
-import { stats } from "../assets/StatsHome";
+import course from "../assets/course.avif";
+import schedule from "../assets/schedule.jpg";
+import gpa from "../assets/result.webp";
+import teacher from "../assets/instructors.avif";
 
 import "./DashBoard.css";
+import "../components/extra.css";
+
+import { Award, Calendar, BookOpen, Users } from "lucide-react";
 
 import coursesData from "../Data/StudentsData.json";
 
-function Dashboard({ user }) {
+function Dashboard({ user, setUserData }) {
   const [active, setActive] = useState("Dashboard");
 
   const studentSemester = user?.semester;
+
   const filteredCourses = coursesData.courses.filter(
     (course) => course.semester === Number(studentSemester)
   );
+
   return (
-    <div>
-      <div className="dashboard-container">
-        <Sidebar active={active} setActive={setActive} user={user} />
-        <div className="main-content">
-          <Header />
-          {active === "Courses" ? (
-            <Courses user={user} />
-          ) : (
-            <>
-              {/* Hero Section */}
-              <div className="hero-section">
-                <div className="hero-left">
-                  <h1>Welcome to LCWU</h1>
-                  <p>Your advanced learning center offering diverse courses and academic excellence.</p>
-                </div>
-                <div className="hero-right"></div>
-              </div>
+    <div className="dashboard-container">
 
-              <div className="stats-grid" style={{ 
-                display: "grid", 
-                gridTemplateColumns: "repeat(3, 1fr)", 
-                gap: "20px", 
-                padding: "25px 30px",
-                maxWidth: "1200px",
-                margin: "0 auto"
-              }}>
-                {stats.map((item, index) => (
-                  <HomeCard
-                    key={index}
-                    icon={stats[index].icon}
-                    value={stats[index].value}
-                    title={stats[index].title}
-                    subtitle={stats[index].subtitle}
-                    bgColor={stats[index].bgColor}
-                    iconColor={stats[index].iconColor}
-                  />
-                ))}
-              </div>
-            </>
-          )}
+      <Sidebar active={active} setActive={setActive} user={user} />
 
-          <Footer />
+      <div className="main-content">
+
+        <Header />
+
+        <div className="content-area">
+          {(() => {
+            if (active === "Courses") {
+              return <Courses user={user} />;
+            } else if (active === "My Profile") {
+              return <StudentInfo user={user} setUserData={setUserData} />;
+            } else {
+              return (
+                <>
+                  {/* Hero Section */}
+                  <div className="hero-section">
+
+                    <div className="hero-left">
+                      <h1>Welcome to LCWU</h1>
+                      <p>
+                        Your advanced learning center offering diverse courses
+                        and academic excellence.
+                      </p>
+                    </div>
+
+                    <div className="hero-right"></div>
+
+                  </div>
+
+                  {/* Cards Section */}
+                  <div className="stats-grid">
+
+                    <HomeCard
+                      image={gpa}
+                      title="Grades"
+                      icon={<Award />}
+                      subtitle="View grades and GPA of your previous semesters"
+                    />
+
+                    <HomeCard
+                      image={schedule}
+                      title="Schedule"
+                      icon={<Calendar />}
+                      subtitle="View course schedule, classroom, and instructor info"
+                    />
+
+                    <HomeCard
+                      image={course}
+                      title="Courses"
+                      icon={<BookOpen />}
+                      subtitle="View available courses and details for your semester"
+                    />
+
+                    <HomeCard
+                      image={teacher}
+                      title="Teachers"
+                      icon={<Users />}
+                      subtitle="View teacher information and contact details"
+                    />
+
+                  </div>
+                </>
+              );
+            }
+          })()}
         </div>
+
+        <Footer />
+
       </div>
+
     </div>
-
-
   );
 }
 

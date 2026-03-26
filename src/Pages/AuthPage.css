@@ -48,7 +48,9 @@ body.dark .tabs button.active {
   display: flex;
   flex-direction: column;
 }
-
+body.dark .form{
+  background: linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #42a5f5 100%);
+}
 .form input {
   margin-bottom: 12px;
   padding: 10px;

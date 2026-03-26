@@ -1,19 +1,21 @@
 import React from "react";
 
-function HomeCard({ icon: Icon, value, title, subtitle, bgColor, iconColor }) {
+function HomeCard({ image, title, icon, subtitle }) {
   return (
-    <div className="stat-card-container">
-    <div className="stat-card">
-      <div className="icon-box" style={{ backgroundColor: bgColor }}>
-        <Icon size={22} color={iconColor} />
+    <div className="home-card">
+
+      <div className="card-image">
+        <img src={image} alt={title} />
+        <div className="card-title">
+          <h3>{title}</h3>
+        </div>
       </div>
 
-      <div className="stat-content">
-        {/* <h2>{value}</h2> */}
-        <p className="stat-title">{title}</p>
-        <span className="stat-subtitle">{subtitle}</span>
+      <div className="card-desc">
+        <div className="card-icon">{icon}</div>
+        <p className="card-para">{subtitle}</p>
       </div>
-    </div>
+
     </div>
   );
 }

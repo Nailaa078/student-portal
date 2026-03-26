@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Button from './Button';
 function RegisterForm({ onAuth }) {
 
   const [formData, setFormData] = useState({
@@ -113,9 +114,9 @@ function RegisterForm({ onAuth }) {
         onChange={handleChange}
         required
       />
-      <button type="submit" className="btn">
+      <Button type="submit">
         Register
-      </button>
+      </Button>
 
 
     </form>

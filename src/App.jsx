@@ -8,10 +8,15 @@ function App() {
     isAuthenticated: false,
     userData: null
   });
+
+  const setUserData = (newUserData) => {
+    setAuth(prev => ({ ...prev, userData: newUserData }));
+  };
+
   return (
     <>
       {auth.isAuthenticated ? (
-        <Dashboard user={auth.userData} />
+        <Dashboard user={auth.userData} setUserData={setUserData} />
       ) : (
         <AuthPage onAuth={setAuth} />
       )}

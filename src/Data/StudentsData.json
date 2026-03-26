@@ -1,73 +1,32 @@
 {
   "students":[
-    {"studentId":"S001","name":"Ayesha Khan","email":"ayesha1@uni.edu","semester":1,"password":"pass001"},
-    {"studentId":"S002","name":"Fatima Ali","email":"fatima2@uni.edu","semester":1,"password":"pass002"},
-    {"studentId":"S003","name":"Hina Ahmed","email":"hina3@uni.edu","semester":1,"password":"pass003"},
-    {"studentId":"S004","name":"Mariam Asif","email":"mariam4@uni.edu","semester":1,"password":"pass004"},
-    {"studentId":"S005","name":"Sara Noor","email":"sara5@uni.edu","semester":1,"password":"pass005"},
-    {"studentId":"S006","name":"Iqra Malik","email":"iqra6@uni.edu","semester":1,"password":"pass006"},
-    {"studentId":"S007","name":"Laiba Shah","email":"laiba7@uni.edu","semester":1,"password":"pass007"},
+    { "studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S001","CardID":"IDS001","name":"Ayesha Khan","fatherName":"Muhammad Khan","location":"Lahore","rollNo":"001","department":"Computer Science","email":"ayesha1@uni.edu","semester":1,"password":"pass1","family":[{"name":"Muhammad Khan","relation":"Father","contact":"03001234567","address":"Lahore","email":"muhammad.khan@uni.edu"}],"friends":[{"name":"Sara Khan","relation":"Friend","contact":"03009876543","address":"Karachi","email":"sara.khan@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Punjab","city":"Lahore","streetAddress":"123 Main Street","cityCode":"LHR"}},
 
-    {"studentId":"S008","name":"Zainab Raza","email":"zainab8@uni.edu","semester":2,"password":"pass008"},
-    {"studentId":"S009","name":"Komal Tariq","email":"komal9@uni.edu","semester":2,"password":"pass009"},
-    {"studentId":"S010","name":"Mahnoor Khalid","email":"mahnoor10@uni.edu","semester":2,"password":"pass010"},
-    {"studentId":"S011","name":"Aliza Sheikh","email":"aliza11@uni.edu","semester":2,"password":"pass011"},
-    {"studentId":"S012","name":"Areeba Saeed","email":"areeba12@uni.edu","semester":2,"password":"pass012"},
-    {"studentId":"S013","name":"Hafsa Qureshi","email":"hafsa13@uni.edu","semester":2,"password":"pass013"},
-    {"studentId":"S014","name":"Sadia Hassan","email":"sadia14@uni.edu","semester":2,"password":"pass014"},
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S002","CardID":"IDS002","name":"Zainab Raza","fatherName":"Raza Ahmed","location":"Karachi","rollNo":"002","department":"Computer Science","email":"zainab8@uni.edu","semester":2,"password":"pass2","family":[{"name":"Raza Ahmed","relation":"Father","contact":"03001234568","address":"Karachi","email":"raza.ahmed@uni.edu"}],"friends":[{"name":"Ali Raza","relation":"Friend","contact":"03009876544","address":"Lahore","email":"ali.raza@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Sindh","city":"Karachi","streetAddress":"456 Karachi Road","cityCode":"KHI"}},
 
-    {"studentId":"S015","name":"Noor Batool","email":"noor15@uni.edu","semester":3,"password":"pass015"},
-    {"studentId":"S016","name":"Amna Saleem","email":"amna16@uni.edu","semester":3,"password":"pass016"},
-    {"studentId":"S017","name":"Rabia Khan","email":"rabia17@uni.edu","semester":3,"password":"pass017"},
-    {"studentId":"S018","name":"Iqra Javed","email":"iqra18@uni.edu","semester":3,"password":"pass018"},
-    {"studentId":"S019","name":"Sidra Yousaf","email":"sidra19@uni.edu","semester":3,"password":"pass019"},
-    {"studentId":"S020","name":"Saba Ahmed","email":"saba20@uni.edu","semester":3,"password":"pass020"},
-    {"studentId":"S021","name":"Ayesha Tariq","email":"ayesha21@uni.edu","semester":3,"password":"pass021"},
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S003","CardID":"IDS003","name":"Noor Batool","fatherName":"Batool Khan","location":"Islamabad","rollNo":"003","department":"Computer Science","email":"noor15@uni.edu","semester":3,"password":"pass3","family":[{"name":"Batool Khan","relation":"Father","contact":"03001234569","address":"Lahore","email":"batool.khan@uni.edu"}],"friends":[{"name":"Fatima Batool","relation":"Friend","contact":"03009876545","address":"Rawalpindi","email":"fatima.batool@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Punjab","city":"Lahore","streetAddress":"789 Islamabad Avenue","cityCode":"LHR"}},
 
-    {"studentId":"S022","name":"Mehwish Ali","email":"mehwish22@uni.edu","semester":4,"password":"pass022"},
-    {"studentId":"S023","name":"Nimra Iqbal","email":"nimra23@uni.edu","semester":4,"password":"pass023"},
-    {"studentId":"S024","name":"Kiran Rauf","email":"kiran24@uni.edu","semester":4,"password":"pass024"},
-    {"studentId":"S025","name":"Zoya Ashraf","email":"zoya25@uni.edu","semester":4,"password":"pass025"},
-    {"studentId":"S026","name":"Huda Tariq","email":"huda26@uni.edu","semester":4,"password":"pass026"},
-    {"studentId":"S027","name":"Sania Malik","email":"sania27@uni.edu","semester":4,"password":"pass027"},
-    {"studentId":"S028","name":"Bushra Zahid","email":"bushra28@uni.edu","semester":4,"password":"pass028"},
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S004","CardID":"IDS004","name":"Mehwish Ali","fatherName":"Ali Raza","location":"Lahore","rollNo":"004","department":"Computer Science","email":"mehwish22@uni.edu","semester":4,"password":"pass4","family":[{"name":"Ali Raza","relation":"Father","contact":"03001234570","address":"Lahore","email":"ali.raza@uni.edu"}],"friends":[{"name":"Mehwish Ahmed","relation":"Friend","contact":"03009876546","address":"Islamabad","email":"mehwish.ahmed@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Punjab","city":"Lahore","streetAddress":"321 Lahore Road","cityCode":"LHR"}},
 
-    {"studentId":"S029","name":"Ayesha Rehman","email":"ayesha29@uni.edu","semester":5,"password":"pass029"},
-    {"studentId":"S030","name":"Laiba Imran","email":"laiba30@uni.edu","semester":5,"password":"pass030"},
-    {"studentId":"S031","name":"Mahnoor Tariq","email":"mahnoor31@uni.edu","semester":5,"password":"pass031"},
-    {"studentId":"S032","name":"Sidra Fatima","email":"sidra32@uni.edu","semester":5,"password":"pass032"},
-    {"studentId":"S033","name":"Sana Ali","email":"sana33@uni.edu","semester":5,"password":"pass033"},
-    {"studentId":"S034","name":"Zainab Tariq","email":"zainab34@uni.edu","semester":5,"password":"pass034"},
-    {"studentId":"S035","name":"Hiba Khan","email":"hiba35@uni.edu","semester":5,"password":"pass035"},
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S005","CardID":"IDS005","name":"Ayesha Rehman","fatherName":"Rehman Ali","location":"Faisalabad","rollNo":"005","department":"Computer Science","email":"ayesha29@uni.edu","semester":5,"password":"pass5","family":[{"name":"Rehman Ali","relation":"Father","contact":"03001234571","address":"Karachi","email":"rehman.ali@uni.edu"}],"friends":[{"name":"Ayesha Noor","relation":"Friend","contact":"03009876547","address":"Multan","email":"ayesha.noor@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Sindh","city":"Karachi","streetAddress":"654 Karachi Street","cityCode":"KHI"}},
 
-    {"studentId":"S036","name":"Amna Ashfaq","email":"amna36@uni.edu","semester":6,"password":"pass036"},
-    {"studentId":"S037","name":"Rabia Tariq","email":"rabia37@uni.edu","semester":6,"password":"pass037"},
-    {"studentId":"S038","name":"Noor Ahmed","email":"noor38@uni.edu","semester":6,"password":"pass038"},
-    {"studentId":"S039","name":"Areeba Malik","email":"areeba39@uni.edu","semester":6,"password":"pass039"},
-    {"studentId":"S040","name":"Maha Khalid","email":"maha40@uni.edu","semester":6,"password":"pass040"},
-    {"studentId":"S041","name":"Kiran Shah","email":"kiran41@uni.edu","semester":6,"password":"pass041"},
-    {"studentId":"S042","name":"Iqra Raza","email":"iqra42@uni.edu","semester":6,"password":"pass042"},
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S006","CardID":"IDS006","name":"Amna Ashfaq","fatherName":"Ashfaq Ahmed","location":"Rawalpindi","rollNo":"006","department":"Computer Science","email":"amna36@uni.edu","semester":6,"password":"pass6","family":[{"name":"Ashfaq Ahmed","relation":"Father","contact":"03001234572","address":"Lahore","email":"ashfaq.ahmed@uni.edu"}],"friends":[{"name":"Amna Tariq","relation":"Friend","contact":"03009876548","address":"Peshawar","email":"amna.tariq@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Punjab","city":"Lahore","streetAddress":"987 Rawalpindi Lane","cityCode":"LHR"}},
 
-    {"studentId":"S043","name":"Sadia Tariq","email":"sadia43@uni.edu","semester":7,"password":"pass043"},
-    {"studentId":"S044","name":"Fatima Noor","email":"fatima44@uni.edu","semester":7,"password":"pass044"},
-    {"studentId":"S045","name":"Alina Ahmed","email":"alina45@uni.edu","semester":7,"password":"pass045"},
-    {"studentId":"S046","name":"Mahnoor Iqbal","email":"mahnoor46@uni.edu","semester":7,"password":"pass046"},
-    {"studentId":"S047","name":"Hira Khan","email":"hira47@uni.edu","semester":7,"password":"pass047"},
-    {"studentId":"S048","name":"Sana Malik","email":"sana48@uni.edu","semester":7,"password":"pass048"},
-    {"studentId":"S049","name":"Laiba Fatima","email":"laiba49@uni.edu","semester":7,"password":"pass049"},
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S007","CardID":"IDS007","name":"Sadia Tariq","fatherName":"Tariq Khan","location":"Multan","rollNo":"007","department":"Computer Science","email":"sadia43@uni.edu","semester":7,"password":"pass7","family":[{"name":"Tariq Khan","relation":"Father","contact":"03001234573","address":"Karachi","email":"tariq.khan@uni.edu"}],"friends":[{"name":"Sadia Ahmed","relation":"Friend","contact":"03009876549","address":"Faisalabad","email":"sadia.ahmed@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Sindh","city":"Karachi","streetAddress":"147 Karachi Avenue","cityCode":"KHI"}},
 
-    {"studentId":"S050","name":"Zoya Tariq","email":"zoya50@uni.edu","semester":8,"password":"pass050"},
-    {"studentId":"S051","name":"Noor Malik","email":"noor51@uni.edu","semester":8,"password":"pass051"},
-    {"studentId":"S052","name":"Saba Khan","email":"saba52@uni.edu","semester":8,"password":"pass052"},
-    {"studentId":"S053","name":"Ayesha Raza","email":"ayesha53@uni.edu","semester":8,"password":"pass053"},
-    {"studentId":"S054","name":"Sidra Malik","email":"sidra54@uni.edu","semester":8,"password":"pass054"},
-    {"studentId":"S055","name":"Huda Ahmed","email":"huda55@uni.edu","semester":8,"password":"pass055"},
-    {"studentId":"S056","name":"Areeba Tariq","email":"areeba56@uni.edu","semester":8,"password":"pass056"},
-    {"studentId":"S057","name":"Nimra Fatima","email":"nimra57@uni.edu","semester":8,"password":"pass057"},
-    {"studentId":"S058","name":"Maha Raza","email":"maha58@uni.edu","semester":8,"password":"pass058"},
-    {"studentId":"S059","name":"Kiran Ahmed","email":"kiran59@uni.edu","semester":8,"password":"pass059"},
-    {"studentId":"S060","name":"Zainab Malik","email":"zainab60@uni.edu","semester":8,"password":"pass060"}
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S008","CardID":"IDS008","name":"Zoya Tariq","fatherName":"Tariq Ali","location":"Peshawar","rollNo":"008","department":"Computer Science","email":"zoya50@uni.edu","semester":8,"password":"pass8","family":[{"name":"Tariq Ali","relation":"Father","contact":"03001234574","address":"Lahore","email":"tariq.ali@uni.edu"}],"friends":[{"name":"Zoya Khan","relation":"Friend","contact":"03009876550","address":"Multan","email":"zoya.khan@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Punjab","city":"Lahore","streetAddress":"258 Peshawar Road","cityCode":"LHR"}},
+
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S009","CardID":"IDS009","name":"Ali Khan","fatherName":"Khan Ali","location":"Lahore","rollNo":"009","department":"Computer Science","email":"ali57@uni.edu","semester":8,"session":"2022-2026","password":"pass9","family":[{"name":"Khan Ali","relation":"Father","contact":"03001234575","address":"Karachi","email":"khan.ali@uni.edu"}],"friends":[{"name":"Ali Ahmed","relation":"Friend","contact":"03009876551","address":"Karachi","email":"ali.ahmed@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Sindh","city":"Karachi","streetAddress":"369 Karachi Boulevard","cityCode":"KHI"}}
   ],
+
+  "campusAddress": {
+    "country": "Pakistan",
+    "province": "Punjab",
+    "city": "Lahore",
+    "streetAddress": "Lahore College for Women University, Jail Road",
+    "cityCode": "LHR",
+    "coordinates": { "lat": 31.5446509, "lng": 74.3266323 }
+  },
 
   "teachers":[
     {"teacherId":"T01","name":"Dr. Ahmed","subjects":["Programming Fundamentals","Data Structures","Algorithms"]},
@@ -181,425 +140,575 @@
   ],
 
   "results": [
-    {"studentId":"S001","name":"Ayesha Khan","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S001","name":"Ayesha Khan","subjects":[
       {"subject":"Programming Fundamentals","marks":85,"creditHours":3},
       {"subject":"Digital Logic Design","marks":78,"creditHours":3},
       {"subject":"Functional English","marks":88,"creditHours":2},
       {"subject":"ICT Applications","marks":92,"creditHours":2},
       {"subject":"Islamic Studies","marks":90,"creditHours":2}
     ]},
-    {"studentId":"S002","name":"Fatima Ali","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S002","name":"Fatima Ali","subjects":[
       {"subject":"Programming Fundamentals","marks":75,"creditHours":3},
       {"subject":"Digital Logic Design","marks":82,"creditHours":3},
       {"subject":"Functional English","marks":80,"creditHours":2},
       {"subject":"ICT Applications","marks":88,"creditHours":2},
       {"subject":"Islamic Studies","marks":85,"creditHours":2}
     ]},
-    {"studentId":"S003","name":"Hina Ahmed","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S003","name":"Hina Ahmed","subjects":[
       {"subject":"Programming Fundamentals","marks":90,"creditHours":3},
       {"subject":"Digital Logic Design","marks":85,"creditHours":3},
       {"subject":"Functional English","marks":82,"creditHours":2},
       {"subject":"ICT Applications","marks":87,"creditHours":2},
       {"subject":"Islamic Studies","marks":88,"creditHours":2}
     ]},
-    {"studentId":"S004","name":"Mariam Asif","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S004","name":"Mariam Asif","subjects":[
       {"subject":"Programming Fundamentals","marks":78,"creditHours":3},
       {"subject":"Digital Logic Design","marks":80,"creditHours":3},
       {"subject":"Functional English","marks":85,"creditHours":2},
       {"subject":"ICT Applications","marks":90,"creditHours":2},
       {"subject":"Islamic Studies","marks":83,"creditHours":2}
     ]},
-    {"studentId":"S005","name":"Sara Noor","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S005","name":"Sara Noor","subjects":[
       {"subject":"Programming Fundamentals","marks":88,"creditHours":3},
       {"subject":"Digital Logic Design","marks":86,"creditHours":3},
       {"subject":"Functional English","marks":90,"creditHours":2},
       {"subject":"ICT Applications","marks":85,"creditHours":2},
       {"subject":"Islamic Studies","marks":87,"creditHours":2}
     ]},
-    {"studentId":"S006","name":"Iqra Malik","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S006","name":"Iqra Malik","subjects":[
       {"subject":"Programming Fundamentals","marks":82,"creditHours":3},
       {"subject":"Digital Logic Design","marks":79,"creditHours":3},
       {"subject":"Functional English","marks":86,"creditHours":2},
       {"subject":"ICT Applications","marks":91,"creditHours":2},
       {"subject":"Islamic Studies","marks":84,"creditHours":2}
     ]},
-    {"studentId":"S007","name":"Laiba Shah","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S007","name":"Laiba Shah","subjects":[
       {"subject":"Programming Fundamentals","marks":76,"creditHours":3},
       {"subject":"Digital Logic Design","marks":83,"creditHours":3},
       {"subject":"Functional English","marks":81,"creditHours":2},
       {"subject":"ICT Applications","marks":86,"creditHours":2},
       {"subject":"Islamic Studies","marks":89,"creditHours":2}
     ]},
-    {"studentId":"S008","name":"Zainab Raza","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S008","name":"Zainab Raza","subjects":[
       {"subject":"Object Oriented Programming","marks":90,"creditHours":3},
       {"subject":"Computer Organization","marks":85,"creditHours":3},
       {"subject":"Computer Networks","marks":88,"creditHours":3},
       {"subject":"Expository Writing","marks":82,"creditHours":2},
       {"subject":"Discrete Structures","marks":87,"creditHours":3}
     ]},
-    {"studentId":"S009","name":"Komal Tariq","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S009","name":"Komal Tariq","subjects":[
       {"subject":"Object Oriented Programming","marks":84,"creditHours":3},
       {"subject":"Computer Organization","marks":80,"creditHours":3},
       {"subject":"Computer Networks","marks":86,"creditHours":3},
       {"subject":"Expository Writing","marks":88,"creditHours":2},
       {"subject":"Discrete Structures","marks":83,"creditHours":3}
     ]},
-    {"studentId":"S010","name":"Mahnoor Khalid","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S010","name":"Mahnoor Khalid","subjects":[
       {"subject":"Object Oriented Programming","marks":87,"creditHours":3},
       {"subject":"Computer Organization","marks":82,"creditHours":3},
       {"subject":"Computer Networks","marks":85,"creditHours":3},
       {"subject":"Expository Writing","marks":90,"creditHours":2},
       {"subject":"Discrete Structures","marks":86,"creditHours":3}
     ]},
-    {"studentId":"S011","name":"Aliza Sheikh","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S011","name":"Aliza Sheikh","subjects":[
       {"subject":"Object Oriented Programming","marks":92,"creditHours":3},
       {"subject":"Computer Organization","marks":88,"creditHours":3},
       {"subject":"Computer Networks","marks":90,"creditHours":3},
       {"subject":"Expository Writing","marks":85,"creditHours":2},
       {"subject":"Discrete Structures","marks":89,"creditHours":3}
     ]},
-    {"studentId":"S012","name":"Areeba Saeed","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S012","name":"Areeba Saeed","subjects":[
       {"subject":"Object Oriented Programming","marks":79,"creditHours":3},
       {"subject":"Computer Organization","marks":84,"creditHours":3},
       {"subject":"Computer Networks","marks":81,"creditHours":3},
       {"subject":"Expository Writing","marks":87,"creditHours":2},
       {"subject":"Discrete Structures","marks":85,"creditHours":3}
     ]},
-    {"studentId":"S013","name":"Hafsa Qureshi","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S013","name":"Hafsa Qureshi","subjects":[
       {"subject":"Object Oriented Programming","marks":86,"creditHours":3},
       {"subject":"Computer Organization","marks":83,"creditHours":3},
       {"subject":"Computer Networks","marks":87,"creditHours":3},
       {"subject":"Expository Writing","marks":84,"creditHours":2},
       {"subject":"Discrete Structures","marks":88,"creditHours":3}
     ]},
-    {"studentId":"S014","name":"Sadia Hassan","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S014","name":"Sadia Hassan","subjects":[
       {"subject":"Object Oriented Programming","marks":81,"creditHours":3},
       {"subject":"Computer Organization","marks":86,"creditHours":3},
       {"subject":"Computer Networks","marks":83,"creditHours":3},
       {"subject":"Expository Writing","marks":89,"creditHours":2},
       {"subject":"Discrete Structures","marks":84,"creditHours":3}
     ]},
-    {"studentId":"S015","name":"Noor Batool","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S015","name":"Noor Batool","subjects":[
       {"subject":"Data Structures","marks":92,"creditHours":3},
       {"subject":"Artificial Intelligence","marks":88,"creditHours":3},
       {"subject":"Software Engineering","marks":85,"creditHours":3},
       {"subject":"Applied Physics","marks":78,"creditHours":2},
       {"subject":"Calculus","marks":83,"creditHours":3}
     ]},
-    {"studentId":"S016","name":"Amna Saleem","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S016","name":"Amna Saleem","subjects":[
       {"subject":"Data Structures","marks":85,"creditHours":3},
       {"subject":"Artificial Intelligence","marks":82,"creditHours":3},
       {"subject":"Software Engineering","marks":88,"creditHours":3},
       {"subject":"Applied Physics","marks":80,"creditHours":2},
       {"subject":"Calculus","marks":86,"creditHours":3}
     ]},
-    {"studentId":"S017","name":"Rabia Khan","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S017","name":"Rabia Khan","subjects":[
       {"subject":"Data Structures","marks":89,"creditHours":3},
       {"subject":"Artificial Intelligence","marks":86,"creditHours":3},
       {"subject":"Software Engineering","marks":90,"creditHours":3},
       {"subject":"Applied Physics","marks":82,"creditHours":2},
       {"subject":"Calculus","marks":84,"creditHours":3}
     ]},
-    {"studentId":"S018","name":"Iqra Javed","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S018","name":"Iqra Javed","subjects":[
       {"subject":"Data Structures","marks":87,"creditHours":3},
       {"subject":"Artificial Intelligence","marks":84,"creditHours":3},
       {"subject":"Software Engineering","marks":86,"creditHours":3},
       {"subject":"Applied Physics","marks":79,"creditHours":2},
       {"subject":"Calculus","marks":88,"creditHours":3}
     ]},
-    {"studentId":"S019","name":"Sidra Yousaf","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S019","name":"Sidra Yousaf","subjects":[
       {"subject":"Data Structures","marks":90,"creditHours":3},
       {"subject":"Artificial Intelligence","marks":87,"creditHours":3},
       {"subject":"Software Engineering","marks":84,"creditHours":3},
       {"subject":"Applied Physics","marks":81,"creditHours":2},
       {"subject":"Calculus","marks":85,"creditHours":3}
     ]},
-    {"studentId":"S020","name":"Saba Ahmed","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S020","name":"Saba Ahmed","subjects":[
       {"subject":"Data Structures","marks":83,"creditHours":3},
       {"subject":"Artificial Intelligence","marks":80,"creditHours":3},
       {"subject":"Software Engineering","marks":87,"creditHours":3},
       {"subject":"Applied Physics","marks":85,"creditHours":2},
       {"subject":"Calculus","marks":82,"creditHours":3}
     ]},
-    {"studentId":"S021","name":"Ayesha Tariq","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S021","name":"Ayesha Tariq","subjects":[
       {"subject":"Data Structures","marks":86,"creditHours":3},
       {"subject":"Artificial Intelligence","marks":89,"creditHours":3},
       {"subject":"Software Engineering","marks":91,"creditHours":3},
       {"subject":"Applied Physics","marks":83,"creditHours":2},
       {"subject":"Calculus","marks":87,"creditHours":3}
     ]},
-    {"studentId":"S022","name":"Mehwish Ali","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S022","name":"Mehwish Ali","subjects":[
       {"subject":"Analysis of Algorithms","marks":87,"creditHours":3},
       {"subject":"Database Systems","marks":90,"creditHours":3},
       {"subject":"Operating Systems","marks":85,"creditHours":3},
       {"subject":"Entrepreneurship","marks":88,"creditHours":2},
       {"subject":"Arts & Humanities","marks":82,"creditHours":2}
     ]},
-    {"studentId":"S023","name":"Nimra Iqbal","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S023","name":"Nimra Iqbal","subjects":[
       {"subject":"Analysis of Algorithms","marks":84,"creditHours":3},
       {"subject":"Database Systems","marks":86,"creditHours":3},
       {"subject":"Operating Systems","marks":82,"creditHours":3},
       {"subject":"Entrepreneurship","marks":85,"creditHours":2},
       {"subject":"Arts & Humanities","marks":80,"creditHours":2}
     ]},
-    {"studentId":"S024","name":"Kiran Rauf","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S024","name":"Kiran Rauf","subjects":[
       {"subject":"Analysis of Algorithms","marks":89,"creditHours":3},
       {"subject":"Database Systems","marks":87,"creditHours":3},
       {"subject":"Operating Systems","marks":88,"creditHours":3},
       {"subject":"Entrepreneurship","marks":90,"creditHours":2},
       {"subject":"Arts & Humanities","marks":84,"creditHours":2}
     ]},
-    {"studentId":"S025","name":"Zoya Ashraf","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S025","name":"Zoya Ashraf","subjects":[
       {"subject":"Analysis of Algorithms","marks":82,"creditHours":3},
       {"subject":"Database Systems","marks":85,"creditHours":3},
       {"subject":"Operating Systems","marks":80,"creditHours":3},
       {"subject":"Entrepreneurship","marks":86,"creditHours":2},
       {"subject":"Arts & Humanities","marks":83,"creditHours":2}
     ]},
-    {"studentId":"S026","name":"Huda Tariq","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S026","name":"Huda Tariq","subjects":[
       {"subject":"Analysis of Algorithms","marks":88,"creditHours":3},
       {"subject":"Database Systems","marks":91,"creditHours":3},
       {"subject":"Operating Systems","marks":86,"creditHours":3},
       {"subject":"Entrepreneurship","marks":84,"creditHours":2},
       {"subject":"Arts & Humanities","marks":87,"creditHours":2}
     ]},
-    {"studentId":"S027","name":"Sania Malik","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S027","name":"Sania Malik","subjects":[
       {"subject":"Analysis of Algorithms","marks":85,"creditHours":3},
       {"subject":"Database Systems","marks":83,"creditHours":3},
       {"subject":"Operating Systems","marks":87,"creditHours":3},
       {"subject":"Entrepreneurship","marks":89,"creditHours":2},
       {"subject":"Arts & Humanities","marks":81,"creditHours":2}
     ]},
-    {"studentId":"S028","name":"Bushra Zahid","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S028","name":"Bushra Zahid","subjects":[
       {"subject":"Analysis of Algorithms","marks":90,"creditHours":3},
       {"subject":"Database Systems","marks":88,"creditHours":3},
       {"subject":"Operating Systems","marks":84,"creditHours":3},
       {"subject":"Entrepreneurship","marks":87,"creditHours":2},
       {"subject":"Arts & Humanities","marks":85,"creditHours":2}
     ]},
-    {"studentId":"S029","name":"Ayesha Rehman","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S029","name":"Ayesha Rehman","subjects":[
       {"subject":"Computer Architecture","marks":84,"creditHours":3},
       {"subject":"Advanced DBMS","marks":89,"creditHours":3},
       {"subject":"Computer Graphics","marks":91,"creditHours":3},
       {"subject":"Information Security","marks":86,"creditHours":3},
       {"subject":"Multivariable Calculus","marks":80,"creditHours":3}
     ]},
-    {"studentId":"S030","name":"Laiba Imran","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S030","name":"Laiba Imran","subjects":[
       {"subject":"Computer Architecture","marks":87,"creditHours":3},
       {"subject":"Advanced DBMS","marks":85,"creditHours":3},
       {"subject":"Computer Graphics","marks":88,"creditHours":3},
       {"subject":"Information Security","marks":82,"creditHours":3},
       {"subject":"Multivariable Calculus","marks":84,"creditHours":3}
     ]},
-    {"studentId":"S031","name":"Mahnoor Tariq","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S031","name":"Mahnoor Tariq","subjects":[
       {"subject":"Computer Architecture","marks":90,"creditHours":3},
       {"subject":"Advanced DBMS","marks":92,"creditHours":3},
       {"subject":"Computer Graphics","marks":86,"creditHours":3},
       {"subject":"Information Security","marks":88,"creditHours":3},
       {"subject":"Multivariable Calculus","marks":85,"creditHours":3}
     ]},
-    {"studentId":"S032","name":"Sidra Fatima","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S032","name":"Sidra Fatima","subjects":[
       {"subject":"Computer Architecture","marks":82,"creditHours":3},
       {"subject":"Advanced DBMS","marks":86,"creditHours":3},
       {"subject":"Computer Graphics","marks":84,"creditHours":3},
       {"subject":"Information Security","marks":87,"creditHours":3},
       {"subject":"Multivariable Calculus","marks":81,"creditHours":3}
     ]},
-    {"studentId":"S033","name":"Sana Ali","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S033","name":"Sana Ali","subjects":[
       {"subject":"Computer Architecture","marks":88,"creditHours":3},
       {"subject":"Advanced DBMS","marks":90,"creditHours":3},
       {"subject":"Computer Graphics","marks":87,"creditHours":3},
       {"subject":"Information Security","marks":85,"creditHours":3},
       {"subject":"Multivariable Calculus","marks":83,"creditHours":3}
     ]},
-    {"studentId":"S034","name":"Zainab Tariq","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S034","name":"Zainab Tariq","subjects":[
       {"subject":"Computer Architecture","marks":85,"creditHours":3},
       {"subject":"Advanced DBMS","marks":83,"creditHours":3},
       {"subject":"Computer Graphics","marks":89,"creditHours":3},
       {"subject":"Information Security","marks":84,"creditHours":3},
       {"subject":"Multivariable Calculus","marks":86,"creditHours":3}
     ]},
-    {"studentId":"S035","name":"Hiba Khan","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S035","name":"Hiba Khan","subjects":[
       {"subject":"Computer Architecture","marks":91,"creditHours":3},
       {"subject":"Advanced DBMS","marks":88,"creditHours":3},
       {"subject":"Computer Graphics","marks":85,"creditHours":3},
       {"subject":"Information Security","marks":90,"creditHours":3},
       {"subject":"Multivariable Calculus","marks":87,"creditHours":3}
     ]},
-    {"studentId":"S036","name":"Amna Ashfaq","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S036","name":"Amna Ashfaq","subjects":[
       {"subject":"Theory of Automata","marks":86,"creditHours":3},
       {"subject":"Object Oriented Analysis","marks":88,"creditHours":3},
       {"subject":"Digital Image Processing","marks":84,"creditHours":3},
       {"subject":"Web Technologies","marks":90,"creditHours":3},
       {"subject":"Probability & Statistics","marks":82,"creditHours":3}
     ]},
-    {"studentId":"S037","name":"Rabia Tariq","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S037","name":"Rabia Tariq","subjects":[
       {"subject":"Theory of Automata","marks":89,"creditHours":3},
       {"subject":"Object Oriented Analysis","marks":85,"creditHours":3},
       {"subject":"Digital Image Processing","marks":87,"creditHours":3},
       {"subject":"Web Technologies","marks":91,"creditHours":3},
       {"subject":"Probability & Statistics","marks":84,"creditHours":3}
     ]},
-    {"studentId":"S038","name":"Noor Ahmed","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S038","name":"Noor Ahmed","subjects":[
       {"subject":"Theory of Automata","marks":83,"creditHours":3},
       {"subject":"Object Oriented Analysis","marks":86,"creditHours":3},
       {"subject":"Digital Image Processing","marks":82,"creditHours":3},
       {"subject":"Web Technologies","marks":88,"creditHours":3},
       {"subject":"Probability & Statistics","marks":80,"creditHours":3}
     ]},
-    {"studentId":"S039","name":"Areeba Malik","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S039","name":"Areeba Malik","subjects":[
       {"subject":"Theory of Automata","marks":90,"creditHours":3},
       {"subject":"Object Oriented Analysis","marks":92,"creditHours":3},
       {"subject":"Digital Image Processing","marks":88,"creditHours":3},
       {"subject":"Web Technologies","marks":86,"creditHours":3},
       {"subject":"Probability & Statistics","marks":85,"creditHours":3}
     ]},
-    {"studentId":"S040","name":"Maha Khalid","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S040","name":"Maha Khalid","subjects":[
       {"subject":"Theory of Automata","marks":85,"creditHours":3},
       {"subject":"Object Oriented Analysis","marks":83,"creditHours":3},
       {"subject":"Digital Image Processing","marks":86,"creditHours":3},
       {"subject":"Web Technologies","marks":89,"creditHours":3},
       {"subject":"Probability & Statistics","marks":81,"creditHours":3}
     ]},
-    {"studentId":"S041","name":"Kiran Shah","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S041","name":"Kiran Shah","subjects":[
       {"subject":"Theory of Automata","marks":87,"creditHours":3},
       {"subject":"Object Oriented Analysis","marks":90,"creditHours":3},
       {"subject":"Digital Image Processing","marks":85,"creditHours":3},
       {"subject":"Web Technologies","marks":84,"creditHours":3},
       {"subject":"Probability & Statistics","marks":88,"creditHours":3}
     ]},
-    {"studentId":"S042","name":"Iqra Raza","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S042","name":"Iqra Raza","subjects":[
       {"subject":"Theory of Automata","marks":84,"creditHours":3},
       {"subject":"Object Oriented Analysis","marks":87,"creditHours":3},
       {"subject":"Digital Image Processing","marks":89,"creditHours":3},
       {"subject":"Web Technologies","marks":85,"creditHours":3},
       {"subject":"Probability & Statistics","marks":83,"creditHours":3}
     ]},
-    {"studentId":"S043","name":"Sadia Tariq","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S043","name":"Sadia Tariq","subjects":[
       {"subject":"Compiler Construction","marks":88,"creditHours":3},
       {"subject":"Parallel Computing","marks":85,"creditHours":3},
       {"subject":"Mobile App Development","marks":90,"creditHours":3},
       {"subject":"Linear Algebra","marks":82,"creditHours":3},
       {"subject":"Internship","marks":87,"creditHours":3}
     ]},
-    {"studentId":"S044","name":"Fatima Noor","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S044","name":"Fatima Noor","subjects":[
       {"subject":"Compiler Construction","marks":86,"creditHours":3},
       {"subject":"Parallel Computing","marks":83,"creditHours":3},
       {"subject":"Mobile App Development","marks":88,"creditHours":3},
       {"subject":"Linear Algebra","marks":84,"creditHours":3},
       {"subject":"Internship","marks":89,"creditHours":3}
     ]},
-    {"studentId":"S045","name":"Alina Ahmed","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S045","name":"Alina Ahmed","subjects":[
       {"subject":"Compiler Construction","marks":90,"creditHours":3},
       {"subject":"Parallel Computing","marks":87,"creditHours":3},
       {"subject":"Mobile App Development","marks":92,"creditHours":3},
       {"subject":"Linear Algebra","marks":85,"creditHours":3},
       {"subject":"Internship","marks":91,"creditHours":3}
     ]},
-    {"studentId":"S046","name":"Mahnoor Iqbal","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S046","name":"Mahnoor Iqbal","subjects":[
       {"subject":"Compiler Construction","marks":84,"creditHours":3},
       {"subject":"Parallel Computing","marks":86,"creditHours":3},
       {"subject":"Mobile App Development","marks":85,"creditHours":3},
       {"subject":"Linear Algebra","marks":88,"creditHours":3},
       {"subject":"Internship","marks":83,"creditHours":3}
     ]},
-    {"studentId":"S047","name":"Hira Khan","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S047","name":"Hira Khan","subjects":[
       {"subject":"Compiler Construction","marks":87,"creditHours":3},
       {"subject":"Parallel Computing","marks":89,"creditHours":3},
       {"subject":"Mobile App Development","marks":86,"creditHours":3},
       {"subject":"Linear Algebra","marks":90,"creditHours":3},
       {"subject":"Internship","marks":85,"creditHours":3}
     ]},
-    {"studentId":"S048","name":"Sana Malik","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S048","name":"Sana Malik","subjects":[
       {"subject":"Compiler Construction","marks":85,"creditHours":3},
       {"subject":"Parallel Computing","marks":82,"creditHours":3},
       {"subject":"Mobile App Development","marks":87,"creditHours":3},
       {"subject":"Linear Algebra","marks":83,"creditHours":3},
       {"subject":"Internship","marks":88,"creditHours":3}
     ]},
-    {"studentId":"S049","name":"Laiba Fatima","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S049","name":"Laiba Fatima","subjects":[
       {"subject":"Compiler Construction","marks":89,"creditHours":3},
       {"subject":"Parallel Computing","marks":88,"creditHours":3},
       {"subject":"Mobile App Development","marks":91,"creditHours":3},
       {"subject":"Linear Algebra","marks":86,"creditHours":3},
       {"subject":"Internship","marks":90,"creditHours":3}
     ]},
-    {"studentId":"S050","name":"Zoya Tariq","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S050","name":"Zoya Tariq","subjects":[
       {"subject":"Software Testing","marks":88,"creditHours":3},
       {"subject":"Visual Programming","marks":92,"creditHours":3},
       {"subject":"Introduction to Marketing","marks":85,"creditHours":2},
       {"subject":"Final Year Project I","marks":90,"creditHours":3},
       {"subject":"Final Year Project II","marks":93,"creditHours":3}
     ]},
-    {"studentId":"S051","name":"Noor Malik","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S051","name":"Noor Malik","subjects":[
       {"subject":"Software Testing","marks":86,"creditHours":3},
       {"subject":"Visual Programming","marks":89,"creditHours":3},
       {"subject":"Introduction to Marketing","marks":83,"creditHours":2},
       {"subject":"Final Year Project I","marks":87,"creditHours":3},
       {"subject":"Final Year Project II","marks":90,"creditHours":3}
     ]},
-    {"studentId":"S052","name":"Saba Khan","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S052","name":"Saba Khan","subjects":[
       {"subject":"Software Testing","marks":90,"creditHours":3},
       {"subject":"Visual Programming","marks":88,"creditHours":3},
       {"subject":"Introduction to Marketing","marks":86,"creditHours":2},
       {"subject":"Final Year Project I","marks":92,"creditHours":3},
       {"subject":"Final Year Project II","marks":91,"creditHours":3}
     ]},
-    {"studentId":"S053","name":"Ayesha Raza","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S053","name":"Ayesha Raza","subjects":[
       {"subject":"Software Testing","marks":84,"creditHours":3},
       {"subject":"Visual Programming","marks":87,"creditHours":3},
       {"subject":"Introduction to Marketing","marks":82,"creditHours":2},
       {"subject":"Final Year Project I","marks":88,"creditHours":3},
       {"subject":"Final Year Project II","marks":89,"creditHours":3}
     ]},
-    {"studentId":"S054","name":"Sidra Malik","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S054","name":"Sidra Malik","subjects":[
       {"subject":"Software Testing","marks":87,"creditHours":3},
       {"subject":"Visual Programming","marks":90,"creditHours":3},
       {"subject":"Introduction to Marketing","marks":84,"creditHours":2},
       {"subject":"Final Year Project I","marks":89,"creditHours":3},
       {"subject":"Final Year Project II","marks":92,"creditHours":3}
     ]},
-    {"studentId":"S055","name":"Huda Ahmed","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S055","name":"Huda Ahmed","subjects":[
       {"subject":"Software Testing","marks":85,"creditHours":3},
       {"subject":"Visual Programming","marks":86,"creditHours":3},
       {"subject":"Introduction to Marketing","marks":88,"creditHours":2},
       {"subject":"Final Year Project I","marks":91,"creditHours":3},
       {"subject":"Final Year Project II","marks":90,"creditHours":3}
     ]},
-    {"studentId":"S056","name":"Areeba Tariq","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S056","name":"Areeba Tariq","subjects":[
       {"subject":"Software Testing","marks":89,"creditHours":3},
       {"subject":"Visual Programming","marks":91,"creditHours":3},
       {"subject":"Introduction to Marketing","marks":87,"creditHours":2},
       {"subject":"Final Year Project I","marks":93,"creditHours":3},
       {"subject":"Final Year Project II","marks":94,"creditHours":3}
     ]},
-    {"studentId":"S057","name":"Nimra Fatima","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S057","name":"Nimra Fatima","subjects":[
       {"subject":"Software Testing","marks":83,"creditHours":3},
       {"subject":"Visual Programming","marks":85,"creditHours":3},
       {"subject":"Introduction to Marketing","marks":81,"creditHours":2},
       {"subject":"Final Year Project I","marks":86,"creditHours":3},
       {"subject":"Final Year Project II","marks":88,"creditHours":3}
     ]},
-    {"studentId":"S058","name":"Maha Raza","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S058","name":"Maha Raza","subjects":[
       {"subject":"Software Testing","marks":91,"creditHours":3},
       {"subject":"Visual Programming","marks":93,"creditHours":3},
       {"subject":"Introduction to Marketing","marks":89,"creditHours":2},
       {"subject":"Final Year Project I","marks":92,"creditHours":3},
       {"subject":"Final Year Project II","marks":95,"creditHours":3}
     ]},
-    {"studentId":"S059","name":"Kiran Ahmed","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S059","name":"Kiran Ahmed","subjects":[
       {"subject":"Software Testing","marks":86,"creditHours":3},
       {"subject":"Visual Programming","marks":88,"creditHours":3},
       {"subject":"Introduction to Marketing","marks":84,"creditHours":2},
       {"subject":"Final Year Project I","marks":90,"creditHours":3},
       {"subject":"Final Year Project II","marks":91,"creditHours":3}
     ]},
-    {"studentId":"S060","name":"Zainab Malik","subjects":[
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S060","name":"Zainab Malik","subjects":[
       {"subject":"Software Testing","marks":88,"creditHours":3},
       {"subject":"Visual Programming","marks":90,"creditHours":3},
       {"subject":"Introduction to Marketing","marks":86,"creditHours":2},
       {"subject":"Final Year Project I","marks":91,"creditHours":3},
       {"subject":"Final Year Project II","marks":92,"creditHours":3}
     ]}
+  ],
+  "campus": [
+    {
+      "campusName": "Main Campus",
+      "country": "Pakistan",
+      "province": "Punjab",
+      "city": "Lahore",
+      "cityCode": "LHR",
+      "location": "Lahore College for women university, Jinnah Town, Lahore, 44444, Pakistan"
+    }
+  ],
+
+  "offCampusResidence": [
+    {
+      "studentId": "S001",
+      "type": "Day Scholar",
+      "streetAddress": "123 Main Street",
+      "apartment": "Suite 4B",
+      "city": "Lahore",
+      "cityCode": "LHR",
+      "province": "Punjab",
+      "landlord": [
+        {
+          "name": "John Doe",
+          "contact": "03001234567"
+        }
+      ]
+    },
+    {
+      "studentId": "S002",
+      "type": "Hostelite",
+      "streetAddress": "456 Campus Road",
+      "apartment": "Hostel Block A",
+      "city": "Lahore",
+      "cityCode": "LHR",
+      "province": "Punjab",
+      "landlord": [
+        {
+          "name": "Jane Smith",
+          "contact": "03009876543"
+        }
+      ]
+    },
+    {
+      "studentId": "S003",
+      "type": "Day Scholar",
+      "streetAddress": "789 Islamabad Avenue",
+      "apartment": "Apartment 2C",
+      "city": "Lahore",
+      "cityCode": "LHR",
+      "province": "Punjab",
+      "landlord": [
+        {
+          "name": "Ali Khan",
+          "contact": "03005556677"
+        }
+      ]
+    },
+    {
+      "studentId": "S004",
+      "type": "Day Scholar",
+      "streetAddress": "321 Lahore Road",
+      "apartment": "Apartment 1A",
+      "city": "Lahore",
+      "cityCode": "LHR",
+      "province": "Punjab",
+      "landlord": [
+        {
+          "name": "Sara Ahmed",
+          "contact": "03001112233"
+        }
+      ]
+    },
+    {
+      "studentId": "S005",
+      "type": "Hostelite",
+      "streetAddress": "654 Faisalabad Street",
+      "apartment": "Hostel Block B",
+      "city": "Lahore",
+      "cityCode": "LHR",
+      "province": "Punjab",
+      "landlord": [
+        {
+          "name": "Muhammad Ali",
+          "contact": "03004445566"
+        }
+      ]
+    },
+    {
+      "studentId": "S006",
+      "type": "Day Scholar",
+      "streetAddress": "987 Rawalpindi Lane",
+      "apartment": "Suite 3C",
+      "city": "Lahore",
+      "cityCode": "LHR",
+      "province": "Punjab",
+      "landlord": [
+        {
+          "name": "Fatima Noor",
+          "contact": "03007778899"
+        }
+      ]
+    },
+    {
+      "studentId": "S007",
+      "type": "Hostelite",
+      "streetAddress": "147 Multan Avenue",
+      "apartment": "Hostel Block C",
+      "city": "Lahore",
+      "cityCode": "LHR",
+      "province": "Punjab",
+      "landlord": [
+        {
+          "name": "Ahmed Khan",
+          "contact": "03002223344"
+        }
+      ]
+    },
+    {
+      "studentId": "S008",
+      "type": "Day Scholar",
+      "streetAddress": "258 Peshawar Road",
+      "apartment": "Apartment 5D",
+      "city": "Lahore",
+      "cityCode": "LHR",
+      "province": "Punjab",
+      "landlord": [
+        {
+          "name": "Zara Tariq",
+          "contact": "03005556677"
+        }
+      ]
+    },
+    {
+      "studentId": "S009",
+      "type": "Hostelite",
+      "streetAddress": "369 Lahore Boulevard",
+      "apartment": "Hostel Block D",
+      "city": "Lahore",
+      "cityCode": "LHR",
+      "province": "Punjab",
+      "landlord": [
+        {
+          "name": "Bilal Raza",
+          "contact": "03008889900"
+        }
+      ]
+    }
   ]
 }
+
+

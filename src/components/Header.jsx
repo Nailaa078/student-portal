@@ -1,17 +1,11 @@
-import { useState } from "react";
 import { Sun, Moon } from "lucide-react";
 import logo from "../assets/universityLogo.jpg";
+import { useTheme } from "../contexts/ThemeContext";
+import Button from './Button';
 
 
 function Header() {
-  const [darkMode, setDarkMode] = useState(false);
-
-  const toggleMode = () => {
-    setDarkMode(!darkMode);
-
-    // Optional: Add dark class to body
-    document.body.classList.toggle("dark");
-  };
+  const { darkMode, toggleMode } = useTheme();
 
   return (
     <nav className="navbar">
@@ -21,15 +15,15 @@ function Header() {
       </div>
 
       <div className="nav-right">
-        <button onClick={toggleMode} className="icon-btn">
+        <Button onClick={toggleMode} className="icon-btn">
           {darkMode ? (
             <Sun size={20} />
           ) : (
             <Moon size={20} />
           )}
-        </button>
+        </Button>
 
-        <button className="logOut">Log Out</button>
+        <Button className="logOut">Log Out</Button>
       </div>
     </nav>
   );

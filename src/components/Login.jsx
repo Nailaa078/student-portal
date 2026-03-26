@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import StudentsData from "../Data/StudentsData.json";
+import Button from './Button';
 
 function LoginForm({ onAuth }) {
 
@@ -81,9 +82,9 @@ function LoginForm({ onAuth }) {
         <label>Remember Me</label>
       </div>
 
-      <button type="submit" className="btn">
+      <Button type="submit">
         Sign In
-      </button>
+      </Button>
 
       <p className="bottom-text">
         Don't have an account?

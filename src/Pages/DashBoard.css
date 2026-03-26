@@ -2,19 +2,26 @@
    display: flex;
    justify-content: space-between;
    align-items: center;
-   padding: 30px 15px  20px 0px;
+   padding: 10px 15px 10px 0px;
    background: #fff;
    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-   height: 29px;
-   /* width: 100%; */
+   height: 58px;
+ }
+
+  body.dark .navbar {
+   background: #1a1a3e;
  }
 
  .main-content {
    flex: 1;
    display: flex;
    flex-direction: column;
-   overflow-y: auto;
-   height: 100vh;
+   min-height: 100vh;
+   margin-left: 90px;
+ }
+
+ .content-area {
+   flex: 1;
  }
 
  body.dark .main-content {
@@ -50,7 +57,7 @@
  }
 
  .icon-btn {
-   background: transparent;
+   background: #09459e;
    border: none;
    cursor: pointer;
    padding: 6px;
@@ -77,34 +84,14 @@
    background: rgb(129, 31, 31);
    color: white;
  }
-
- /* footer styling */
- .footer {
-   padding: 3px;
-   background: #dbd8d8;
-   text-align: center;
-   margin-bottom: 0%;
-   font-size: small;
- }
-
- body.dark footer {
-   background: #1a1a3e;
- }
-
- body.dark footer p {
-   color: white;
- }
-
- /* toggle styling */
- body.dark {
-   background: linear-gradient(135deg, #09459e 0%, #1976d2 50%, #29679a 100%);
-   color: white;
- }
-
- body.dark .navbar {
-   background: #1a1a3e;
- }
-
+body.dark .logOut{
+  background: red;
+}
+/* toggle styling */
+body.dark {
+  background: linear-gradient(135deg, #09459e 0%, #1976d2 50%, #29679a 100%);
+  color: white;
+}
 
  /* hero section */
  .hero-section {
@@ -114,8 +101,6 @@
    height: 300px;
    background: #f4f6fb;
    padding: 0px;
-   /* border-radius: 10px; */
-   overflow: hidden;
    position: relative;
  }
 
@@ -175,54 +160,276 @@
  }
 
  /* hero cart */
- .stat-card {
-   display: flex;
-   align-items: center;
-   justify-content: space-around;
-   gap: 5px;
-   background: white;
-   padding: 20px;
-   margin: 2px;
-   border-radius: 15px;
-   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
-   width: 200px;
- }
+ .stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:20px;
+  padding:15px 10px;
+  max-width:1099px;
+  margin:auto;
+}
 
- .icon-box {
-   width: 45px;
-   height: 45px;
-   border-radius: 12px;
-   display: flex;
-   align-items: center;
-   justify-content: center;
- }
+.home-card{
+  border-radius:5px;
+  overflow:hidden;
+  background:white;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  cursor:pointer;
+  transition:0.3s;
+}
 
- .stat-content h2 {
-   margin: 0;
-   font-size: 20px;
- }
+.home-card:hover{
+  transform:translateY(-5px);
+}
 
- .stat-title {
-   margin: 3px 0;
-   font-size: 14px;
-   font-weight: 600;
- }
-
- .stat-subtitle {
-   font-size: 12px;
-   color: gray;
- }
-
- .stat-card-container {
-   margin-left: 20px;
- }
-
- body.dark .stat-card {
+/* Family and Friends */
+ .family-friend-card {
+   border-radius: 5px;
    background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+   box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+   padding: 10px;
+   margin: 0;
+   transition: 0.3s;
+   color: white;
+   position: relative;
+   border: 2px solid #ccc;
  }
 
- body.dark .stat-content h2,
- body.dark .stat-title,
- body.dark .stat-subtitle {
-   color: white;
- }
+.family-friend-card:hover {
+  transform: translateY(-5px);
+}
+
+.card-actions {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  display: flex;
+  gap: 5px;
+}
+
+.add-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border: 2px dashed #ccc;
+}
+
+.add-symbol {
+  font-size: 48px;
+  color: #ccc;
+}
+
+.add-card:hover .add-symbol {
+  color: #666;
+}
+
+.add-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.add-card-form input {
+  padding: 5px;
+}
+
+.add-card-form button {
+  padding: 5px 10px;
+  margin-top: 5px;
+}
+body.dark .family-friend-card {
+  background: white !important;
+  color: black !important;
+}
+
+body.dark .family-friend-card p{
+  color:black;
+}
+
+body.dark .family-friend-card strong {
+  color: black !important;
+}
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  overflow-y: auto;
+  max-height: 500px;
+  gap: 10px;
+  padding: 3px 0;
+}
+
+.add-form {
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-width: 300px;
+}
+
+.add-form input {
+  padding:3px;
+}
+
+.add-form button {
+  padding: 5px 10px;
+  margin-top: 5px;
+}
+
+.card-image{
+  position:relative;
+  height:150px;
+}
+
+.card-image img{
+  width:100%;
+  height:100%;
+  object-fit: fill;
+}
+
+.card-title{
+  position:absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.6);
+  color:white;
+  font-size:15px;
+  font-weight:400;
+  width: 100%;
+  text-align: center;
+}
+
+.card-desc{
+  background:#eee;
+  padding:10px;
+  margin: 10px;
+  font-size:14px;
+  color:#333;
+}
+
+.card-icon{
+  text-align:center;
+  font-size:40px;
+  margin-bottom:10px;
+}
+
+body.dark .card-desc {
+  color : black; 
+}
+body.dark  .card-para{
+  color : black;
+}
+
+/* info card for personal info and student identity */
+.info-card {
+  border-radius: 5px;
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  padding: 20px;
+  margin: 20px;
+  width: 93%;
+  color: white;
+}
+
+body.dark .info-card {
+  background: white !important;
+  color: black !important;
+}
+
+body.dark .info-card .MuiTypography-root {
+  color: black !important;
+}
+
+body.dark .info-card strong {
+  color: black !important;
+}
+  /* footer styling */
+ .footer {
+  padding: 20px 10% 10px 10%; 
+  background: #dbd8d8;
+  color: #333;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 5px;
+}
+
+.footer-section h3 {
+  color: #333;
+  font-size: 1.2rem;
+  margin-bottom: 5px;
+}
+
+.links-grid {
+  display: flex;
+  gap: 50px;
+}
+
+.links-grid ul {
+  list-style: none;
+  padding: 0;
+}
+
+.links-grid li {
+  margin-bottom: 3px;
+}
+
+.links-grid a {
+  color: #1a1a3e; 
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.links-grid a:hover {
+  text-decoration: underline;
+}
+
+.footer-address {
+  text-align: right;
+  font-size: 13px;
+  color: #555;
+}
+
+.footer-bottom {
+  padding-top: 10px;
+  font-size: 11px;
+  color: #666;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+body.dark footer {
+  background: #1a1a3e;
+}
+
+body.dark footer p, 
+body.dark footer h3,
+body.dark .footer-address {
+  color: white;
+}
+
+body.dark .links-grid a {
+  color: white;
+}
+/* student info */
+body.dark .student-info-menu {
+ background: #0D41A7;
+ color: white;
+}
+body.dark .student-info-profile{
+  background: #0D41A7;
+  color: white;
+}
+
+.student-info-right::-webkit-scrollbar {
+  display: none;
+}
+
+.student-info-right {
+  scrollbar-width: none;
+}

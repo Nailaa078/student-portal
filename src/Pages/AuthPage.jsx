@@ -1,6 +1,7 @@
 import { useState } from "react";
 import LoginForm from "../components/Login";
 import RegisterForm from "../components/Register";
+import Button from "../components/Button";
 import "../Pages/AuthPage.css";
 function AuthPage({ onAuth }) {
   const [activeTab, setActiveTab] = useState("login");
@@ -11,19 +12,19 @@ function AuthPage({ onAuth }) {
         <h2 className="title">Student Portal</h2>
 
         <div className="tabs">
-          <button
+          <Button
             className={activeTab === "login" ? "active" : ""}
             onClick={() => setActiveTab("login")}
           >
             Signin
-          </button>
+          </Button>
 
-          <button
+          <Button
             className={activeTab === "register" ? "active" : ""}
             onClick={() => setActiveTab("register")}
           >
             Register
-          </button>
+          </Button>
         </div>
 
         <div className="form-container">
