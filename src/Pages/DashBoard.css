@@ -128,17 +128,6 @@ body.dark {
    color: #444;
  }
 
- /* now added */
- body.dark .hero-section {
-   background: linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #42a5f5 100%);
- }
-
- body.dark h1,
- body.dark h3,
- body.dark p {
-   color: white;
- }
-
  /* RIGHT IMAGE */
  .hero-right {
    width: 70%;

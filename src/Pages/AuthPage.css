@@ -82,11 +82,11 @@ body.dark .form{
 }
 
 body.dark .btn {
-  background: linear-gradient(90deg, #1976d2 0%, #42a5f5 100%);
+  background: #2f6fed;
 }
 
 body.dark .btn:hover {
-  background: linear-gradient(90deg, #0d47a1 0%, #1976d2 100%);
+  background: #2e5ebd;
 }
 
 .bottom-text {
