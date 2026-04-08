@@ -4,7 +4,7 @@
 
     {"studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S002","CardID":"IDS002","name":"Zainab Raza","fatherName":"Raza Ahmed","location":"Karachi","rollNo":"002","department":"Computer Science","email":"zainab8@uni.edu","semester":2,"password":"pass2","family":[{"name":"Raza Ahmed","relation":"Father","contact":"03001234568","address":"Karachi","email":"raza.ahmed@uni.edu"}],"friends":[{"name":"Ali Raza","relation":"Friend","contact":"03009876544","address":"Lahore","email":"ali.raza@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Sindh","city":"Karachi","streetAddress":"456 Karachi Road","cityCode":"KHI"},"session":"2026-2030","semesterTerms":["Spring 2026","Fall 2026"],"semesterCredits":[{"term":"Spring 2026","attainedCredits":30},{"term":"Fall 2026","attainedCredits":32}]},
 
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S003","CardID":"IDS003","name":"Noor Batool","fatherName":"Batool Khan","location":"Islamabad","rollNo":"003","department":"Computer Science","email":"noor15@uni.edu","semester":3,"password":"pass3","family":[{"name":"Batool Khan","relation":"Father","contact":"03001234569","address":"Lahore","email":"batool.khan@uni.edu"}],"friends":[{"name":"Fatima Batool","relation":"Friend","contact":"03009876545","address":"Rawalpindi","email":"fatima.batool@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Punjab","city":"Lahore","streetAddress":"789 Islamabad Avenue","cityCode":"LHR"},"session":"2025-2029","semesterTerms":["Fall 2025","Spring 2026","Fall 2026"],"semesterCredits":[{"term":"Fall 2025","attainedCredits":36},{"term":"Spring 2026","attainedCredits":38},{"term":"Fall 2026","attainedCredits":35}],"droppedCourses":[{"courseId":"C301","term":"Fall 2025"},{"courseId":"C302","term":"Spring 2026"}]},
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S003","CardID":"IDS003","name":"Noor Batool","fatherName":"Batool Khan","location":"Islamabad","rollNo":"003","department":"Computer Science","email":"noor15@uni.edu","semester":3,"password":"pass3","family":[{"name":"Batool Khan","relation":"Father","contact":"03001234569","address":"Lahore","email":"batool.khan@uni.edu"}],"friends":[{"name":"Fatima Batool","relation":"Friend","contact":"03009876545","address":"Rawalpindi","email":"fatima.batool@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Punjab","city":"Lahore","streetAddress":"789 Islamabad Avenue","cityCode":"LHR"},"session":"2025-2029","semesterTerms":["Fall 2025","Spring 2026","Fall 2026"],"semesterCredits":[{"term":"Fall 2025","attainedCredits":36},{"term":"Spring 2026","attainedCredits":38},{"term":"Fall 2026","attainedCredits":35}],"droppedCourses":[{"courseId":"C301","term":"Fall 2025"}]},
 
     {"studentProfile":"../assets/ProfilePhoto.jpg", "studentIdNumber":"S004","CardID":"IDS004","name":"Mehwish Ali","fatherName":"Ali Raza","location":"Lahore","rollNo":"004","department":"Computer Science","email":"mehwish22@uni.edu","semester":4,"password":"pass4","family":[{"name":"Ali Raza","relation":"Father","contact":"03001234570","address":"Lahore","email":"ali.raza@uni.edu"}],"friends":[{"name":"Mehwish Ahmed","relation":"Friend","contact":"03009876546","address":"Islamabad","email":"mehwish.ahmed@friend.com"}],"permanentAddress":{"country":"Pakistan","province":"Punjab","city":"Lahore","streetAddress":"321 Lahore Road","cityCode":"LHR"},"session":"2025-2029","semesterTerms":["Spring 2025","Fall 2025","Spring 2026","Fall 2026"],"semesterCredits":[{"term":"Spring 2025","attainedCredits":36},{"term":"Fall 2025","attainedCredits":34},{"term":"Spring 2026","attainedCredits":34},{"term":"Fall 2026","attainedCredits":43}],"droppedCourses":[{"courseId":"C401","term":"Spring 2025"}]},
 
@@ -205,425 +205,280 @@
   ],
 
   "results": [
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S001","name":"Ayesha Khan","subjects":[
-      {"subject":"Programming Fundamentals","marks":85,"creditHours":3},
-      {"subject":"Digital Logic Design","marks":78,"creditHours":3},
-      {"subject":"Functional English","marks":88,"creditHours":2},
-      {"subject":"ICT Applications","marks":92,"creditHours":2},
-      {"subject":"Islamic Studies","marks":90,"creditHours":2}
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S001","name":"Ayesha Khan","semesters":[
+      {"semester":1}
     ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S002","name":"Fatima Ali","subjects":[
-      {"subject":"Programming Fundamentals","marks":75,"creditHours":3},
-      {"subject":"Digital Logic Design","marks":82,"creditHours":3},
-      {"subject":"Functional English","marks":80,"creditHours":2},
-      {"subject":"ICT Applications","marks":88,"creditHours":2},
-      {"subject":"Islamic Studies","marks":85,"creditHours":2}
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S002","name":"Zainab Raza","semesters":[
+      {"semester":1,"subjects":[
+        {"subject":"Programming Fundamentals","marks":88,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":82,"creditHours":3},
+        {"subject":"Functional English","marks":85,"creditHours":2},
+        {"subject":"ICT Applications","marks":90,"creditHours":2},
+        {"subject":"Islamic Studies","marks":87,"creditHours":2}
+      ],"gpa":3.56}
     ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S003","name":"Hina Ahmed","subjects":[
-      {"subject":"Programming Fundamentals","marks":90,"creditHours":3},
-      {"subject":"Digital Logic Design","marks":85,"creditHours":3},
-      {"subject":"Functional English","marks":82,"creditHours":2},
-      {"subject":"ICT Applications","marks":87,"creditHours":2},
-      {"subject":"Islamic Studies","marks":88,"creditHours":2}
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S003","name":"Noor Batool","semesters":[
+      {"semester":1,"subjects":[
+        {"subject":"Programming Fundamentals","marks":90,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":85,"creditHours":3},
+        {"subject":"Functional English","marks":88,"creditHours":2},
+        {"subject":"ICT Applications","marks":92,"creditHours":2},
+        {"subject":"Islamic Studies","marks":87,"creditHours":2}
+      ],"gpa":3.82},
+      {"semester":2,"subjects":[
+        {"subject":"Object Oriented Programming","marks":85,"creditHours":3},
+        {"subject":"Computer Organization","marks":88,"creditHours":3},
+        {"subject":"Computer Networks","marks":90,"creditHours":3},
+        {"subject":"Expository Writing","marks":82,"creditHours":2},
+        {"subject":"Discrete Structures","marks":87,"creditHours":3}
+      ],"gpa":3.65},
+      {"semester":3,"subjects":[{"subject":"Data Structures","marks":"-","creditHours":3}],"gpa":"-"}
     ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S004","name":"Mariam Asif","subjects":[
-      {"subject":"Programming Fundamentals","marks":78,"creditHours":3},
-      {"subject":"Digital Logic Design","marks":80,"creditHours":3},
-      {"subject":"Functional English","marks":85,"creditHours":2},
-      {"subject":"ICT Applications","marks":90,"creditHours":2},
-      {"subject":"Islamic Studies","marks":83,"creditHours":2}
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S004","name":"Mehwish Ali","semesters":[
+      {"semester":1,"subjects":[
+        {"subject":"Programming Fundamentals","marks":87,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":82,"creditHours":3},
+        {"subject":"Functional English","marks":85,"creditHours":2},
+        {"subject":"ICT Applications","marks":90,"creditHours":2},
+        {"subject":"Islamic Studies","marks":88,"creditHours":2}
+      ],"gpa":3.58},
+      {"semester":2,"subjects":[
+        {"subject":"Object Oriented Programming","marks":88,"creditHours":3},
+        {"subject":"Computer Organization","marks":90,"creditHours":3},
+        {"subject":"Computer Networks","marks":85,"creditHours":3},
+        {"subject":"Expository Writing","marks":82,"creditHours":2},
+        {"subject":"Discrete Structures","marks":87,"creditHours":3}
+      ],"gpa":3.58},
+      {"semester":3,"subjects":[
+        {"subject":"Data Structures","marks":89,"creditHours":3},
+        {"subject":"Artificial Intelligence","marks":85,"creditHours":3},
+        {"subject":"Software Engineering","marks":88,"creditHours":3},
+        {"subject":"Applied Physics","marks":80,"creditHours":2},
+        {"subject":"Calculus","marks":84,"creditHours":3}
+      ],"gpa":3.57},
+      {"semester":4,"subjects":[{"subject":"Analysis of Algorithms","marks":"-","creditHours":3}],"gpa":"-"}
     ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S005","name":"Sara Noor","subjects":[
-      {"subject":"Programming Fundamentals","marks":88,"creditHours":3},
-      {"subject":"Digital Logic Design","marks":86,"creditHours":3},
-      {"subject":"Functional English","marks":90,"creditHours":2},
-      {"subject":"ICT Applications","marks":85,"creditHours":2},
-      {"subject":"Islamic Studies","marks":87,"creditHours":2}
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S005","name":"Ayesha Rehman","semesters":[
+      {"semester":1,"subjects":[
+        {"subject":"Programming Fundamentals","marks":85,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":88,"creditHours":3},
+        {"subject":"Functional English","marks":90,"creditHours":2},
+        {"subject":"ICT Applications","marks":87,"creditHours":2},
+        {"subject":"Islamic Studies","marks":92,"creditHours":2}
+      ],"gpa":3.68},
+      {"semester":2,"subjects":[
+        {"subject":"Object Oriented Programming","marks":88,"creditHours":3},
+        {"subject":"Computer Organization","marks":85,"creditHours":3},
+        {"subject":"Computer Networks","marks":90,"creditHours":3},
+        {"subject":"Expository Writing","marks":84,"creditHours":2},
+        {"subject":"Discrete Structures","marks":87,"creditHours":3}
+      ],"gpa":3.58},
+      {"semester":3,"subjects":[
+        {"subject":"Data Structures","marks":86,"creditHours":3},
+        {"subject":"Artificial Intelligence","marks":89,"creditHours":3},
+        {"subject":"Software Engineering","marks":85,"creditHours":3},
+        {"subject":"Applied Physics","marks":82,"creditHours":2},
+        {"subject":"Calculus","marks":88,"creditHours":3}
+      ],"gpa":3.57},
+      {"semester":4,"subjects":[
+        {"subject":"Analysis of Algorithms","marks":87,"creditHours":3},
+        {"subject":"Database Systems","marks":90,"creditHours":3},
+        {"subject":"Operating Systems","marks":85,"creditHours":3},
+        {"subject":"Entrepreneurship","marks":88,"creditHours":2},
+        {"subject":"Arts & Humanities","marks":82,"creditHours":2}
+      ],"gpa":3.68},
+      {"semester":5,"subjects":[{"subject":"Computer Architecture","marks":"-","creditHours":3}],"gpa":"-"}
     ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S006","name":"Iqra Malik","subjects":[
-      {"subject":"Programming Fundamentals","marks":82,"creditHours":3},
-      {"subject":"Digital Logic Design","marks":79,"creditHours":3},
-      {"subject":"Functional English","marks":86,"creditHours":2},
-      {"subject":"ICT Applications","marks":91,"creditHours":2},
-      {"subject":"Islamic Studies","marks":84,"creditHours":2}
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S006","name":"Amna Ashfaq","semesters":[
+      {"semester":1,"subjects":[
+        {"subject":"Programming Fundamentals","marks":86,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":89,"creditHours":3},
+        {"subject":"Functional English","marks":85,"creditHours":2},
+        {"subject":"ICT Applications","marks":90,"creditHours":2},
+        {"subject":"Islamic Studies","marks":88,"creditHours":2}
+      ],"gpa":3.68},
+      {"semester":2,"subjects":[
+        {"subject":"Object Oriented Programming","marks":87,"creditHours":3},
+        {"subject":"Computer Organization","marks":85,"creditHours":3},
+        {"subject":"Computer Networks","marks":88,"creditHours":3},
+        {"subject":"Expository Writing","marks":82,"creditHours":2},
+        {"subject":"Discrete Structures","marks":90,"creditHours":3}
+      ],"gpa":3.58},
+      {"semester":3,"subjects":[
+        {"subject":"Data Structures","marks":88,"creditHours":3},
+        {"subject":"Artificial Intelligence","marks":85,"creditHours":3},
+        {"subject":"Software Engineering","marks":87,"creditHours":3},
+        {"subject":"Applied Physics","marks":80,"creditHours":2},
+        {"subject":"Calculus","marks":84,"creditHours":3}
+      ],"gpa":3.57},
+      {"semester":4,"subjects":[
+        {"subject":"Analysis of Algorithms","marks":86,"creditHours":3},
+        {"subject":"Database Systems","marks":89,"creditHours":3},
+        {"subject":"Operating Systems","marks":85,"creditHours":3},
+        {"subject":"Entrepreneurship","marks":88,"creditHours":2},
+        {"subject":"Arts & Humanities","marks":82,"creditHours":2}
+      ],"gpa":3.68},
+      {"semester":5,"subjects":[
+        {"subject":"Computer Architecture","marks":87,"creditHours":3},
+        {"subject":"Advanced DBMS","marks":85,"creditHours":3},
+        {"subject":"Computer Graphics","marks":88,"creditHours":3},
+        {"subject":"Information Security","marks":90,"creditHours":3},
+        {"subject":"Multivariable Calculus","marks":82,"creditHours":3}
+      ],"gpa":3.57},
+      {"semester":6,"subjects":[{"subject":"Theory of Automata","marks":"-","creditHours":3}],"gpa":"-"}
     ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S007","name":"Laiba Shah","subjects":[
-      {"subject":"Programming Fundamentals","marks":76,"creditHours":3},
-      {"subject":"Digital Logic Design","marks":83,"creditHours":3},
-      {"subject":"Functional English","marks":81,"creditHours":2},
-      {"subject":"ICT Applications","marks":86,"creditHours":2},
-      {"subject":"Islamic Studies","marks":89,"creditHours":2}
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S007","name":"Sadia Tariq","semesters":[
+      {"semester":1,"subjects":[
+        {"subject":"Programming Fundamentals","marks":88,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":85,"creditHours":3},
+        {"subject":"Functional English","marks":87,"creditHours":2},
+        {"subject":"ICT Applications","marks":90,"creditHours":2},
+        {"subject":"Islamic Studies","marks":92,"creditHours":2}
+      ],"gpa":3.68},
+      {"semester":2,"subjects":[
+        {"subject":"Object Oriented Programming","marks":86,"creditHours":3},
+        {"subject":"Computer Organization","marks":88,"creditHours":3},
+        {"subject":"Computer Networks","marks":85,"creditHours":3},
+        {"subject":"Expository Writing","marks":82,"creditHours":2},
+        {"subject":"Discrete Structures","marks":87,"creditHours":3}
+      ],"gpa":3.58},
+      {"semester":3,"subjects":[
+        {"subject":"Data Structures","marks":89,"creditHours":3},
+        {"subject":"Artificial Intelligence","marks":85,"creditHours":3},
+        {"subject":"Software Engineering","marks":88,"creditHours":3},
+        {"subject":"Applied Physics","marks":80,"creditHours":2},
+        {"subject":"Calculus","marks":84,"creditHours":3}
+      ],"gpa":3.57},
+      {"semester":4,"subjects":[
+        {"subject":"Analysis of Algorithms","marks":87,"creditHours":3},
+        {"subject":"Database Systems","marks":90,"creditHours":3},
+        {"subject":"Operating Systems","marks":85,"creditHours":3},
+        {"subject":"Entrepreneurship","marks":88,"creditHours":2},
+        {"subject":"Arts & Humanities","marks":82,"creditHours":2}
+      ],"gpa":3.68},
+      {"semester":5,"subjects":[
+        {"subject":"Computer Architecture","marks":86,"creditHours":3},
+        {"subject":"Advanced DBMS","marks":88,"creditHours":3},
+        {"subject":"Computer Graphics","marks":85,"creditHours":3},
+        {"subject":"Information Security","marks":90,"creditHours":3},
+        {"subject":"Multivariable Calculus","marks":82,"creditHours":3}
+      ],"gpa":3.57},
+      {"semester":6,"subjects":[
+        {"subject":"Theory of Automata","marks":"-","creditHours":3},
+        {"subject":"Object Oriented Analysis","marks":85,"creditHours":3},
+        {"subject":"Digital Image Processing","marks":88,"creditHours":3},
+        {"subject":"Web Technologies","marks":90,"creditHours":3},
+        {"subject":"Probability & Statistics","marks":82,"creditHours":3}
+      ],"gpa":3.39}
     ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S008","name":"Zainab Raza","subjects":[
-      {"subject":"Object Oriented Programming","marks":90,"creditHours":3},
-      {"subject":"Computer Organization","marks":85,"creditHours":3},
-      {"subject":"Computer Networks","marks":88,"creditHours":3},
-      {"subject":"Expository Writing","marks":82,"creditHours":2},
-      {"subject":"Discrete Structures","marks":87,"creditHours":3}
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S008","name":"Zoya Tariq","semesters":[
+      {"semester":1,"subjects":[
+        {"subject":"Programming Fundamentals","marks":89,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":86,"creditHours":3},
+        {"subject":"Functional English","marks":88,"creditHours":2},
+        {"subject":"ICT Applications","marks":90,"creditHours":2},
+        {"subject":"Islamic Studies","marks":85,"creditHours":2}
+      ],"gpa":3.75},
+      {"semester":2,"subjects":[
+        {"subject":"Object Oriented Programming","marks":87,"creditHours":3},
+        {"subject":"Computer Organization","marks":85,"creditHours":3},
+        {"subject":"Computer Networks","marks":88,"creditHours":3},
+        {"subject":"Expository Writing","marks":82,"creditHours":2},
+        {"subject":"Discrete Structures","marks":90,"creditHours":3}
+      ],"gpa":3.58},
+      {"semester":3,"subjects":[
+        {"subject":"Data Structures","marks":88,"creditHours":3},
+        {"subject":"Artificial Intelligence","marks":85,"creditHours":3},
+        {"subject":"Software Engineering","marks":87,"creditHours":3},
+        {"subject":"Applied Physics","marks":80,"creditHours":2},
+        {"subject":"Calculus","marks":84,"creditHours":3}
+      ],"gpa":3.57},
+      {"semester":4,"subjects":[
+        {"subject":"Analysis of Algorithms","marks":86,"creditHours":3},
+        {"subject":"Database Systems","marks":89,"creditHours":3},
+        {"subject":"Operating Systems","marks":85,"creditHours":3},
+        {"subject":"Entrepreneurship","marks":88,"creditHours":2},
+        {"subject":"Arts & Humanities","marks":82,"creditHours":2}
+      ],"gpa":3.68},
+      {"semester":5,"subjects":[
+        {"subject":"Computer Architecture","marks":87,"creditHours":3},
+        {"subject":"Advanced DBMS","marks":85,"creditHours":3},
+        {"subject":"Computer Graphics","marks":88,"creditHours":3},
+        {"subject":"Information Security","marks":90,"creditHours":3},
+        {"subject":"Multivariable Calculus","marks":82,"creditHours":3}
+      ],"gpa":3.57},
+      {"semester":6,"subjects":[
+        {"subject":"Theory of Automata","marks":86,"creditHours":3},
+        {"subject":"Object Oriented Analysis","marks":88,"creditHours":3},
+        {"subject":"Digital Image Processing","marks":84,"creditHours":3},
+        {"subject":"Web Technologies","marks":90,"creditHours":3},
+        {"subject":"Probability & Statistics","marks":82,"creditHours":3}
+      ],"gpa":3.39},
+      {"semester":7,"subjects":[
+        {"subject":"Compiler Construction","marks":"-","creditHours":3},
+        {"subject":"Parallel Computing","marks":85,"creditHours":3},
+        {"subject":"Mobile App Development","marks":88,"creditHours":3},
+        {"subject":"Linear Algebra","marks":82,"creditHours":3},
+        {"subject":"Internship","marks":87,"creditHours":3}
+      ],"gpa":3.57}
     ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S009","name":"Komal Tariq","subjects":[
-      {"subject":"Object Oriented Programming","marks":84,"creditHours":3},
-      {"subject":"Computer Organization","marks":80,"creditHours":3},
-      {"subject":"Computer Networks","marks":86,"creditHours":3},
-      {"subject":"Expository Writing","marks":88,"creditHours":2},
-      {"subject":"Discrete Structures","marks":83,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S010","name":"Mahnoor Khalid","subjects":[
-      {"subject":"Object Oriented Programming","marks":87,"creditHours":3},
-      {"subject":"Computer Organization","marks":82,"creditHours":3},
-      {"subject":"Computer Networks","marks":85,"creditHours":3},
-      {"subject":"Expository Writing","marks":90,"creditHours":2},
-      {"subject":"Discrete Structures","marks":86,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S011","name":"Aliza Sheikh","subjects":[
-      {"subject":"Object Oriented Programming","marks":92,"creditHours":3},
-      {"subject":"Computer Organization","marks":88,"creditHours":3},
-      {"subject":"Computer Networks","marks":90,"creditHours":3},
-      {"subject":"Expository Writing","marks":85,"creditHours":2},
-      {"subject":"Discrete Structures","marks":89,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S012","name":"Areeba Saeed","subjects":[
-      {"subject":"Object Oriented Programming","marks":79,"creditHours":3},
-      {"subject":"Computer Organization","marks":84,"creditHours":3},
-      {"subject":"Computer Networks","marks":81,"creditHours":3},
-      {"subject":"Expository Writing","marks":87,"creditHours":2},
-      {"subject":"Discrete Structures","marks":85,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S013","name":"Hafsa Qureshi","subjects":[
-      {"subject":"Object Oriented Programming","marks":86,"creditHours":3},
-      {"subject":"Computer Organization","marks":83,"creditHours":3},
-      {"subject":"Computer Networks","marks":87,"creditHours":3},
-      {"subject":"Expository Writing","marks":84,"creditHours":2},
-      {"subject":"Discrete Structures","marks":88,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S014","name":"Sadia Hassan","subjects":[
-      {"subject":"Object Oriented Programming","marks":81,"creditHours":3},
-      {"subject":"Computer Organization","marks":86,"creditHours":3},
-      {"subject":"Computer Networks","marks":83,"creditHours":3},
-      {"subject":"Expository Writing","marks":89,"creditHours":2},
-      {"subject":"Discrete Structures","marks":84,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S015","name":"Noor Batool","subjects":[
-      {"subject":"Data Structures","marks":92,"creditHours":3},
-      {"subject":"Artificial Intelligence","marks":88,"creditHours":3},
-      {"subject":"Software Engineering","marks":85,"creditHours":3},
-      {"subject":"Applied Physics","marks":78,"creditHours":2},
-      {"subject":"Calculus","marks":83,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S016","name":"Amna Saleem","subjects":[
-      {"subject":"Data Structures","marks":85,"creditHours":3},
-      {"subject":"Artificial Intelligence","marks":82,"creditHours":3},
-      {"subject":"Software Engineering","marks":88,"creditHours":3},
-      {"subject":"Applied Physics","marks":80,"creditHours":2},
-      {"subject":"Calculus","marks":86,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S017","name":"Rabia Khan","subjects":[
-      {"subject":"Data Structures","marks":89,"creditHours":3},
-      {"subject":"Artificial Intelligence","marks":86,"creditHours":3},
-      {"subject":"Software Engineering","marks":90,"creditHours":3},
-      {"subject":"Applied Physics","marks":82,"creditHours":2},
-      {"subject":"Calculus","marks":84,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S018","name":"Iqra Javed","subjects":[
-      {"subject":"Data Structures","marks":87,"creditHours":3},
-      {"subject":"Artificial Intelligence","marks":84,"creditHours":3},
-      {"subject":"Software Engineering","marks":86,"creditHours":3},
-      {"subject":"Applied Physics","marks":79,"creditHours":2},
-      {"subject":"Calculus","marks":88,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S019","name":"Sidra Yousaf","subjects":[
-      {"subject":"Data Structures","marks":90,"creditHours":3},
-      {"subject":"Artificial Intelligence","marks":87,"creditHours":3},
-      {"subject":"Software Engineering","marks":84,"creditHours":3},
-      {"subject":"Applied Physics","marks":81,"creditHours":2},
-      {"subject":"Calculus","marks":85,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S020","name":"Saba Ahmed","subjects":[
-      {"subject":"Data Structures","marks":83,"creditHours":3},
-      {"subject":"Artificial Intelligence","marks":80,"creditHours":3},
-      {"subject":"Software Engineering","marks":87,"creditHours":3},
-      {"subject":"Applied Physics","marks":85,"creditHours":2},
-      {"subject":"Calculus","marks":82,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S021","name":"Ayesha Tariq","subjects":[
-      {"subject":"Data Structures","marks":86,"creditHours":3},
-      {"subject":"Artificial Intelligence","marks":89,"creditHours":3},
-      {"subject":"Software Engineering","marks":91,"creditHours":3},
-      {"subject":"Applied Physics","marks":83,"creditHours":2},
-      {"subject":"Calculus","marks":87,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S022","name":"Mehwish Ali","subjects":[
-      {"subject":"Analysis of Algorithms","marks":87,"creditHours":3},
-      {"subject":"Database Systems","marks":90,"creditHours":3},
-      {"subject":"Operating Systems","marks":85,"creditHours":3},
-      {"subject":"Entrepreneurship","marks":88,"creditHours":2},
-      {"subject":"Arts & Humanities","marks":82,"creditHours":2}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S023","name":"Nimra Iqbal","subjects":[
-      {"subject":"Analysis of Algorithms","marks":84,"creditHours":3},
-      {"subject":"Database Systems","marks":86,"creditHours":3},
-      {"subject":"Operating Systems","marks":82,"creditHours":3},
-      {"subject":"Entrepreneurship","marks":85,"creditHours":2},
-      {"subject":"Arts & Humanities","marks":80,"creditHours":2}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S024","name":"Kiran Rauf","subjects":[
-      {"subject":"Analysis of Algorithms","marks":89,"creditHours":3},
-      {"subject":"Database Systems","marks":87,"creditHours":3},
-      {"subject":"Operating Systems","marks":88,"creditHours":3},
-      {"subject":"Entrepreneurship","marks":90,"creditHours":2},
-      {"subject":"Arts & Humanities","marks":84,"creditHours":2}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S025","name":"Zoya Ashraf","subjects":[
-      {"subject":"Analysis of Algorithms","marks":82,"creditHours":3},
-      {"subject":"Database Systems","marks":85,"creditHours":3},
-      {"subject":"Operating Systems","marks":80,"creditHours":3},
-      {"subject":"Entrepreneurship","marks":86,"creditHours":2},
-      {"subject":"Arts & Humanities","marks":83,"creditHours":2}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S026","name":"Huda Tariq","subjects":[
-      {"subject":"Analysis of Algorithms","marks":88,"creditHours":3},
-      {"subject":"Database Systems","marks":91,"creditHours":3},
-      {"subject":"Operating Systems","marks":86,"creditHours":3},
-      {"subject":"Entrepreneurship","marks":84,"creditHours":2},
-      {"subject":"Arts & Humanities","marks":87,"creditHours":2}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S027","name":"Sania Malik","subjects":[
-      {"subject":"Analysis of Algorithms","marks":85,"creditHours":3},
-      {"subject":"Database Systems","marks":83,"creditHours":3},
-      {"subject":"Operating Systems","marks":87,"creditHours":3},
-      {"subject":"Entrepreneurship","marks":89,"creditHours":2},
-      {"subject":"Arts & Humanities","marks":81,"creditHours":2}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S028","name":"Bushra Zahid","subjects":[
-      {"subject":"Analysis of Algorithms","marks":90,"creditHours":3},
-      {"subject":"Database Systems","marks":88,"creditHours":3},
-      {"subject":"Operating Systems","marks":84,"creditHours":3},
-      {"subject":"Entrepreneurship","marks":87,"creditHours":2},
-      {"subject":"Arts & Humanities","marks":85,"creditHours":2}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S029","name":"Ayesha Rehman","subjects":[
-      {"subject":"Computer Architecture","marks":84,"creditHours":3},
-      {"subject":"Advanced DBMS","marks":89,"creditHours":3},
-      {"subject":"Computer Graphics","marks":91,"creditHours":3},
-      {"subject":"Information Security","marks":86,"creditHours":3},
-      {"subject":"Multivariable Calculus","marks":80,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S030","name":"Laiba Imran","subjects":[
-      {"subject":"Computer Architecture","marks":87,"creditHours":3},
-      {"subject":"Advanced DBMS","marks":85,"creditHours":3},
-      {"subject":"Computer Graphics","marks":88,"creditHours":3},
-      {"subject":"Information Security","marks":82,"creditHours":3},
-      {"subject":"Multivariable Calculus","marks":84,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S031","name":"Mahnoor Tariq","subjects":[
-      {"subject":"Computer Architecture","marks":90,"creditHours":3},
-      {"subject":"Advanced DBMS","marks":92,"creditHours":3},
-      {"subject":"Computer Graphics","marks":86,"creditHours":3},
-      {"subject":"Information Security","marks":88,"creditHours":3},
-      {"subject":"Multivariable Calculus","marks":85,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S032","name":"Sidra Fatima","subjects":[
-      {"subject":"Computer Architecture","marks":82,"creditHours":3},
-      {"subject":"Advanced DBMS","marks":86,"creditHours":3},
-      {"subject":"Computer Graphics","marks":84,"creditHours":3},
-      {"subject":"Information Security","marks":87,"creditHours":3},
-      {"subject":"Multivariable Calculus","marks":81,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S033","name":"Sana Ali","subjects":[
-      {"subject":"Computer Architecture","marks":88,"creditHours":3},
-      {"subject":"Advanced DBMS","marks":90,"creditHours":3},
-      {"subject":"Computer Graphics","marks":87,"creditHours":3},
-      {"subject":"Information Security","marks":85,"creditHours":3},
-      {"subject":"Multivariable Calculus","marks":83,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S034","name":"Zainab Tariq","subjects":[
-      {"subject":"Computer Architecture","marks":85,"creditHours":3},
-      {"subject":"Advanced DBMS","marks":83,"creditHours":3},
-      {"subject":"Computer Graphics","marks":89,"creditHours":3},
-      {"subject":"Information Security","marks":84,"creditHours":3},
-      {"subject":"Multivariable Calculus","marks":86,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S035","name":"Hiba Khan","subjects":[
-      {"subject":"Computer Architecture","marks":91,"creditHours":3},
-      {"subject":"Advanced DBMS","marks":88,"creditHours":3},
-      {"subject":"Computer Graphics","marks":85,"creditHours":3},
-      {"subject":"Information Security","marks":90,"creditHours":3},
-      {"subject":"Multivariable Calculus","marks":87,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S036","name":"Amna Ashfaq","subjects":[
-      {"subject":"Theory of Automata","marks":86,"creditHours":3},
-      {"subject":"Object Oriented Analysis","marks":88,"creditHours":3},
-      {"subject":"Digital Image Processing","marks":84,"creditHours":3},
-      {"subject":"Web Technologies","marks":90,"creditHours":3},
-      {"subject":"Probability & Statistics","marks":82,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S037","name":"Rabia Tariq","subjects":[
-      {"subject":"Theory of Automata","marks":89,"creditHours":3},
-      {"subject":"Object Oriented Analysis","marks":85,"creditHours":3},
-      {"subject":"Digital Image Processing","marks":87,"creditHours":3},
-      {"subject":"Web Technologies","marks":91,"creditHours":3},
-      {"subject":"Probability & Statistics","marks":84,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S038","name":"Noor Ahmed","subjects":[
-      {"subject":"Theory of Automata","marks":83,"creditHours":3},
-      {"subject":"Object Oriented Analysis","marks":86,"creditHours":3},
-      {"subject":"Digital Image Processing","marks":82,"creditHours":3},
-      {"subject":"Web Technologies","marks":88,"creditHours":3},
-      {"subject":"Probability & Statistics","marks":80,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S039","name":"Areeba Malik","subjects":[
-      {"subject":"Theory of Automata","marks":90,"creditHours":3},
-      {"subject":"Object Oriented Analysis","marks":92,"creditHours":3},
-      {"subject":"Digital Image Processing","marks":88,"creditHours":3},
-      {"subject":"Web Technologies","marks":86,"creditHours":3},
-      {"subject":"Probability & Statistics","marks":85,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S040","name":"Maha Khalid","subjects":[
-      {"subject":"Theory of Automata","marks":85,"creditHours":3},
-      {"subject":"Object Oriented Analysis","marks":83,"creditHours":3},
-      {"subject":"Digital Image Processing","marks":86,"creditHours":3},
-      {"subject":"Web Technologies","marks":89,"creditHours":3},
-      {"subject":"Probability & Statistics","marks":81,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S041","name":"Kiran Shah","subjects":[
-      {"subject":"Theory of Automata","marks":87,"creditHours":3},
-      {"subject":"Object Oriented Analysis","marks":90,"creditHours":3},
-      {"subject":"Digital Image Processing","marks":85,"creditHours":3},
-      {"subject":"Web Technologies","marks":84,"creditHours":3},
-      {"subject":"Probability & Statistics","marks":88,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S042","name":"Iqra Raza","subjects":[
-      {"subject":"Theory of Automata","marks":84,"creditHours":3},
-      {"subject":"Object Oriented Analysis","marks":87,"creditHours":3},
-      {"subject":"Digital Image Processing","marks":89,"creditHours":3},
-      {"subject":"Web Technologies","marks":85,"creditHours":3},
-      {"subject":"Probability & Statistics","marks":83,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S043","name":"Sadia Tariq","subjects":[
-      {"subject":"Compiler Construction","marks":88,"creditHours":3},
-      {"subject":"Parallel Computing","marks":85,"creditHours":3},
-      {"subject":"Mobile App Development","marks":90,"creditHours":3},
-      {"subject":"Linear Algebra","marks":82,"creditHours":3},
-      {"subject":"Internship","marks":87,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S044","name":"Fatima Noor","subjects":[
-      {"subject":"Compiler Construction","marks":86,"creditHours":3},
-      {"subject":"Parallel Computing","marks":83,"creditHours":3},
-      {"subject":"Mobile App Development","marks":88,"creditHours":3},
-      {"subject":"Linear Algebra","marks":84,"creditHours":3},
-      {"subject":"Internship","marks":89,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S045","name":"Alina Ahmed","subjects":[
-      {"subject":"Compiler Construction","marks":90,"creditHours":3},
-      {"subject":"Parallel Computing","marks":87,"creditHours":3},
-      {"subject":"Mobile App Development","marks":92,"creditHours":3},
-      {"subject":"Linear Algebra","marks":85,"creditHours":3},
-      {"subject":"Internship","marks":91,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S046","name":"Mahnoor Iqbal","subjects":[
-      {"subject":"Compiler Construction","marks":84,"creditHours":3},
-      {"subject":"Parallel Computing","marks":86,"creditHours":3},
-      {"subject":"Mobile App Development","marks":85,"creditHours":3},
-      {"subject":"Linear Algebra","marks":88,"creditHours":3},
-      {"subject":"Internship","marks":83,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S047","name":"Hira Khan","subjects":[
-      {"subject":"Compiler Construction","marks":87,"creditHours":3},
-      {"subject":"Parallel Computing","marks":89,"creditHours":3},
-      {"subject":"Mobile App Development","marks":86,"creditHours":3},
-      {"subject":"Linear Algebra","marks":90,"creditHours":3},
-      {"subject":"Internship","marks":85,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S048","name":"Sana Malik","subjects":[
-      {"subject":"Compiler Construction","marks":85,"creditHours":3},
-      {"subject":"Parallel Computing","marks":82,"creditHours":3},
-      {"subject":"Mobile App Development","marks":87,"creditHours":3},
-      {"subject":"Linear Algebra","marks":83,"creditHours":3},
-      {"subject":"Internship","marks":88,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S049","name":"Laiba Fatima","subjects":[
-      {"subject":"Compiler Construction","marks":89,"creditHours":3},
-      {"subject":"Parallel Computing","marks":88,"creditHours":3},
-      {"subject":"Mobile App Development","marks":91,"creditHours":3},
-      {"subject":"Linear Algebra","marks":86,"creditHours":3},
-      {"subject":"Internship","marks":90,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S050","name":"Zoya Tariq","subjects":[
-      {"subject":"Software Testing","marks":88,"creditHours":3},
-      {"subject":"Visual Programming","marks":92,"creditHours":3},
-      {"subject":"Introduction to Marketing","marks":85,"creditHours":2},
-      {"subject":"Final Year Project I","marks":90,"creditHours":3},
-      {"subject":"Final Year Project II","marks":93,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S051","name":"Noor Malik","subjects":[
-      {"subject":"Software Testing","marks":86,"creditHours":3},
-      {"subject":"Visual Programming","marks":89,"creditHours":3},
-      {"subject":"Introduction to Marketing","marks":83,"creditHours":2},
-      {"subject":"Final Year Project I","marks":87,"creditHours":3},
-      {"subject":"Final Year Project II","marks":90,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S052","name":"Saba Khan","subjects":[
-      {"subject":"Software Testing","marks":90,"creditHours":3},
-      {"subject":"Visual Programming","marks":88,"creditHours":3},
-      {"subject":"Introduction to Marketing","marks":86,"creditHours":2},
-      {"subject":"Final Year Project I","marks":92,"creditHours":3},
-      {"subject":"Final Year Project II","marks":91,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S053","name":"Ayesha Raza","subjects":[
-      {"subject":"Software Testing","marks":84,"creditHours":3},
-      {"subject":"Visual Programming","marks":87,"creditHours":3},
-      {"subject":"Introduction to Marketing","marks":82,"creditHours":2},
-      {"subject":"Final Year Project I","marks":88,"creditHours":3},
-      {"subject":"Final Year Project II","marks":89,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S054","name":"Sidra Malik","subjects":[
-      {"subject":"Software Testing","marks":87,"creditHours":3},
-      {"subject":"Visual Programming","marks":90,"creditHours":3},
-      {"subject":"Introduction to Marketing","marks":84,"creditHours":2},
-      {"subject":"Final Year Project I","marks":89,"creditHours":3},
-      {"subject":"Final Year Project II","marks":92,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S055","name":"Huda Ahmed","subjects":[
-      {"subject":"Software Testing","marks":85,"creditHours":3},
-      {"subject":"Visual Programming","marks":86,"creditHours":3},
-      {"subject":"Introduction to Marketing","marks":88,"creditHours":2},
-      {"subject":"Final Year Project I","marks":91,"creditHours":3},
-      {"subject":"Final Year Project II","marks":90,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S056","name":"Areeba Tariq","subjects":[
-      {"subject":"Software Testing","marks":89,"creditHours":3},
-      {"subject":"Visual Programming","marks":91,"creditHours":3},
-      {"subject":"Introduction to Marketing","marks":87,"creditHours":2},
-      {"subject":"Final Year Project I","marks":93,"creditHours":3},
-      {"subject":"Final Year Project II","marks":94,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S057","name":"Nimra Fatima","subjects":[
-      {"subject":"Software Testing","marks":83,"creditHours":3},
-      {"subject":"Visual Programming","marks":85,"creditHours":3},
-      {"subject":"Introduction to Marketing","marks":81,"creditHours":2},
-      {"subject":"Final Year Project I","marks":86,"creditHours":3},
-      {"subject":"Final Year Project II","marks":88,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S058","name":"Maha Raza","subjects":[
-      {"subject":"Software Testing","marks":91,"creditHours":3},
-      {"subject":"Visual Programming","marks":93,"creditHours":3},
-      {"subject":"Introduction to Marketing","marks":89,"creditHours":2},
-      {"subject":"Final Year Project I","marks":92,"creditHours":3},
-      {"subject":"Final Year Project II","marks":95,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S059","name":"Kiran Ahmed","subjects":[
-      {"subject":"Software Testing","marks":86,"creditHours":3},
-      {"subject":"Visual Programming","marks":88,"creditHours":3},
-      {"subject":"Introduction to Marketing","marks":84,"creditHours":2},
-      {"subject":"Final Year Project I","marks":90,"creditHours":3},
-      {"subject":"Final Year Project II","marks":91,"creditHours":3}
-    ]},
-    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S060","name":"Zainab Malik","subjects":[
-      {"subject":"Software Testing","marks":88,"creditHours":3},
-      {"subject":"Visual Programming","marks":90,"creditHours":3},
-      {"subject":"Introduction to Marketing","marks":86,"creditHours":2},
-      {"subject":"Final Year Project I","marks":91,"creditHours":3},
-      {"subject":"Final Year Project II","marks":92,"creditHours":3}
+    {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S009","name":"Ali Khan","semesters":[
+      {"semester":1,"subjects":[
+        {"subject":"Programming Fundamentals","marks":86,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":88,"creditHours":3},
+        {"subject":"Functional English","marks":85,"creditHours":2},
+        {"subject":"ICT Applications","marks":90,"creditHours":2},
+        {"subject":"Islamic Studies","marks":87,"creditHours":2}
+      ],"gpa":3.68},
+      {"semester":2,"subjects":[
+        {"subject":"Object Oriented Programming","marks":89,"creditHours":3},
+        {"subject":"Computer Organization","marks":85,"creditHours":3},
+        {"subject":"Computer Networks","marks":87,"creditHours":3},
+        {"subject":"Expository Writing","marks":82,"creditHours":2},
+        {"subject":"Discrete Structures","marks":90,"creditHours":3}
+      ],"gpa":3.58},
+      {"semester":3,"subjects":[
+        {"subject":"Data Structures","marks":88,"creditHours":3},
+        {"subject":"Artificial Intelligence","marks":85,"creditHours":3},
+        {"subject":"Software Engineering","marks":86,"creditHours":3},
+        {"subject":"Applied Physics","marks":80,"creditHours":2},
+        {"subject":"Calculus","marks":84,"creditHours":3}
+      ],"gpa":3.57},
+      {"semester":4,"subjects":[
+        {"subject":"Analysis of Algorithms","marks":87,"creditHours":3},
+        {"subject":"Database Systems","marks":89,"creditHours":3},
+        {"subject":"Operating Systems","marks":85,"creditHours":3},
+        {"subject":"Entrepreneurship","marks":88,"creditHours":2},
+        {"subject":"Arts & Humanities","marks":82,"creditHours":2}
+      ],"gpa":3.68},
+      {"semester":5,"subjects":[
+        {"subject":"Computer Architecture","marks":86,"creditHours":3},
+        {"subject":"Advanced DBMS","marks":88,"creditHours":3},
+        {"subject":"Computer Graphics","marks":85,"creditHours":3},
+        {"subject":"Information Security","marks":90,"creditHours":3},
+        {"subject":"Multivariable Calculus","marks":82,"creditHours":3}
+      ],"gpa":3.57},
+      {"semester":6,"subjects":[
+        {"subject":"Theory of Automata","marks":87,"creditHours":3},
+        {"subject":"Object Oriented Analysis","marks":85,"creditHours":3},
+        {"subject":"Digital Image Processing","marks":88,"creditHours":3},
+        {"subject":"Web Technologies","marks":90,"creditHours":3},
+        {"subject":"Probability & Statistics","marks":82,"creditHours":3}
+      ],"gpa":3.39},
+      {"semester":7,"subjects":[
+        {"subject":"Compiler Construction","marks":86,"creditHours":3},
+        {"subject":"Parallel Computing","marks":88,"creditHours":3},
+        {"subject":"Mobile App Development","marks":85,"creditHours":3},
+        {"subject":"Linear Algebra","marks":82,"creditHours":3},
+        {"subject":"Internship","marks":87,"creditHours":3}
+      ],"gpa":3.57},
+      {"semester":8,"subjects":[
+        {"subject":"Software Testing","marks":"-","creditHours":3},
+        {"subject":"Visual Programming","marks":89,"creditHours":3},
+        {"subject":"Introduction to Marketing","marks":83,"creditHours":2},
+        {"subject":"Final Year Project I","marks":87,"creditHours":3},
+        {"subject":"Final Year Project II","marks":90,"creditHours":3}
+      ],"gpa":3.57}
     ]}
   ],
   "campus": [

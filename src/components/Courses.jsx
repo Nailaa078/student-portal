@@ -60,7 +60,7 @@ function Courses({ user }) {
   const displayCourses = filteredCourses.filter(course => !droppedIds.includes(course.courseId));
 
   const filteredTimetable = StudentsData.timetable.filter(
-    (entry) => entry.subjectId.startsWith(`C${selectedSemester}`)
+    (entry) => entry.subjectId.startsWith(`C${selectedSemester}`) && !droppedIds.includes(entry.subjectId)
   );
 
   const attainedCredits = user.semesterCredits?.find(sc => sc.term === selectedOption.term)?.attainedCredits || 0;
