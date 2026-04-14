@@ -28,7 +28,7 @@ const Transcript = ({ user }) => {
   const [selectedSemester, setSelectedSemester] = useState('');
 
   const studentResults = data.results.find(result => result.studentId === user?.studentIdNumber);
-  const semesters = studentResults?.semesters || [];
+  const semesters = studentResults?.semesters.filter(sem => !sem.subjects.some(sub => sub.marks === '-')) || [];
 
   const semesterOptions = semesters.map(sem => sem.semester);
   
@@ -46,19 +46,36 @@ const Transcript = ({ user }) => {
     return 0.0;
   };
 
+  // Function to calculate semester GPA from subjects
+  const calculateSemesterGPA = (subjects) => {
+    let totalPoints = 0;
+    let totalCredits = 0;
+    subjects.forEach(sub => {
+      if (sub.marks !== '-') {
+        const gpa = calculateGPA(sub.marks);
+        totalCredits += sub.creditHours;
+        totalPoints += gpa * sub.creditHours;
+      }
+    });
+    return totalCredits ? (totalPoints / totalCredits).toFixed(2) : '0.00';
+  };
+
   // Calculate CGPA
   const calculateCGPA = () => {
-    if (!semesters.length) return 0;
     let totalPoints = 0;
     let totalCredits = 0;
     semesters.forEach(sem => {
       if (sem.subjects) {
-        const credits = sem.subjects.reduce((sum, sub) => sum + sub.creditHours, 0);
-        totalCredits += credits;
-        totalPoints += sem.gpa * credits;
+        sem.subjects.forEach(sub => {
+          if (sub.marks !== '-') {
+            const gpa = calculateGPA(sub.marks);
+            totalCredits += sub.creditHours;
+            totalPoints += gpa * sub.creditHours;
+          }
+        });
       }
     });
-    return totalCredits ? (totalPoints / totalCredits).toFixed(2) : 0;
+    return totalCredits ? (totalPoints / totalCredits).toFixed(2) : '0.00';
   };
 
   const cgpa = calculateCGPA();
@@ -107,6 +124,7 @@ const Transcript = ({ user }) => {
             value={selectedSemester}
             label="Select Semester"
             onChange={(e) => setSelectedSemester(e.target.value)}
+            IconComponent={() => null} 
           >
             
             <MenuItem value="" sx={{ color: 'black' }}>All Semesters</MenuItem>
@@ -170,7 +188,7 @@ const Transcript = ({ user }) => {
                     })}
                     <TableRow sx={{backgroundColor: '#e0e0e0'}}>
                       <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '8px' }}><strong>Semester GPA:</strong></TableCell>
-                      <TableCell sx={{ border: '1px solid grey', padding: '8px' }}><strong>{selectedSemesterData.gpa}</strong></TableCell>
+                      <TableCell sx={{ border: '1px solid grey', padding: '8px' }}><strong>{calculateSemesterGPA(selectedSemesterData.subjects)}</strong></TableCell>
                     </TableRow>
                     <TableRow sx={{ border: '1px solid black', backgroundColor: '#e0e0e0' }}>
                       <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '8px' }}><strong>CGPA:</strong></TableCell>
@@ -204,7 +222,7 @@ const Transcript = ({ user }) => {
                     })}
                     <TableRow sx={{ border: '1px solid black',backgroundColor: '#e0e0e0' }}>
                       <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '8px' }}><strong>Semester GPA:</strong></TableCell>
-                      <TableCell sx={{ border: '1px solid grey', padding: '8px' }}><strong>{sem.gpa}</strong></TableCell>
+                      <TableCell sx={{ border: '1px solid grey', padding: '8px' }}><strong>{calculateSemesterGPA(sem.subjects)}</strong></TableCell>
                     </TableRow>
                     {semIndex === semesters.length - 1 && (
                       <TableRow sx={{ border: '1px solid black', backgroundColor: '#e0e0e0' }}>
@@ -218,12 +236,12 @@ const Transcript = ({ user }) => {
             </TableBody>
           </Table>
         </TableContainer>
-        <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>
-          <Button onClick={handleDownload} className="download-btn">
-            <Download size={20} style={{ marginRight: '8px' }} /> Download Transcript
-          </Button>
-        </Box>
       </Paper>
+      <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>
+        <Button onClick={handleDownload} className="download-btn">
+          <Download size={20} style={{ marginRight: '8px' }} /> Download Transcript
+        </Button>
+      </Box>
     </Box>
   );
 };

@@ -5,53 +5,235 @@ import Chip from "@mui/material/Chip";
 import SchoolIcon from "@mui/icons-material/School";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import PersonIcon from "@mui/icons-material/Person";
+import InfoIcon from "@mui/icons-material/Info";
+import IconButton from "@mui/material/IconButton";
 import Box from "@mui/material/Box";
+import Collapse from "@mui/material/Collapse";
+import { useState } from "react";
 import { useTheme } from "../contexts/ThemeContext";
+import Dialog from "@mui/material/Dialog";
+import DialogContent from "@mui/material/DialogContent";
+import DialogTitle from "@mui/material/DialogTitle";
+import CloseIcon from "@mui/icons-material/Close";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import Table from "@mui/material/Table";
+import TableBody from "@mui/material/TableBody";
+import TableCell from "@mui/material/TableCell";
+import TableContainer from "@mui/material/TableContainer";
+import TableHead from "@mui/material/TableHead";
+import TableRow from "@mui/material/TableRow";
+import Paper from "@mui/material/Paper";
+import Tooltip from "@mui/material/Tooltip";
+import Divider from "@mui/material/Divider";
 
-function CourseCard({ course }) {
+function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSelect, department }) {
   const { darkMode } = useTheme();
+  const [expanded, setExpanded] = useState(false);
+  const [open, setOpen] = useState(false);
 
   const cardSx = {
     borderRadius: 3,
     boxShadow: 3,
     "&:hover": { transform: "translateY(-4px)", boxShadow: 6 },
-    background: darkMode ? "#fff" : "linear-gradient(135deg, #1a237e 0%, #283593 100%)",
-    color: darkMode ? "#000" : "#fff",
+    background: color ? color : (darkMode ? 'rgba(255,255,255,0.9)' : 'linear-gradient(135deg, #1a237e 0%, rgba(255,255,255,0.3) 100%)'),
+    color: color ? "#fff" : (darkMode ? "#000" : "#fff"),
+    ...(selected ? { border: '4px dashed yellow' } : {}),
   };
 
-  const iconColor = darkMode ? "#1a237e" : "#90caf9";
-  const textColor = darkMode ? "#000 !important" : "#cfd8dc"; 
-  const strongColor = darkMode ? "#000" : "#fff";
-  const chipBg = darkMode ? "#e3f2fd" : "#3949ab";
-  const chipColor = darkMode ? "#000" : "#fff";
+  const iconColor = "white";
+  const textColor = "white";
+  const strongColor = "white";
+  const chipBg = "white";
+  const chipColor = "black";
 
   return (
-    <Card sx={cardSx}>
-      <CardContent>
-        <Box display="flex" alignItems="center" gap={1} mb={1}>
-          <SchoolIcon sx={{ color: iconColor }} />
-          <Typography variant="h6" fontWeight="bold" sx={{ color: strongColor }}>
-            {course.name}
-          </Typography>
-        </Box>
+    <>
+      <Card sx={cardSx} onClick={() => { if (!isAdded) onAdd(); onSelect(); }}>
+        <CardContent>
+          <Box display="flex" alignItems="center" gap={1} mb={1}>
+            <SchoolIcon sx={{ color: iconColor }} />
+            <Typography variant="h6" fontWeight="bold" sx={{ color: strongColor }}>
+              {course.name}
+            </Typography>
+          </Box>
+          <Box display="flex" alignItems="center" gap={1} mb={1.5}>
+            <Chip label={`Course ID: ${course.courseId}`} size="small" sx={{ backgroundColor: chipBg, color: chipColor }} />
+            <IconButton size="small" sx={{ color: iconColor, borderRadius: '50%', padding: '1px' }} onClick={(e) => { e.stopPropagation(); setOpen(true); e.target.blur(); }}>
+              <InfoIcon fontSize="small" />
+            </IconButton>
+          </Box>
 
-        <Chip label={`Course ID: ${course.courseId}`} size="small" sx={{ mb: 1.5, backgroundColor: chipBg, color: chipColor }} />
+          <Box display="flex" alignItems="center" gap={2} mb={0.8}>
+            <Box display="flex" alignItems="center" gap={1}>
+              <AccessTimeIcon sx={{ fontSize: 18, color: iconColor }} />
+              <Typography variant="body2" sx={{ color: textColor }}>
+                Credit Hours: <strong style={{ color: strongColor }}>{course.creditHours}</strong>
+              </Typography>
+            </Box>
+            <Box display="flex" alignItems="center" gap={1}>
+              <PersonIcon sx={{ fontSize: 18, color: iconColor }} />
+              <Typography variant="body2" sx={{ color: textColor }}>
+                Teacher Name: <strong style={{ color: strongColor }}>{course.teacherName}</strong>
+              </Typography>
+            </Box>
+          </Box>
 
-        <Box display="flex" alignItems="center" gap={1} mb={0.8}>
-          <AccessTimeIcon sx={{ fontSize: 18, color: iconColor }} />
-          <Typography variant="body2" sx={{ color: textColor }}>
-            Credit Hours: <strong style={{ color: strongColor }}>{course.creditHours}</strong>
-          </Typography>
-        </Box>
+          <Box display="flex" alignItems="center" gap={1} onMouseEnter={() => setExpanded(true)} onMouseLeave={() => setExpanded(false)}>
+            <AccessTimeIcon sx={{ fontSize: 18, color: iconColor }} />
+            <Typography variant="body2" sx={{ color: textColor }}>
+              Time: <strong style={{ color: strongColor }}>{timetable.length > 0 ? timetable.map(e => e.time).join(', ') : 'N/A'}</strong>
+            </Typography>
+          </Box>
 
-        <Box display="flex" alignItems="center" gap={1}>
-          <PersonIcon sx={{ fontSize: 18, color: iconColor }} />
-          <Typography variant="body2" sx={{ color: textColor }}>
-            Teacher Name: <strong style={{ color: strongColor }}>{course.teacherName}</strong>
-          </Typography>
-        </Box>
-      </CardContent>
-    </Card>
+          <Collapse in={expanded}>
+            <Typography variant="body2" sx={{ color: textColor, mt: 1 }}>
+              Days: <strong style={{ color: strongColor }}>{timetable.map(e => `${e.day} ${e.time}`).join(', ')}</strong>
+            </Typography>
+          </Collapse>
+        </CardContent>
+      </Card>
+
+      <Dialog open={open} onClose={() => setOpen(false)} maxWidth="md" fullWidth>
+        <DialogTitle sx={{ pb: 0 }}>
+          <Box display="flex" justifyContent="space-between" alignItems="center" >
+            <Typography>Course Details-{course.courseId} {course.name}</Typography>
+            <IconButton onClick={() => setOpen(false)}>
+              <CloseIcon />
+            </IconButton>
+          </Box>
+        </DialogTitle>
+        <DialogContent>
+          <Box sx={{ bgcolor: 'rgba(0,255,0,0.1)', p: 1, mb: 1, borderRadius: 1, display: 'flex', alignItems: 'center' }}>
+            <CheckCircleIcon sx={{ color: 'green', mr: 1 }} />
+            <Typography sx={{ fontSize: '0.85rem' }}>1 match found</Typography>
+          </Box>
+          <TableContainer component={Paper}>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell sx={{ p: 1 }}>Department</TableCell>
+                  <TableCell sx={{ p: 1 }}>Instructor</TableCell>
+                  <TableCell sx={{ p: 1 }}>Day</TableCell>
+                  <TableCell sx={{ p: 1 }}>Time</TableCell>
+                  <TableCell sx={{ p: 1 }}>Delivery Mode</TableCell>
+                  <TableCell sx={{ p: 1 }}>Special Permission</TableCell>
+                  <TableCell sx={{ p: 1 }}>Max-Enroll</TableCell>
+                  <TableCell sx={{ p: 1 }}>Wait List</TableCell>
+                  <TableCell sx={{ p: 1 }}>Credit Hours</TableCell>
+                  <TableCell sx={{ p: 1 }}>A.D.W</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                <TableRow>
+                  <TableCell sx={{ p: 1 }}>{department}</TableCell>
+                  <TableCell sx={{ p: 1 }}>{course.teacherName}</TableCell>
+                  <TableCell sx={{ p: 1 }}>{timetable.map(e => e.day).join(', ')}</TableCell>
+                  <TableCell sx={{ p: 1 }}>{timetable.map(e => e.time).join(', ')}</TableCell>
+                  <TableCell sx={{ p: 1 }}>IRP</TableCell>
+                  <TableCell sx={{ p: 1 }}>{course.specialPermission ? 'Yes' : 'No'}</TableCell>
+                  <TableCell sx={{ p: 1 }}>{course.maxEnrollment}</TableCell>
+                  <TableCell sx={{ p: 1 }}>{course.waitList.length}</TableCell>
+                  <TableCell sx={{ p: 1 }}>{course.creditHours}</TableCell>
+                  <TableCell sx={{ p: 1 }}>
+                    <Tooltip
+                      arrow
+                      placement="bottom-start" 
+                      componentsProps={{
+                        tooltip: {
+                          sx: {
+                            bgcolor: 'background.paper',
+                            color: 'text.primary',
+                            border: '1px solid',
+                            borderColor: 'divider',
+                            borderRadius: 2,
+                            p: 1.5,
+                            boxShadow: 3,
+                            minWidth: 320,
+                          },
+                        },
+                        arrow: {
+                          sx: {
+                            color: 'background.paper',
+                            '&::before': {
+                              border: '1px solid',
+                              borderColor: 'divider',
+                            },
+                          },
+                        },
+                      }}
+                      title={
+                        <Box>
+                          <Typography
+                            variant="subtitle2"
+                            sx={{ fontWeight: 600, color: 'text.primary', mb: 0.5 }}
+                          >
+                            Registration Period
+                          </Typography>
+                          <Divider sx={{ mb: 1 }} />
+                          <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
+                            <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2 }}>
+                              <Typography variant="body2" sx={{ color: 'text.secondary', whiteSpace: 'nowrap' }}>
+                                Course Add Period:
+                              </Typography>
+                              <Typography variant="body2" sx={{ color: 'text.primary' }}>
+                                {course.courseAddPeriod}
+                              </Typography>
+                            </Box>
+                            <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2 }}>
+                              <Typography variant="body2" sx={{ color: 'text.secondary', whiteSpace: 'nowrap' }}>
+                                Course Drop Period:
+                              </Typography>
+                              <Typography variant="body2" sx={{ color: 'text.primary' }}>
+                                {course.courseDropPeriod}
+                              </Typography>
+                            </Box>
+                            <Divider sx={{ my: 0.5 }} />
+                            <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 2 }}>
+                              <Typography variant="body2" sx={{ color: 'text.secondary', whiteSpace: 'nowrap' }}>
+                                Course Withdrawal Deadline:
+                              </Typography>
+                              <Typography variant="body2" sx={{ color: 'text.primary' }}>
+                                {course.courseWithdrawalDeadline}
+                              </Typography>
+                            </Box>
+                          </Box>
+                        </Box>
+                      }
+                    >
+                      <InfoIcon sx={{ color: 'action.active', cursor: 'pointer' }} />
+                    </Tooltip>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <Box sx={{ bgcolor: 'rgba(0,255,0,0.1)', p: 1, mb: 1, borderRadius: 1, display: 'flex', alignItems: 'center', mt: 2 }}>
+            <CheckCircleIcon sx={{ color: 'green', mr: 1, size: 'small' }} />
+            <Typography sx={{ fontSize: '0.85rem' }}>You have completed the necessary prerequisites.</Typography>
+          </Box>
+          <Box display={'flex'} flexDirection={'row'} sx={{ mb: 2 }}>
+            <Typography variant="h6" sx={{ mb: 1, mr: 5 }}>Description</Typography>
+            <Typography variant="body1" sx={{ ml: 3, fontSize: '0.875rem' }}>{course.description}</Typography>
+          </Box>
+          <Box sx={{ m: 1 }}>
+            <Typography variant="body2">Course Level: Undergraduate</Typography>
+            <Typography variant="body2" sx={{ fontWeight: 'bold' }}>Course Profile:</Typography>
+            <Typography variant="body2">Key Topic: _ _ _</Typography>
+            <Typography variant="body2">Prerequest: _ _ _</Typography>
+            <Typography variant="body2">Knowledge: _ _ _</Typography>
+            <Typography variant="body2">Course Relevance: _ _ _</Typography>
+            <Typography variant="body2">Course Goal: _ _ _</Typography>
+            <Typography variant="body2">Assessment: _ _ _</Typography>
+            <Typography variant="body2">Structure: _ _ _</Typography>
+            <Typography variant="body2">Learning: _ _ _</Typography>
+            <Typography variant="body2">Resource: _ _ _</Typography>
+            <Typography variant="body2">Extra Time: _ _ _</Typography>
+            <Typography variant="body2">Commitment: _ _ _</Typography>
+          </Box>
+
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
 
