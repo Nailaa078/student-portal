@@ -7,6 +7,7 @@ import Courses from "../components/Courses";
 import StudentInfo from "./studentInfro";
 import Transcript from "./Transcript";
 import TimeTable from "./TimeTable";
+import Instructors from "./Instructors";
 
 import course from "../assets/course.avif";
 import schedule from "../assets/schedule.jpg";
@@ -44,6 +45,8 @@ function Dashboard({ user, setUserData }) {
               return <Courses user={user} />;
             } else if (active === "Time Table") {
               return <TimeTable user={user} />;
+            } else if (active === "Teachers") {
+              return <Instructors user={user} />;
             } else if (active === "My Profile") {
               return <StudentInfo user={user} setUserData={setUserData} />;
             } else if (active === "Transcript") {

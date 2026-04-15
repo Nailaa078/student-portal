@@ -29,14 +29,14 @@
   },
 
   "teachers":[
-    {"teacherId":"T01","name":"Dr. Ahmed","email":"ahmed@uni.edu","subjects":["Programming Fundamentals","Data Structures","Algorithms"]},
-    {"teacherId":"T02","name":"Dr. Sara","email":"sara@uni.edu","subjects":["Database Systems","Advanced DBMS"]},
-    {"teacherId":"T03","name":"Dr. Ali","email":"ali@uni.edu","subjects":["Operating Systems","Computer Networks"]},
-    {"teacherId":"T04","name":"Dr. Hina","email":"hina@uni.edu","subjects":["Artificial Intelligence","Machine Learning"]},
-    {"teacherId":"T05","name":"Dr. Kamran","email":"kamran@uni.edu","subjects":["Software Engineering","Software Testing"]},
-    {"teacherId":"T06","name":"Dr. Bilal","email":"bilal@uni.edu","subjects":["Web Technologies","Mobile App Development"]},
-    {"teacherId":"T07","name":"Dr. Ayesha","email":"ayesha@uni.edu","subjects":["Computer Graphics","Digital Image Processing"]},
-    {"teacherId":"T08","name":"Dr. Farah","email":"farah@uni.edu","subjects":["Compiler Construction","Theory of Automata"]}
+    {"teacherProfile":"../assets/teacherMale.jpg", "teacherId":"T01","name":"Dr. Ahmed","email":"ahmed@uni.edu","subjects":["Programming Fundamentals","Data Structures","Algorithms"]},
+    {"teacherProfile":"../assets/teacher.avif", "teacherId":"T02","name":"Dr. Sara","email":"sara@uni.edu","subjects":["Database Systems","Advanced DBMS"]},
+    {"teacherProfile":"../assets/teacherMale.jpg", "teacherId":"T03","name":"Dr. Ali","email":"ali@uni.edu","subjects":["Operating Systems","Computer Networks"]},
+    {"teacherProfile":"../assets/teacher.avif", "teacherId":"T04","name":"Dr. Hina","email":"hina@uni.edu","subjects":["Artificial Intelligence","Machine Learning"]},
+    {"teacherProfile":"../assets/teacherMale.jpg", "teacherId":"T05","name":"Dr. Kamran","email":"kamran@uni.edu","subjects":["Software Engineering","Software Testing"]},
+    {"teacherProfile":"../assets/teacherMale.jpg", "teacherId":"T06","name":"Dr. Bilal","email":"bilal@uni.edu","subjects":["Web Technologies","Mobile App Development"]},
+    {"teacherProfile":"../assets/teacher.avif", "teacherId":"T07","name":"Dr. Ayesha","email":"ayesha@uni.edu","subjects":["Computer Graphics","Digital Image Processing"]},
+    {"teacherProfile":"../assets/teacher.avif", "teacherId":"T08","name":"Dr. Farah","email":"farah@uni.edu","subjects":["Compiler Construction","Theory of Automata"]}
   ],
 
   "courses": [

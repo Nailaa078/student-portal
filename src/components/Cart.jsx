@@ -25,6 +25,9 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import Tooltip from "@mui/material/Tooltip";
 import Divider from "@mui/material/Divider";
+import Avatar from "@mui/material/Avatar";
+import teacherMale from "../assets/teacherMale.jpg";
+import teacherFemale from "../assets/teacher.avif";
 
 function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSelect, department }) {
   const { darkMode } = useTheme();
@@ -237,4 +240,56 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
   );
 }
 
+function TeacherCard({ teacher }) {
+  const { darkMode } = useTheme();
+
+  const cardSx = {
+    borderRadius: 3,
+    boxShadow: 3,
+    "&:hover": { transform: "translateY(-4px)", boxShadow: 6 },
+    background: darkMode ? 'rgba(255,255,255,0.9)' : 'linear-gradient(135deg, #1a237e 0%, rgba(255,255,255,0.3) 100%)',
+    color: darkMode ? "#000" : "#fff",
+  };
+
+  const imageMap = {
+    '../assets/teacherMale.jpg': teacherMale,
+    '../assets/teacher.avif': teacherFemale,
+  };
+
+  return (
+    <Card sx={cardSx}>
+      <CardContent>
+        <Box display="flex" alignItems="center" gap={3}>
+          <Avatar
+            src={imageMap[teacher.teacherProfile]}
+            alt={teacher.name}
+            sx={{ width: 90, height: 90}}
+          />
+          <Box flex={1}>
+            <Typography variant="h6" fontWeight="bold" sx={{ color: darkMode ? "#000" : "#fff", mb: 1 }}>
+              {teacher.name}
+            </Typography>
+            <Typography variant="body2" sx={{ color: darkMode ? "#000" : "#fff", mb: 1 }}>
+              Email: <strong style={{ color: darkMode ? "#000" : "#fff"}}>{teacher.email}</strong>
+            </Typography>
+            <Box>
+              <Typography variant="body2" sx={{ color: darkMode ? "#000" : "#fff", mb: 0.5 }}>
+                Subjects:
+              </Typography>
+              <Box>
+                {teacher.subjects.map((subject, index) => (
+                  <Typography key={index} variant="body2" sx={{ color: darkMode ? "#000" : "#fff"}}>
+                    • {subject}
+                  </Typography>
+                ))}
+              </Box>
+            </Box>
+          </Box>
+        </Box>
+      </CardContent>
+    </Card>
+  );
+}
+
+export { TeacherCard };
 export default CourseCard;
