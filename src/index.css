@@ -1,0 +1,5 @@
+.margin-none span{
+  margin-top: 8px !important;
+  margin-bottom: 0px !important;
+  min-height: 30px;
+}

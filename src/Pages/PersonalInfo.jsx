@@ -82,7 +82,7 @@ function PersonalInfo({ user }) {
             <Button
               className="btn"
               onClick={() => setIsEditing(true)}
-              style={!darkMode ? { background: "white", color: "black", border: 'none', padding: '6px 12px', fontSize: '0.875rem' } : { color: "#fff", background: "black", border: 'none', padding: '6px 12px', fontSize: '0.875rem' }}
+              style={!darkMode ? { background: "white", color: "black", border: 'none', padding: '6px 12px', fontSize: '0.875rem' } : { color: "#fff", background: "#1e3a8a", border: 'none', padding: '6px 12px', fontSize: '0.875rem' }}
             >
               <EditIcon style={{ marginRight: '8px', fontSize: '1rem' }} />
               Edit
@@ -275,7 +275,7 @@ function PersonalInfo({ user }) {
         {!isSSNAdded && (
           <Box sx={{ mt: 2 }}>
             <Button variant="contained" onClick={handleAddSSN} sx={{ mr: 1 }}>Add</Button>
-            <Button variant="outlined" onClick={handleCancelSSN} style={{ marginLeft:"13px", border: `2px solid ${darkMode ? 'white' : 'black'}`, color: darkMode ? 'white' : 'black' }}>Cancel</Button>
+            <Button variant="outlined" onClick={handleCancelSSN} style={{ marginLeft:"13px", color: 'white'}}>Cancel</Button>
           </Box>
         )}
       </div>

@@ -86,7 +86,7 @@ function AddressCart({ type, address, showMap = false, coordinates, onSave }) {
             <Button
               className="btn"
               onClick={handleEdit}
-              style={!darkMode ? { background: "white", color: "black", border: 'none', padding: '6px 12px', fontSize: '0.875rem' } : { color: "#fff", background: "black", border: 'none', padding: '6px 12px', fontSize: '0.875rem' }}
+              style={!darkMode ? { background: "white", color: "black", border: 'none', padding: '6px 12px', fontSize: '0.875rem' } : { color: "#fff", background: "#1e3a8a", border: 'none', padding: '6px 12px', fontSize: '0.875rem' }}
             >
               <EditIcon style={{ marginRight: '8px', fontSize: '1rem' }} />
               Edit

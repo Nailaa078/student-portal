@@ -247,7 +247,7 @@ function TeacherCard({ teacher }) {
     borderRadius: 3,
     boxShadow: 3,
     "&:hover": { transform: "translateY(-4px)", boxShadow: 6 },
-    background: darkMode ? 'rgba(255,255,255,0.9)' : 'linear-gradient(135deg, #1a237e 0%, rgba(255,255,255,0.3) 100%)',
+    background: darkMode ? 'rgba(255,255,255,0.9)' : '#1a237e',
     color: darkMode ? "#000" : "#fff",
   };
 
@@ -270,11 +270,11 @@ function TeacherCard({ teacher }) {
               {teacher.name}
             </Typography>
             <Typography variant="body2" sx={{ color: darkMode ? "#000" : "#fff", mb: 1 }}>
-              Email: <strong style={{ color: darkMode ? "#000" : "#fff"}}>{teacher.email}</strong>
+             <strong> Email: </strong> {teacher.email}
             </Typography>
             <Box>
               <Typography variant="body2" sx={{ color: darkMode ? "#000" : "#fff", mb: 0.5 }}>
-                Subjects:
+                <strong>Subjects: </strong>
               </Typography>
               <Box>
                 {teacher.subjects.map((subject, index) => (
