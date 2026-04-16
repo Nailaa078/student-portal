@@ -62,6 +62,7 @@ function LoginForm({ onAuth }) {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         required
+        className="email"
       />
 
       <label>Enter Password</label>
@@ -71,6 +72,7 @@ function LoginForm({ onAuth }) {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         required
+        className="password"
       />
 
       <div className="checkbox">

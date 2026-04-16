@@ -4,7 +4,7 @@ import { useTheme } from "../contexts/ThemeContext";
 import Button from './Button';
 
 
-function Header() {
+function Header({ onLogout }) {
   const { darkMode, toggleMode } = useTheme();
 
   return (
@@ -23,7 +23,7 @@ function Header() {
           )}
         </Button>
 
-        <Button className="logOut">Log Out</Button>
+        <Button className="logOut" onClick={onLogout}>Log Out</Button>
       </div>
     </nav>
   );

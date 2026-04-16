@@ -16,7 +16,7 @@ function App() {
   return (
     <>
       {auth.isAuthenticated ? (
-        <Dashboard user={auth.userData} setUserData={setUserData} />
+        <Dashboard user={auth.userData} setUserData={setUserData} setAuth={setAuth} />
       ) : (
         <AuthPage onAuth={setAuth} />
       )}

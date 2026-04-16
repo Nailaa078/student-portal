@@ -8,6 +8,7 @@ import StudentInfo from "./studentInfro";
 import Transcript from "./Transcript";
 import TimeTable from "./TimeTable";
 import Instructors from "./Instructors";
+import Help from "./Help";
 
 import course from "../assets/course.avif";
 import schedule from "../assets/schedule.jpg";
@@ -21,8 +22,12 @@ import { Award, Calendar, BookOpen, Users } from "lucide-react";
 
 import coursesData from "../Data/StudentsData.json";
 
-function Dashboard({ user, setUserData }) {
+function Dashboard({ user, setUserData, setAuth }) {
   const [active, setActive] = useState("Dashboard");
+
+  const handleLogout = () => {
+    setAuth({ isAuthenticated: false, userData: null });
+  };
 
   const studentSemester = user?.semester;
 
@@ -37,7 +42,7 @@ function Dashboard({ user, setUserData }) {
 
       <div className="main-content">
 
-        <Header />
+        <Header onLogout={handleLogout} />
 
         <div className="content-area">
           {(() => {
@@ -51,6 +56,8 @@ function Dashboard({ user, setUserData }) {
               return <StudentInfo user={user} setUserData={setUserData} />;
             } else if (active === "Transcript") {
               return <Transcript user={user} />;
+            } else if (active === "Help") {
+              return <Help user={user} />;
             } else {
               return (
                 <>

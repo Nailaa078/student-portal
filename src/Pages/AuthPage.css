@@ -5,7 +5,10 @@
   justify-content: center;
   align-items: center;
 }
-
+body.dark .auth-card {
+  background: white !important; 
+  color: black !important;
+}
 
 .auth-card {
   background: white;
@@ -48,8 +51,12 @@ body.dark .tabs button.active {
   display: flex;
   flex-direction: column;
 }
-body.dark .form{
-  background: linear-gradient(135deg, #0d47a1 0%, #1976d2 50%, #42a5f5 100%);
+body.dark .form input {
+  color: black;
+}
+
+body.dark .form label {
+  color: black;
 }
 .form input {
   margin-bottom: 12px;
@@ -57,7 +64,10 @@ body.dark .form{
   border: 1px solid #ccc;
   border-radius: 5px;
 }
-
+body.dark .form input {
+  background: #f0f0f0;
+  border: 1px solid #ccc;
+}
 .checkbox {
   display: flex;
   align-items: center;
@@ -67,6 +77,9 @@ body.dark .form{
 .checkbox input {
   margin-right: 8px;
 }
+body.dark .email, body.dark .password {
+  color: black !important;
+} 
 
 .btn {
   padding: 10px;
