@@ -190,6 +190,11 @@ const Transcript = ({ user }) => {
                       <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '8px' }}><strong>Semester GPA:</strong></TableCell>
                       <TableCell sx={{ border: '1px solid grey', padding: '8px' }}><strong>{calculateSemesterGPA(selectedSemesterData.subjects)}</strong></TableCell>
                     </TableRow>
+                    {parseFloat(calculateSemesterGPA(selectedSemesterData.subjects)) > 3.5 && (
+                      <TableRow sx={{ backgroundColor: 'white'}}>
+                        <TableCell colSpan={5} sx={{ border: '1px solid grey', padding: '8px', textAlign: 'center', fontWeight: 'bold' }}>Less Demerit </TableCell>
+                      </TableRow>
+                    )}
                     <TableRow sx={{ border: '1px solid black', backgroundColor: '#e0e0e0' }}>
                       <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '8px' }}><strong>CGPA:</strong></TableCell>
                       <TableCell sx={{ border: '1px solid grey', padding: '8px',  }}><strong>{cgpa}</strong></TableCell>
@@ -224,6 +229,11 @@ const Transcript = ({ user }) => {
                       <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '8px' }}><strong>Semester GPA:</strong></TableCell>
                       <TableCell sx={{ border: '1px solid grey', padding: '8px' }}><strong>{calculateSemesterGPA(sem.subjects)}</strong></TableCell>
                     </TableRow>
+                    {parseFloat(calculateSemesterGPA(sem.subjects)) > 3.5 && (
+                      <TableRow sx={{ backgroundColor: 'white' }}>
+                        <TableCell colSpan={5} sx={{ border: '1px solid grey', padding: '8px', textAlign: 'center', fontWeight: 'bold' }}>Demerit Less</TableCell>
+                      </TableRow>
+                    )}
                     {semIndex === semesters.length - 1 && (
                       <TableRow sx={{ border: '1px solid black', backgroundColor: '#e0e0e0' }}>
                         <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '8px' }}><strong>CGPA:</strong></TableCell>

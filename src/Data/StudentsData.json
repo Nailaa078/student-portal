@@ -211,274 +211,274 @@
     {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S002","name":"Zainab Raza","semesters":[
       {"semester":1,"subjects":[
         {"subject":"Programming Fundamentals","marks":88,"creditHours":3},
-        {"subject":"Digital Logic Design","marks":82,"creditHours":3},
-        {"subject":"Functional English","marks":85,"creditHours":2},
-        {"subject":"ICT Applications","marks":90,"creditHours":2},
-        {"subject":"Islamic Studies","marks":87,"creditHours":2}
-      ],"gpa":3.56}
+        {"subject":"Digital Logic Design","marks":85,"creditHours":3},
+        {"subject":"Functional English","marks":90,"creditHours":2},
+        {"subject":"ICT Applications","marks":87,"creditHours":2},
+        {"subject":"Islamic Studies","marks":86,"creditHours":2}
+      ],"gpa":3.62}
     ]},
     {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S003","name":"Noor Batool","semesters":[
       {"semester":1,"subjects":[
-        {"subject":"Programming Fundamentals","marks":90,"creditHours":3},
-        {"subject":"Digital Logic Design","marks":85,"creditHours":3},
-        {"subject":"Functional English","marks":88,"creditHours":2},
-        {"subject":"ICT Applications","marks":92,"creditHours":2},
-        {"subject":"Islamic Studies","marks":87,"creditHours":2}
-      ],"gpa":3.82},
+        {"subject":"Programming Fundamentals","marks":88,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":67,"creditHours":3},
+        {"subject":"Functional English","marks":70,"creditHours":2},
+        {"subject":"ICT Applications","marks":72,"creditHours":2},
+        {"subject":"Islamic Studies","marks":68,"creditHours":2}
+      ],"gpa":3.18},
       {"semester":2,"subjects":[
-        {"subject":"Object Oriented Programming","marks":85,"creditHours":3},
+        {"subject":"Object Oriented Programming","marks":90,"creditHours":3},
         {"subject":"Computer Organization","marks":88,"creditHours":3},
-        {"subject":"Computer Networks","marks":90,"creditHours":3},
-        {"subject":"Expository Writing","marks":82,"creditHours":2},
-        {"subject":"Discrete Structures","marks":87,"creditHours":3}
-      ],"gpa":3.65},
+        {"subject":"Computer Networks","marks":87,"creditHours":3},
+        {"subject":"Expository Writing","marks":89,"creditHours":2},
+        {"subject":"Discrete Structures","marks":91,"creditHours":3}
+      ],"gpa":3.58},
       {"semester":3,"subjects":[{"subject":"Data Structures","marks":"-","creditHours":3}],"gpa":"-"}
     ]},
     {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S004","name":"Mehwish Ali","semesters":[
       {"semester":1,"subjects":[
-        {"subject":"Programming Fundamentals","marks":87,"creditHours":3},
-        {"subject":"Digital Logic Design","marks":82,"creditHours":3},
-        {"subject":"Functional English","marks":85,"creditHours":2},
-        {"subject":"ICT Applications","marks":90,"creditHours":2},
-        {"subject":"Islamic Studies","marks":88,"creditHours":2}
-      ],"gpa":3.58},
+        {"subject":"Programming Fundamentals","marks":86,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":70,"creditHours":3},
+        {"subject":"Functional English","marks":74,"creditHours":2},
+        {"subject":"ICT Applications","marks":67,"creditHours":2},
+        {"subject":"Islamic Studies","marks":72,"creditHours":2}
+      ],"gpa":3.22},
       {"semester":2,"subjects":[
         {"subject":"Object Oriented Programming","marks":88,"creditHours":3},
         {"subject":"Computer Organization","marks":90,"creditHours":3},
-        {"subject":"Computer Networks","marks":85,"creditHours":3},
-        {"subject":"Expository Writing","marks":82,"creditHours":2},
-        {"subject":"Discrete Structures","marks":87,"creditHours":3}
-      ],"gpa":3.58},
+        {"subject":"Computer Networks","marks":87,"creditHours":3},
+        {"subject":"Expository Writing","marks":89,"creditHours":2},
+        {"subject":"Discrete Structures","marks":91,"creditHours":3}
+      ],"gpa":3.55},
       {"semester":3,"subjects":[
-        {"subject":"Data Structures","marks":89,"creditHours":3},
-        {"subject":"Artificial Intelligence","marks":85,"creditHours":3},
-        {"subject":"Software Engineering","marks":88,"creditHours":3},
-        {"subject":"Applied Physics","marks":80,"creditHours":2},
-        {"subject":"Calculus","marks":84,"creditHours":3}
-      ],"gpa":3.57},
+        {"subject":"Data Structures","marks":74,"creditHours":3},
+        {"subject":"Artificial Intelligence","marks":72,"creditHours":3},
+        {"subject":"Software Engineering","marks":70,"creditHours":3},
+        {"subject":"Applied Physics","marks":66,"creditHours":2},
+        {"subject":"Calculus","marks":68,"creditHours":3}
+      ],"gpa":3.12},
       {"semester":4,"subjects":[{"subject":"Analysis of Algorithms","marks":"-","creditHours":3}],"gpa":"-"}
     ]},
     {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S005","name":"Ayesha Rehman","semesters":[
       {"semester":1,"subjects":[
-        {"subject":"Programming Fundamentals","marks":85,"creditHours":3},
-        {"subject":"Digital Logic Design","marks":88,"creditHours":3},
-        {"subject":"Functional English","marks":90,"creditHours":2},
-        {"subject":"ICT Applications","marks":87,"creditHours":2},
-        {"subject":"Islamic Studies","marks":92,"creditHours":2}
-      ],"gpa":3.68},
+        {"subject":"Programming Fundamentals","marks":84,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":69,"creditHours":3},
+        {"subject":"Functional English","marks":72,"creditHours":2},
+        {"subject":"ICT Applications","marks":75,"creditHours":2},
+        {"subject":"Islamic Studies","marks":70,"creditHours":2}
+      ],"gpa":3.18},
       {"semester":2,"subjects":[
-        {"subject":"Object Oriented Programming","marks":88,"creditHours":3},
-        {"subject":"Computer Organization","marks":85,"creditHours":3},
-        {"subject":"Computer Networks","marks":90,"creditHours":3},
-        {"subject":"Expository Writing","marks":84,"creditHours":2},
-        {"subject":"Discrete Structures","marks":87,"creditHours":3}
-      ],"gpa":3.58},
+        {"subject":"Object Oriented Programming","marks":73,"creditHours":3},
+        {"subject":"Computer Organization","marks":70,"creditHours":3},
+        {"subject":"Computer Networks","marks":72,"creditHours":3},
+        {"subject":"Expository Writing","marks":68,"creditHours":2},
+        {"subject":"Discrete Structures","marks":74,"creditHours":3}
+      ],"gpa":3.14},
       {"semester":3,"subjects":[
-        {"subject":"Data Structures","marks":86,"creditHours":3},
-        {"subject":"Artificial Intelligence","marks":89,"creditHours":3},
-        {"subject":"Software Engineering","marks":85,"creditHours":3},
-        {"subject":"Applied Physics","marks":82,"creditHours":2},
-        {"subject":"Calculus","marks":88,"creditHours":3}
-      ],"gpa":3.57},
+        {"subject":"Data Structures","marks":90,"creditHours":3},
+        {"subject":"Artificial Intelligence","marks":88,"creditHours":3},
+        {"subject":"Software Engineering","marks":87,"creditHours":3},
+        {"subject":"Applied Physics","marks":89,"creditHours":2},
+        {"subject":"Calculus","marks":91,"creditHours":3}
+      ],"gpa":3.60},
       {"semester":4,"subjects":[
-        {"subject":"Analysis of Algorithms","marks":87,"creditHours":3},
-        {"subject":"Database Systems","marks":90,"creditHours":3},
-        {"subject":"Operating Systems","marks":85,"creditHours":3},
-        {"subject":"Entrepreneurship","marks":88,"creditHours":2},
-        {"subject":"Arts & Humanities","marks":82,"creditHours":2}
-      ],"gpa":3.68},
+        {"subject":"Analysis of Algorithms","marks":74,"creditHours":3},
+        {"subject":"Database Systems","marks":70,"creditHours":3},
+        {"subject":"Operating Systems","marks":72,"creditHours":3},
+        {"subject":"Entrepreneurship","marks":75,"creditHours":2},
+        {"subject":"Arts & Humanities","marks":73,"creditHours":2}
+      ],"gpa":3.16},
       {"semester":5,"subjects":[{"subject":"Computer Architecture","marks":"-","creditHours":3}],"gpa":"-"}
     ]},
     {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S006","name":"Amna Ashfaq","semesters":[
       {"semester":1,"subjects":[
-        {"subject":"Programming Fundamentals","marks":86,"creditHours":3},
-        {"subject":"Digital Logic Design","marks":89,"creditHours":3},
-        {"subject":"Functional English","marks":85,"creditHours":2},
-        {"subject":"ICT Applications","marks":90,"creditHours":2},
-        {"subject":"Islamic Studies","marks":88,"creditHours":2}
-      ],"gpa":3.68},
+        {"subject":"Programming Fundamentals","marks":72,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":70,"creditHours":3},
+        {"subject":"Functional English","marks":74,"creditHours":2},
+        {"subject":"ICT Applications","marks":68,"creditHours":2},
+        {"subject":"Islamic Studies","marks":71,"creditHours":2}
+      ],"gpa":3.12},
       {"semester":2,"subjects":[
-        {"subject":"Object Oriented Programming","marks":87,"creditHours":3},
-        {"subject":"Computer Organization","marks":85,"creditHours":3},
-        {"subject":"Computer Networks","marks":88,"creditHours":3},
-        {"subject":"Expository Writing","marks":82,"creditHours":2},
-        {"subject":"Discrete Structures","marks":90,"creditHours":3}
-      ],"gpa":3.58},
+        {"subject":"Object Oriented Programming","marks":73,"creditHours":3},
+        {"subject":"Computer Organization","marks":70,"creditHours":3},
+        {"subject":"Computer Networks","marks":72,"creditHours":3},
+        {"subject":"Expository Writing","marks":68,"creditHours":2},
+        {"subject":"Discrete Structures","marks":75,"creditHours":3}
+      ],"gpa":3.14},
       {"semester":3,"subjects":[
-        {"subject":"Data Structures","marks":88,"creditHours":3},
-        {"subject":"Artificial Intelligence","marks":85,"creditHours":3},
-        {"subject":"Software Engineering","marks":87,"creditHours":3},
-        {"subject":"Applied Physics","marks":80,"creditHours":2},
-        {"subject":"Calculus","marks":84,"creditHours":3}
-      ],"gpa":3.57},
+        {"subject":"Data Structures","marks":91,"creditHours":3},
+        {"subject":"Artificial Intelligence","marks":89,"creditHours":3},
+        {"subject":"Software Engineering","marks":88,"creditHours":3},
+        {"subject":"Applied Physics","marks":87,"creditHours":2},
+        {"subject":"Calculus","marks":90,"creditHours":3}
+      ],"gpa":3.62},
       {"semester":4,"subjects":[
-        {"subject":"Analysis of Algorithms","marks":86,"creditHours":3},
-        {"subject":"Database Systems","marks":89,"creditHours":3},
-        {"subject":"Operating Systems","marks":85,"creditHours":3},
-        {"subject":"Entrepreneurship","marks":88,"creditHours":2},
-        {"subject":"Arts & Humanities","marks":82,"creditHours":2}
-      ],"gpa":3.68},
+        {"subject":"Analysis of Algorithms","marks":73,"creditHours":3},
+        {"subject":"Database Systems","marks":70,"creditHours":3},
+        {"subject":"Operating Systems","marks":72,"creditHours":3},
+        {"subject":"Entrepreneurship","marks":74,"creditHours":2},
+        {"subject":"Arts & Humanities","marks":71,"creditHours":2}
+      ],"gpa":3.14},
       {"semester":5,"subjects":[
-        {"subject":"Computer Architecture","marks":87,"creditHours":3},
-        {"subject":"Advanced DBMS","marks":85,"creditHours":3},
-        {"subject":"Computer Graphics","marks":88,"creditHours":3},
-        {"subject":"Information Security","marks":90,"creditHours":3},
-        {"subject":"Multivariable Calculus","marks":82,"creditHours":3}
-      ],"gpa":3.57},
+        {"subject":"Computer Architecture","marks":73,"creditHours":3},
+        {"subject":"Advanced DBMS","marks":70,"creditHours":3},
+        {"subject":"Computer Graphics","marks":72,"creditHours":3},
+        {"subject":"Information Security","marks":74,"creditHours":3},
+        {"subject":"Multivariable Calculus","marks":68,"creditHours":3}
+      ],"gpa":3.12},
       {"semester":6,"subjects":[{"subject":"Theory of Automata","marks":"-","creditHours":3}],"gpa":"-"}
     ]},
     {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S007","name":"Sadia Tariq","semesters":[
       {"semester":1,"subjects":[
-        {"subject":"Programming Fundamentals","marks":88,"creditHours":3},
-        {"subject":"Digital Logic Design","marks":85,"creditHours":3},
-        {"subject":"Functional English","marks":87,"creditHours":2},
-        {"subject":"ICT Applications","marks":90,"creditHours":2},
-        {"subject":"Islamic Studies","marks":92,"creditHours":2}
-      ],"gpa":3.68},
+        {"subject":"Programming Fundamentals","marks":72,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":74,"creditHours":3},
+        {"subject":"Functional English","marks":70,"creditHours":2},
+        {"subject":"ICT Applications","marks":68,"creditHours":2},
+        {"subject":"Islamic Studies","marks":73,"creditHours":2}
+      ],"gpa":3.12},
       {"semester":2,"subjects":[
-        {"subject":"Object Oriented Programming","marks":86,"creditHours":3},
+        {"subject":"Object Oriented Programming","marks":90,"creditHours":3},
         {"subject":"Computer Organization","marks":88,"creditHours":3},
-        {"subject":"Computer Networks","marks":85,"creditHours":3},
-        {"subject":"Expository Writing","marks":82,"creditHours":2},
-        {"subject":"Discrete Structures","marks":87,"creditHours":3}
+        {"subject":"Computer Networks","marks":89,"creditHours":3},
+        {"subject":"Expository Writing","marks":87,"creditHours":2},
+        {"subject":"Discrete Structures","marks":91,"creditHours":3}
       ],"gpa":3.58},
       {"semester":3,"subjects":[
-        {"subject":"Data Structures","marks":89,"creditHours":3},
-        {"subject":"Artificial Intelligence","marks":85,"creditHours":3},
-        {"subject":"Software Engineering","marks":88,"creditHours":3},
-        {"subject":"Applied Physics","marks":80,"creditHours":2},
-        {"subject":"Calculus","marks":84,"creditHours":3}
-      ],"gpa":3.57},
+        {"subject":"Data Structures","marks":74,"creditHours":3},
+        {"subject":"Artificial Intelligence","marks":72,"creditHours":3},
+        {"subject":"Software Engineering","marks":70,"creditHours":3},
+        {"subject":"Applied Physics","marks":68,"creditHours":2},
+        {"subject":"Calculus","marks":73,"creditHours":3}
+      ],"gpa":3.12},
       {"semester":4,"subjects":[
-        {"subject":"Analysis of Algorithms","marks":87,"creditHours":3},
-        {"subject":"Database Systems","marks":90,"creditHours":3},
-        {"subject":"Operating Systems","marks":85,"creditHours":3},
-        {"subject":"Entrepreneurship","marks":88,"creditHours":2},
-        {"subject":"Arts & Humanities","marks":82,"creditHours":2}
-      ],"gpa":3.68},
+        {"subject":"Analysis of Algorithms","marks":72,"creditHours":3},
+        {"subject":"Database Systems","marks":73,"creditHours":3},
+        {"subject":"Operating Systems","marks":70,"creditHours":3},
+        {"subject":"Entrepreneurship","marks":74,"creditHours":2},
+        {"subject":"Arts & Humanities","marks":71,"creditHours":2}
+      ],"gpa":3.14},
       {"semester":5,"subjects":[
-        {"subject":"Computer Architecture","marks":86,"creditHours":3},
-        {"subject":"Advanced DBMS","marks":88,"creditHours":3},
-        {"subject":"Computer Graphics","marks":85,"creditHours":3},
-        {"subject":"Information Security","marks":90,"creditHours":3},
-        {"subject":"Multivariable Calculus","marks":82,"creditHours":3}
-      ],"gpa":3.57},
+        {"subject":"Computer Architecture","marks":73,"creditHours":3},
+        {"subject":"Advanced DBMS","marks":70,"creditHours":3},
+        {"subject":"Computer Graphics","marks":72,"creditHours":3},
+        {"subject":"Information Security","marks":74,"creditHours":3},
+        {"subject":"Multivariable Calculus","marks":68,"creditHours":3}
+      ],"gpa":3.12},
       {"semester":6,"subjects":[
         {"subject":"Theory of Automata","marks":"-","creditHours":3},
-        {"subject":"Object Oriented Analysis","marks":85,"creditHours":3},
-        {"subject":"Digital Image Processing","marks":88,"creditHours":3},
-        {"subject":"Web Technologies","marks":90,"creditHours":3},
-        {"subject":"Probability & Statistics","marks":82,"creditHours":3}
-      ],"gpa":3.39}
+        {"subject":"Object Oriented Analysis","marks":72,"creditHours":3},
+        {"subject":"Digital Image Processing","marks":70,"creditHours":3},
+        {"subject":"Web Technologies","marks":74,"creditHours":3},
+        {"subject":"Probability & Statistics","marks":71,"creditHours":3}
+      ],"gpa":3.10}
     ]},
     {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S008","name":"Zoya Tariq","semesters":[
       {"semester":1,"subjects":[
-        {"subject":"Programming Fundamentals","marks":89,"creditHours":3},
-        {"subject":"Digital Logic Design","marks":86,"creditHours":3},
-        {"subject":"Functional English","marks":88,"creditHours":2},
-        {"subject":"ICT Applications","marks":90,"creditHours":2},
-        {"subject":"Islamic Studies","marks":85,"creditHours":2}
-      ],"gpa":3.75},
+        {"subject":"Programming Fundamentals","marks":72,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":74,"creditHours":3},
+        {"subject":"Functional English","marks":70,"creditHours":2},
+        {"subject":"ICT Applications","marks":68,"creditHours":2},
+        {"subject":"Islamic Studies","marks":73,"creditHours":2}
+      ],"gpa":3.12},
       {"semester":2,"subjects":[
-        {"subject":"Object Oriented Programming","marks":87,"creditHours":3},
-        {"subject":"Computer Organization","marks":85,"creditHours":3},
-        {"subject":"Computer Networks","marks":88,"creditHours":3},
-        {"subject":"Expository Writing","marks":82,"creditHours":2},
-        {"subject":"Discrete Structures","marks":90,"creditHours":3}
-      ],"gpa":3.58},
+        {"subject":"Object Oriented Programming","marks":73,"creditHours":3},
+        {"subject":"Computer Organization","marks":70,"creditHours":3},
+        {"subject":"Computer Networks","marks":72,"creditHours":3},
+        {"subject":"Expository Writing","marks":74,"creditHours":2},
+        {"subject":"Discrete Structures","marks":71,"creditHours":3}
+      ],"gpa":3.14},
       {"semester":3,"subjects":[
-        {"subject":"Data Structures","marks":88,"creditHours":3},
-        {"subject":"Artificial Intelligence","marks":85,"creditHours":3},
-        {"subject":"Software Engineering","marks":87,"creditHours":3},
-        {"subject":"Applied Physics","marks":80,"creditHours":2},
-        {"subject":"Calculus","marks":84,"creditHours":3}
-      ],"gpa":3.57},
+        {"subject":"Data Structures","marks":90,"creditHours":3},
+        {"subject":"Artificial Intelligence","marks":88,"creditHours":3},
+        {"subject":"Software Engineering","marks":89,"creditHours":3},
+        {"subject":"Applied Physics","marks":87,"creditHours":2},
+        {"subject":"Calculus","marks":91,"creditHours":3}
+      ],"gpa":3.60},
       {"semester":4,"subjects":[
-        {"subject":"Analysis of Algorithms","marks":86,"creditHours":3},
-        {"subject":"Database Systems","marks":89,"creditHours":3},
-        {"subject":"Operating Systems","marks":85,"creditHours":3},
-        {"subject":"Entrepreneurship","marks":88,"creditHours":2},
-        {"subject":"Arts & Humanities","marks":82,"creditHours":2}
-      ],"gpa":3.68},
+        {"subject":"Analysis of Algorithms","marks":73,"creditHours":3},
+        {"subject":"Database Systems","marks":70,"creditHours":3},
+        {"subject":"Operating Systems","marks":72,"creditHours":3},
+        {"subject":"Entrepreneurship","marks":74,"creditHours":2},
+        {"subject":"Arts & Humanities","marks":71,"creditHours":2}
+      ],"gpa":3.14},
       {"semester":5,"subjects":[
-        {"subject":"Computer Architecture","marks":87,"creditHours":3},
-        {"subject":"Advanced DBMS","marks":85,"creditHours":3},
-        {"subject":"Computer Graphics","marks":88,"creditHours":3},
-        {"subject":"Information Security","marks":90,"creditHours":3},
-        {"subject":"Multivariable Calculus","marks":82,"creditHours":3}
-      ],"gpa":3.57},
+        {"subject":"Computer Architecture","marks":72,"creditHours":3},
+        {"subject":"Advanced DBMS","marks":74,"creditHours":3},
+        {"subject":"Computer Graphics","marks":70,"creditHours":3},
+        {"subject":"Information Security","marks":73,"creditHours":3},
+        {"subject":"Multivariable Calculus","marks":68,"creditHours":3}
+      ],"gpa":3.12},
       {"semester":6,"subjects":[
-        {"subject":"Theory of Automata","marks":86,"creditHours":3},
-        {"subject":"Object Oriented Analysis","marks":88,"creditHours":3},
-        {"subject":"Digital Image Processing","marks":84,"creditHours":3},
-        {"subject":"Web Technologies","marks":90,"creditHours":3},
-        {"subject":"Probability & Statistics","marks":82,"creditHours":3}
-      ],"gpa":3.39},
+        {"subject":"Theory of Automata","marks":72,"creditHours":3},
+        {"subject":"Object Oriented Analysis","marks":70,"creditHours":3},
+        {"subject":"Digital Image Processing","marks":74,"creditHours":3},
+        {"subject":"Web Technologies","marks":71,"creditHours":3},
+        {"subject":"Probability & Statistics","marks":73,"creditHours":3}
+      ],"gpa":3.10},
       {"semester":7,"subjects":[
         {"subject":"Compiler Construction","marks":"-","creditHours":3},
-        {"subject":"Parallel Computing","marks":85,"creditHours":3},
-        {"subject":"Mobile App Development","marks":88,"creditHours":3},
-        {"subject":"Linear Algebra","marks":82,"creditHours":3},
-        {"subject":"Internship","marks":87,"creditHours":3}
-      ],"gpa":3.57}
+        {"subject":"Parallel Computing","marks":73,"creditHours":3},
+        {"subject":"Mobile App Development","marks":70,"creditHours":3},
+        {"subject":"Linear Algebra","marks":72,"creditHours":3},
+        {"subject":"Internship","marks":74,"creditHours":3}
+      ],"gpa":3.12}
     ]},
     {"studentProfile":"../assets/ProfilePhoto.jpg", "studentId":"S009","name":"Ali Khan","semesters":[
       {"semester":1,"subjects":[
-        {"subject":"Programming Fundamentals","marks":86,"creditHours":3},
-        {"subject":"Digital Logic Design","marks":88,"creditHours":3},
-        {"subject":"Functional English","marks":85,"creditHours":2},
-        {"subject":"ICT Applications","marks":90,"creditHours":2},
-        {"subject":"Islamic Studies","marks":87,"creditHours":2}
-      ],"gpa":3.68},
+        {"subject":"Programming Fundamentals","marks":72,"creditHours":3},
+        {"subject":"Digital Logic Design","marks":74,"creditHours":3},
+        {"subject":"Functional English","marks":70,"creditHours":2},
+        {"subject":"ICT Applications","marks":73,"creditHours":2},
+        {"subject":"Islamic Studies","marks":71,"creditHours":2}
+      ],"gpa":3.12},
       {"semester":2,"subjects":[
-        {"subject":"Object Oriented Programming","marks":89,"creditHours":3},
-        {"subject":"Computer Organization","marks":85,"creditHours":3},
-        {"subject":"Computer Networks","marks":87,"creditHours":3},
-        {"subject":"Expository Writing","marks":82,"creditHours":2},
-        {"subject":"Discrete Structures","marks":90,"creditHours":3}
-      ],"gpa":3.58},
+        {"subject":"Object Oriented Programming","marks":73,"creditHours":3},
+        {"subject":"Computer Organization","marks":70,"creditHours":3},
+        {"subject":"Computer Networks","marks":72,"creditHours":3},
+        {"subject":"Expository Writing","marks":74,"creditHours":2},
+        {"subject":"Discrete Structures","marks":71,"creditHours":3}
+      ],"gpa":3.14},
       {"semester":3,"subjects":[
-        {"subject":"Data Structures","marks":88,"creditHours":3},
-        {"subject":"Artificial Intelligence","marks":85,"creditHours":3},
-        {"subject":"Software Engineering","marks":86,"creditHours":3},
-        {"subject":"Applied Physics","marks":80,"creditHours":2},
-        {"subject":"Calculus","marks":84,"creditHours":3}
-      ],"gpa":3.57},
+        {"subject":"Data Structures","marks":91,"creditHours":3},
+        {"subject":"Artificial Intelligence","marks":89,"creditHours":3},
+        {"subject":"Software Engineering","marks":88,"creditHours":3},
+        {"subject":"Applied Physics","marks":87,"creditHours":2},
+        {"subject":"Calculus","marks":90,"creditHours":3}
+      ],"gpa":3.62},
       {"semester":4,"subjects":[
-        {"subject":"Analysis of Algorithms","marks":87,"creditHours":3},
-        {"subject":"Database Systems","marks":89,"creditHours":3},
-        {"subject":"Operating Systems","marks":85,"creditHours":3},
-        {"subject":"Entrepreneurship","marks":88,"creditHours":2},
-        {"subject":"Arts & Humanities","marks":82,"creditHours":2}
-      ],"gpa":3.68},
+        {"subject":"Analysis of Algorithms","marks":73,"creditHours":3},
+        {"subject":"Database Systems","marks":70,"creditHours":3},
+        {"subject":"Operating Systems","marks":72,"creditHours":3},
+        {"subject":"Entrepreneurship","marks":74,"creditHours":2},
+        {"subject":"Arts & Humanities","marks":71,"creditHours":2}
+      ],"gpa":3.14},
       {"semester":5,"subjects":[
-        {"subject":"Computer Architecture","marks":86,"creditHours":3},
-        {"subject":"Advanced DBMS","marks":88,"creditHours":3},
-        {"subject":"Computer Graphics","marks":85,"creditHours":3},
-        {"subject":"Information Security","marks":90,"creditHours":3},
-        {"subject":"Multivariable Calculus","marks":82,"creditHours":3}
-      ],"gpa":3.57},
+        {"subject":"Computer Architecture","marks":72,"creditHours":3},
+        {"subject":"Advanced DBMS","marks":74,"creditHours":3},
+        {"subject":"Computer Graphics","marks":70,"creditHours":3},
+        {"subject":"Information Security","marks":73,"creditHours":3},
+        {"subject":"Multivariable Calculus","marks":68,"creditHours":3}
+      ],"gpa":3.12},
       {"semester":6,"subjects":[
-        {"subject":"Theory of Automata","marks":87,"creditHours":3},
-        {"subject":"Object Oriented Analysis","marks":85,"creditHours":3},
-        {"subject":"Digital Image Processing","marks":88,"creditHours":3},
-        {"subject":"Web Technologies","marks":90,"creditHours":3},
-        {"subject":"Probability & Statistics","marks":82,"creditHours":3}
-      ],"gpa":3.39},
+        {"subject":"Theory of Automata","marks":72,"creditHours":3},
+        {"subject":"Object Oriented Analysis","marks":70,"creditHours":3},
+        {"subject":"Digital Image Processing","marks":74,"creditHours":3},
+        {"subject":"Web Technologies","marks":73,"creditHours":3},
+        {"subject":"Probability & Statistics","marks":71,"creditHours":3}
+      ],"gpa":3.10},
       {"semester":7,"subjects":[
-        {"subject":"Compiler Construction","marks":86,"creditHours":3},
-        {"subject":"Parallel Computing","marks":88,"creditHours":3},
-        {"subject":"Mobile App Development","marks":85,"creditHours":3},
-        {"subject":"Linear Algebra","marks":82,"creditHours":3},
-        {"subject":"Internship","marks":87,"creditHours":3}
-      ],"gpa":3.57},
+        {"subject":"Compiler Construction","marks":72,"creditHours":3},
+        {"subject":"Parallel Computing","marks":74,"creditHours":3},
+        {"subject":"Mobile App Development","marks":70,"creditHours":3},
+        {"subject":"Linear Algebra","marks":73,"creditHours":3},
+        {"subject":"Internship","marks":71,"creditHours":3}
+      ],"gpa":3.12},
       {"semester":8,"subjects":[
         {"subject":"Software Testing","marks":"-","creditHours":3},
-        {"subject":"Visual Programming","marks":89,"creditHours":3},
-        {"subject":"Introduction to Marketing","marks":83,"creditHours":2},
-        {"subject":"Final Year Project I","marks":87,"creditHours":3},
-        {"subject":"Final Year Project II","marks":90,"creditHours":3}
-      ],"gpa":3.57}
+        {"subject":"Visual Programming","marks":73,"creditHours":3},
+        {"subject":"Introduction to Marketing","marks":70,"creditHours":2},
+        {"subject":"Final Year Project I","marks":72,"creditHours":3},
+        {"subject":"Final Year Project II","marks":74,"creditHours":3}
+      ],"gpa":3.14}
     ]}
   ],
   "campus": [
