@@ -33,6 +33,7 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
   const { darkMode } = useTheme();
   const [expanded, setExpanded] = useState(false);
   const [open, setOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   const cardSx = {
     borderRadius: 3,
@@ -40,7 +41,6 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
     "&:hover": { transform: "translateY(-4px)", boxShadow: 6 },
     background: color ? color : (darkMode ? 'rgba(255,255,255,0.9)' : 'linear-gradient(135deg, #1a237e 0%, rgba(255,255,255,0.3) 100%)'),
     color: color ? "#fff" : (darkMode ? "#000" : "#fff"),
-    ...(selected ? { border: '4px dashed yellow' } : {}),
   };
 
   const iconColor = "white";
@@ -51,47 +51,57 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
 
   return (
     <>
-      <Card sx={cardSx} onClick={() => { if (!isAdded) onAdd(); onSelect(); }}>
-        <CardContent>
-          <Box display="flex" alignItems="center" gap={1} mb={1}>
+      <Card sx={cardSx} onMouseEnter={() =>
+        setIsHovered(true)}
+        onMouseLeave={() =>
+          setIsHovered(false)}
+        onClick={() => {
+          if (!isAdded)
+            onAdd();
+          onSelect();
+        }}>
+        <CardContent sx={{ pt: 1, pb: 0}}>
+            <Box display="flex" alignItems="center" gap={1} mb={0.5} pt={0}>
             <SchoolIcon sx={{ color: iconColor }} />
             <Typography variant="h6" fontWeight="bold" sx={{ color: strongColor }}>
               {course.name}
             </Typography>
           </Box>
-          <Box display="flex" alignItems="center" gap={1} mb={1.5}>
-            <Chip label={`Course ID: ${course.courseId}`} size="small" sx={{ backgroundColor: chipBg, color: chipColor }} />
-            <IconButton size="small" sx={{ color: iconColor, borderRadius: '50%', padding: '1px' }} onClick={(e) => { e.stopPropagation(); setOpen(true); e.target.blur(); }}>
-              <InfoIcon fontSize="small" />
-            </IconButton>
-          </Box>
+          <Collapse in={isHovered}>
+            <Box display="flex" alignItems="center" gap={1} mb={0.3}>
+              <Chip label={`Course ID: ${course.courseId}`} size="small" sx={{ backgroundColor: chipBg, color: chipColor }} />
+              <IconButton size="small" sx={{ color: iconColor, borderRadius: '50%', padding: '1px' }} onClick={(e) => { e.stopPropagation(); setOpen(true); e.target.blur(); }}>
+                <InfoIcon fontSize="small" />
+              </IconButton>
+            </Box>
 
-          <Box display="flex" alignItems="center" gap={2} mb={0.8}>
-            <Box display="flex" alignItems="center" gap={1}>
+            <Box display="flex" alignItems="center" gap={2} mb={0.5}>
+              <Box display="flex" alignItems="center" gap={1}>
+                <AccessTimeIcon sx={{ fontSize: 18, color: iconColor }} />
+                <Typography variant="body2" sx={{ color: textColor }}>
+                  Credit Hours: <strong style={{ color: strongColor }}>{course.creditHours}</strong>
+                </Typography>
+              </Box>
+              <Box display="flex" alignItems="center" gap={1}>
+                <PersonIcon sx={{ fontSize: 18, color: iconColor }} />
+                <Typography variant="body2" sx={{ color: textColor }}>
+                  Teacher Name: <strong style={{ color: strongColor }}>{course.teacherName}</strong>
+                </Typography>
+              </Box>
+            </Box>
+
+            <Box display="flex" alignItems="center" gap={1} onMouseEnter={() => setExpanded(true)} onMouseLeave={() => setExpanded(false)}>
               <AccessTimeIcon sx={{ fontSize: 18, color: iconColor }} />
               <Typography variant="body2" sx={{ color: textColor }}>
-                Credit Hours: <strong style={{ color: strongColor }}>{course.creditHours}</strong>
+                Time: <strong style={{ color: strongColor }}>{timetable.length > 0 ? timetable.map(e => e.time).join(', ') : 'N/A'}</strong>
               </Typography>
             </Box>
-            <Box display="flex" alignItems="center" gap={1}>
-              <PersonIcon sx={{ fontSize: 18, color: iconColor }} />
-              <Typography variant="body2" sx={{ color: textColor }}>
-                Teacher Name: <strong style={{ color: strongColor }}>{course.teacherName}</strong>
+
+            <Collapse in={expanded}>
+              <Typography variant="body2" sx={{ color: textColor, mt: 0.5 }}>
+                Days: <strong style={{ color: strongColor }}>{timetable.map(e => `${e.day} ${e.time}`).join(', ')}</strong>
               </Typography>
-            </Box>
-          </Box>
-
-          <Box display="flex" alignItems="center" gap={1} onMouseEnter={() => setExpanded(true)} onMouseLeave={() => setExpanded(false)}>
-            <AccessTimeIcon sx={{ fontSize: 18, color: iconColor }} />
-            <Typography variant="body2" sx={{ color: textColor }}>
-              Time: <strong style={{ color: strongColor }}>{timetable.length > 0 ? timetable.map(e => e.time).join(', ') : 'N/A'}</strong>
-            </Typography>
-          </Box>
-
-          <Collapse in={expanded}>
-            <Typography variant="body2" sx={{ color: textColor, mt: 1 }}>
-              Days: <strong style={{ color: strongColor }}>{timetable.map(e => `${e.day} ${e.time}`).join(', ')}</strong>
-            </Typography>
+            </Collapse>
           </Collapse>
         </CardContent>
       </Card>
@@ -140,7 +150,7 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
                   <TableCell sx={{ p: 1 }}>
                     <Tooltip
                       arrow
-                      placement="bottom-start" 
+                      placement="bottom-start"
                       componentsProps={{
                         tooltip: {
                           sx: {
@@ -263,14 +273,14 @@ function TeacherCard({ teacher }) {
           <Avatar
             src={imageMap[teacher.teacherProfile]}
             alt={teacher.name}
-            sx={{ width: 90, height: 90}}
+            sx={{ width: 90, height: 90 }}
           />
           <Box flex={1}>
             <Typography variant="h6" fontWeight="bold" sx={{ color: darkMode ? "#000" : "#fff", mb: 1 }}>
               {teacher.name}
             </Typography>
             <Typography variant="body2" sx={{ color: darkMode ? "#000" : "#fff", mb: 1 }}>
-             <strong> Email: </strong> {teacher.email}
+              <strong> Email: </strong> {teacher.email}
             </Typography>
             <Box>
               <Typography variant="body2" sx={{ color: darkMode ? "#000" : "#fff", mb: 0.5 }}>
@@ -278,7 +288,7 @@ function TeacherCard({ teacher }) {
               </Typography>
               <Box>
                 {teacher.subjects.map((subject, index) => (
-                  <Typography key={index} variant="body2" sx={{ color: darkMode ? "#000" : "#fff"}}>
+                  <Typography key={index} variant="body2" sx={{ color: darkMode ? "#000" : "#fff" }}>
                     • {subject}
                   </Typography>
                 ))}
