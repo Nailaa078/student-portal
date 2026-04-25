@@ -1,5 +1,15 @@
 import React from 'react';
 import universityLogo from '../assets/universityLogo.jpg';
+import {
+  Box,
+  Typography,
+  Table,
+  TableHead,
+  TableBody,
+  TableRow,
+  TableCell,
+  Divider,
+} from '@mui/material';
 
 const FeeVoucherSlip = ({
   copyLabel,
@@ -10,7 +20,6 @@ const FeeVoucherSlip = ({
   feeRows = [],
   totalAmount,
 }) => {
-  // ── number → words ────────────────────────────────────────────────────────
   const numberToWords = (num) => {
     if (!num || num === 0) return 'Zero Only';
     const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven',
@@ -33,9 +42,36 @@ const FeeVoucherSlip = ({
     return result.trim() + ' Only';
   };
 
-  // ── styles (inline so the component is fully self-contained) ──────────────
-  const s = {
-    slip: {
+  const baseFont = {
+    fontFamily: "'Times New Roman', Times, serif",
+    fontSize: '9px',
+    color: '#000',
+  };
+
+  const thStyle = {
+    ...baseFont,
+    fontWeight: 'bold',
+    fontSize: '9px',
+    backgroundColor: '#d9d9d9',
+    border: '1px solid #555',
+    padding: '2px 3px',
+    textAlign: 'center',
+  };
+
+  const tdStyle = {
+    ...baseFont,
+    border: '1px solid #aaa',
+    padding: '2px 3px',
+    textAlign: 'center',
+  };
+
+  const tdLeftStyle = {
+    ...tdStyle,
+    textAlign: 'left',
+  };
+
+  return (
+    <Box sx={{
       width: '220px',
       border: '1px solid #555',
       fontFamily: "'Times New Roman', Times, serif",
@@ -43,172 +79,171 @@ const FeeVoucherSlip = ({
       backgroundColor: '#fff',
       color: '#000',
       pageBreakInside: 'avoid',
-    },
-    header: {
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: '6px',
-      padding: '6px 4px 4px',
-      borderBottom: '1px solid #555',
-    },
-    logo: { width: '36px', height: '36px', objectFit: 'contain' },
-    uniName: {
-      fontWeight: 'bold',
-      fontSize: '10px',
-      lineHeight: 1.2,
-      textAlign: 'center',
-    },
-    copyBadge: {
-      backgroundColor: '#d9d9d9',
-      textAlign: 'center',
-      fontWeight: 'bold',
-      fontSize: '9.5px',
-      padding: '2px 0',
-      borderBottom: '1px solid #555',
-    },
-    infoGrid: {
-      display: 'grid',
-      gridTemplateColumns: '1fr 1fr',
-      gap: '0',
-      padding: '3px 4px',
-      borderBottom: '1px solid #555',
-    },
-    infoRow: {
-      display: 'flex',
-      flexDirection: 'column',
-      padding: '1px 2px',
-    },
-    infoLabel: { fontWeight: 'bold', fontSize: '8px' },
-    infoValue: { fontSize: '8px' },
-    // invoice row spans full width
-    invoiceRow: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      padding: '2px 4px',
-      borderBottom: '1px solid #aaa',
-    },
-    table: { width: '100%', borderCollapse: 'collapse' },
-    th: {
-      border: '1px solid #555',
-      backgroundColor: '#d9d9d9',
-      fontWeight: 'bold',
-      padding: '2px 3px',
-      textAlign: 'center',
-    },
-    td: {
-      border: '1px solid #aaa',
-      padding: '2px 3px',
-      textAlign: 'center',
-    },
-    tdLeft: {
-      border: '1px solid #aaa',
-      padding: '2px 3px',
-      textAlign: 'left',
-    },
-    totalRow: {
-      backgroundColor: '#d9d9d9',
-      fontWeight: 'bold',
-    },
-    wordsRow: {
-      padding: '2px 3px',
-      borderTop: '1px solid #aaa',
-      fontSize: '8px',
-    },
-    instructions: {
-      padding: '4px',
-      fontSize: '7.5px',
-      borderTop: '1px solid #555',
-      lineHeight: 1.4,
-    },
-    instrTitle: { fontWeight: 'bold', marginBottom: '2px', fontSize: '8px' },
-  };
+    }}>
 
-  return (
-    <div style={s.slip}>
       {/* ── University Header ── */}
-      <div style={s.header}>
-        {universityLogo && <img src={universityLogo} alt="logo" style={s.logo} />}
-        <div style={s.uniName}>Lahore College for Women University</div>
-      </div>
+      <Box sx={{
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: '6px',
+        padding: '6px 4px 4px',
+        borderBottom: '1px solid #555',
+      }}>
+        {universityLogo && (
+          <Box component="img"
+            src={universityLogo}
+            alt="logo"
+            sx={{ width: '36px', height: '36px', objectFit: 'contain' }}
+          />
+        )}
+        <Typography sx={{
+          fontWeight: 'bold',
+          fontSize: '10px',
+          lineHeight: 1.2,
+          textAlign: 'center',
+          fontFamily: "'Times New Roman', Times, serif",
+          color: '#000',
+        }}>
+          Lahore College for Women University
+        </Typography>
+      </Box>
 
       {/* ── Copy Badge ── */}
-      <div style={s.copyBadge}>{copyLabel}</div>
+      <Box sx={{
+        backgroundColor: '#d9d9d9',
+        textAlign: 'center',
+        fontWeight: 'bold',
+        fontSize: '9.5px',
+        padding: '2px 0',
+        borderBottom: '1px solid #555',
+        fontFamily: "'Times New Roman', Times, serif",
+      }}>
+        {copyLabel}
+      </Box>
 
-      {/* ── Invoice + Dates ── */}
-      <div style={{ padding: '3px 4px', borderBottom: '1px solid #aaa', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span><strong>Invoice No.</strong>&nbsp;&nbsp;{invoiceNo}</span>
-      </div>
-      <div style={{ padding: '2px 4px', display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #aaa' }}>
-        <span><strong>Issue Date</strong>&nbsp;{issueDate || 'N/A'}</span>
-        <span><strong>Due Date</strong>&nbsp;{dueDate || 'N/A'}</span>
-      </div>
+      {/* ── Invoice No ── */}
+      <Box sx={{
+        padding: '3px 4px',
+        borderBottom: '1px solid #aaa',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+      }}>
+        <Typography sx={{ ...baseFont }}>
+          <strong>Invoice No.</strong>&nbsp;&nbsp;{invoiceNo}
+        </Typography>
+      </Box>
+
+      {/* ── Issue & Due Date ── */}
+      <Box sx={{
+        padding: '2px 4px',
+        display: 'flex',
+        justifyContent: 'space-between',
+        borderBottom: '1px solid #aaa',
+      }}>
+        <Typography sx={{ ...baseFont }}>
+          <strong>Issue Date</strong>&nbsp;{issueDate || 'N/A'}
+        </Typography>
+        <Typography sx={{ ...baseFont }}>
+          <strong>Due Date</strong>&nbsp;{dueDate || 'N/A'}
+        </Typography>
+      </Box>
 
       {/* ── Student Info ── */}
-      <div style={{ padding: '3px 4px', borderBottom: '1px solid #aaa', fontSize: '8px', lineHeight: 1.5 }}>
-        <div><strong>Name</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{user?.name} {user?.rollNo ? `- ${user.rollNo}` : ''}</div>
-        <div><strong>Program / Campus</strong>&nbsp;{user?.department || 'N/A'}</div>
-      </div>
+      <Box sx={{
+        padding: '3px 4px',
+        borderBottom: '1px solid #aaa',
+        fontSize: '8px',
+        lineHeight: 1.5,
+        fontFamily: "'Times New Roman', Times, serif",
+      }}>
+        <Typography sx={{ ...baseFont, fontSize: '8px' }}>
+          <strong>Name</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+          {user?.name} {user?.rollNo ? `- ${user.rollNo}` : ''}
+        </Typography>
+        <Typography sx={{ ...baseFont, fontSize: '8px' }}>
+          <strong>Program / Campus</strong>&nbsp;{user?.department || 'N/A'}
+        </Typography>
+      </Box>
 
       {/* ── Fee Table ── */}
-      <table style={s.table}>
-        <thead>
-          <tr>
-            <th style={{ ...s.th, width: '10%' }}>S.#</th>
-            <th style={{ ...s.th, width: '50%', textAlign: 'left' }}>Fee Items</th>
-            <th style={{ ...s.th, width: '20%' }}>Semester</th>
-            <th style={{ ...s.th, width: '20%' }}>Amount</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table sx={{ width: '100%', borderCollapse: 'collapse' }}>
+        <TableHead>
+          <TableRow>
+            <TableCell sx={{ ...thStyle, width: '10%' }}>S.#</TableCell>
+            <TableCell sx={{ ...thStyle, width: '50%', textAlign: 'left' }}>Fee Items</TableCell>
+            <TableCell sx={{ ...thStyle, width: '20%' }}>Semester</TableCell>
+            <TableCell sx={{ ...thStyle, width: '20%' }}>Amount</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
           {feeRows.length > 0 ? (
             <>
               {feeRows.map((row, idx) => (
-                <tr key={idx}>
-                  <td style={s.td}>{idx + 1}</td>
-                  <td style={s.tdLeft}>{row.label}</td>
-                  <td style={s.td}>{row.semester || user?.semesterTerm || 'Fall'}</td>
-                  <td style={s.td}>{row.amount?.toLocaleString()}</td>
-                </tr>
+                <TableRow key={idx}>
+                  <TableCell sx={tdStyle}>{idx + 1}</TableCell>
+                  <TableCell sx={tdLeftStyle}>{row.label}</TableCell>
+                  <TableCell sx={tdStyle}>{row.semester || user?.semesterTerm || 'Fall'}</TableCell>
+                  <TableCell sx={tdStyle}>{row.amount?.toLocaleString()}</TableCell>
+                </TableRow>
               ))}
+
               {/* Total Row */}
-              <tr style={s.totalRow}>
-                <td colSpan={3} style={{ ...s.tdLeft, fontWeight: 'bold', backgroundColor: '#d9d9d9' }}>
+              <TableRow>
+                <TableCell colSpan={3} sx={{ ...tdLeftStyle, fontWeight: 'bold', backgroundColor: '#d9d9d9' }}>
                   Total (Rs.)
-                </td>
-                <td style={{ ...s.td, fontWeight: 'bold', backgroundColor: '#d9d9d9' }}>
+                </TableCell>
+                <TableCell sx={{ ...tdStyle, fontWeight: 'bold', backgroundColor: '#d9d9d9' }}>
                   {totalAmount?.toLocaleString()}/-
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
+
               {/* Words Row */}
-              <tr>
-                <td colSpan={4} style={s.wordsRow}>
+              <TableRow>
+                <TableCell colSpan={4} sx={{ ...baseFont, fontSize: '8px', padding: '2px 3px', borderTop: '1px solid #aaa' }}>
                   <strong>Total Amount in Words:&nbsp;</strong>{numberToWords(totalAmount)}
-                </td>
-              </tr>
+                </TableCell>
+              </TableRow>
             </>
           ) : (
-            <tr>
-              <td colSpan={4} style={{ ...s.td, padding: '6px', color: '#888' }}>
+            <TableRow>
+              <TableCell colSpan={4} sx={{ ...tdStyle, padding: '6px', color: '#888' }}>
                 No fee data available.
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           )}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
 
       {/* ── Instructions ── */}
-      <div style={s.instructions}>
-        <div style={s.instrTitle}>Instructions:</div>
-        <div>1. Log in to your mobile banking application.</div>
-        <div>2. Select <strong>Voucher Payments</strong> or <strong>Payment through 1 Bill ID</strong>.</div>
-        <div>3. Enter your Consumer # or Reference Number, which is the prefix <strong>1008611201</strong> followed by your Invoice Number.</div>
-        <div>Example: If your LCWU Invoice Number is 48262, enter <strong>100861120148262</strong></div>
-        <div>4. Confirm and complete the payment.</div>
-        <br />
-        <div>This is a computer generated document and does not require signature.</div>
-      </div>
-    </div>
+      <Box sx={{
+        padding: '4px',
+        fontSize: '7.5px',
+        borderTop: '1px solid #555',
+        lineHeight: 1.4,
+        fontFamily: "'Times New Roman', Times, serif",
+        color: '#000',
+      }}>
+        <Typography sx={{ fontWeight: 'bold', marginBottom: '2px', fontSize: '8px', fontFamily: "'Times New Roman', Times, serif" }}>
+          Instructions:
+        </Typography>
+        {[
+          <>1. Log in to your mobile banking application.</>,
+          <>2. Select <strong>Voucher Payments</strong> or <strong>Payment through 1 Bill ID</strong>.</>,
+          <>3. Enter your Consumer # or Reference Number, which is the prefix <strong>1008611201</strong> followed by your Invoice Number.</>,
+          <>Example: If your LCWU Invoice Number is 48262, enter <strong>100861120148262</strong></>,
+          <>4. Confirm and complete the payment.</>,
+          <>&nbsp;</>,
+          <>This is a computer generated document and does not require signature.</>,
+        ].map((line, i) => (
+          <Typography key={i} sx={{ fontSize: '7.5px', fontFamily: "'Times New Roman', Times, serif", color: '#000' }}>
+            {line}
+          </Typography>
+        ))}
+      </Box>
+
+    </Box>
   );
 };
 
