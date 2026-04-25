@@ -57,3 +57,13 @@ body.dark .map-container iframe {
     color: black;
     font-weight: bold;
 }
+
+/* Download button dark mode styling */
+body.dark .download-btn {
+  background-color: #1a1a3e !important;
+  color: white !important;
+}
+
+body.dark .download-btn:hover {
+  background-color: #191938 !important;
+}

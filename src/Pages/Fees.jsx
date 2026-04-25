@@ -59,7 +59,7 @@ const Fees = ({ user }) => {
     (s) => s.studentIdNumber === user?.studentIdNumber || s.rollNo === user?.rollNo,
   );
 
-  // ── Fee Status from JSON ──────────────────────────────────────────────────
+  // Fee Status from JSON 
   const getFeeStatus = (sem) => {
     if (!sem || !studentData?.feeStatus) return null;
     const entry = studentData.feeStatus.find(f => f.semester === Number(sem));
@@ -129,7 +129,7 @@ const Fees = ({ user }) => {
         minHeight: '100vh',
       }}
     >
-      {/* ── Top Bar: Selector + Download ── */}
+      {/* Top Bar: Selector + Download */}
       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
         <FormControl sx={{ minWidth: 150, height: 30 }} size="small">
           <InputLabel

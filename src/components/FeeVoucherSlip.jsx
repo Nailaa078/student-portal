@@ -11,84 +11,70 @@ import {
   Divider,
 } from '@mui/material';
 
-const FeeVoucherSlip = ({
-  copyLabel,
-  invoiceNo,
-  user,
-  issueDate,
-  dueDate,
-  feeRows = [],
-  totalAmount,
-}) => {
+const FeeVoucherSlip = ({ copyLabel, invoiceNo, user, issueDate, dueDate, feeRows = [], totalAmount, }) => {
   const numberToWords = (num) => {
-    if (!num || num === 0) return 'Zero Only';
+    if (!num || num === 0) 
+      return 'Zero Only';
     const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven',
       'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen',
       'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
+
     const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty',
       'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
     const convertHundreds = (n) => {
       let r = '';
-      if (n >= 100) { r += ones[Math.floor(n / 100)] + ' Hundred'; n %= 100; if (n > 0) r += ' '; }
-      if (n >= 20) { r += tens[Math.floor(n / 10)]; n %= 10; if (n > 0) r += '-' + ones[n]; }
-      else if (n > 0) r += ones[n];
+      if (n >= 100) {
+        r += ones[Math.floor(n / 100)] + ' Hundred';
+        n %= 100;
+        if (n > 0) r += ' ';
+      }
+      if (n >= 20) {
+        r += tens[Math.floor(n / 10)];
+        n %= 10;
+        if (n > 0) r += '-' + ones[n];
+      }
+      else if (n > 0)
+        r += ones[n];
       return r;
     };
     const thousands = Math.floor(num / 1000);
     const hundreds = num % 1000;
     let result = '';
-    if (thousands > 0) result += convertHundreds(thousands) + ' Thousand ';
-    if (hundreds > 0) result += convertHundreds(hundreds);
+    if (thousands > 0)
+      result += convertHundreds(thousands) + ' Thousand ';
+    if (hundreds > 0)
+      result += convertHundreds(hundreds);
     return result.trim() + ' Only';
   };
 
-  const baseFont = {
-    fontFamily: "'Times New Roman', Times, serif",
-    fontSize: '9px',
-    color: '#000',
-  };
+  const baseFont = { fontFamily: "'Times New Roman', Times, serif", fontSize: '9px',  color: '#000'};
 
-  const thStyle = {
-    ...baseFont,
-    fontWeight: 'bold',
-    fontSize: '9px',
-    backgroundColor: '#d9d9d9',
-    border: '1px solid #555',
-    padding: '2px 3px',
-    textAlign: 'center',
-  };
+  const thStyle = { ...baseFont, fontWeight: 'bold', fontSize: '9px', backgroundColor: '#d9d9d9', border: '1px solid #555', padding: '2px 3px', textAlign: 'center'};
 
-  const tdStyle = {
-    ...baseFont,
-    border: '1px solid #aaa',
-    padding: '2px 3px',
-    textAlign: 'center',
-  };
+  const tdStyle = { ...baseFont, border: '1px solid #aaa', padding: '2px 3px', textAlign: 'center' };
 
-  const tdLeftStyle = {
-    ...tdStyle,
-    textAlign: 'left',
-  };
+  const tdLeftStyle = { ...tdStyle, textAlign: 'left' };
 
   return (
-    <Box sx={{ width: '240px', border: '1px solid #555', fontFamily: "'Times New Roman', Times, serif", fontSize: '9px', backgroundColor: '#fff', color: '#000', pageBreakInside: 'avoid'}}>
+    <Box sx={{ width: '240px', border: '1px solid #555', fontFamily: "'Times New Roman', Times, serif", fontSize: '9px', backgroundColor: '#fff', color: '#000', pageBreakInside: 'avoid' }}>
 
-      {/* ── University Header ── */}
-      <Box sx={{ display: 'flex',alignItems: 'center', justifyContent: 'center', gap: '6px',padding: '6px 4px 4px',borderBottom: '1px solid #555', }}>
+      {/* University Header */}
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '6px 4px 4px', borderBottom: '1px solid #555', }}>
         {universityLogo && (
-          <Box component="img" src={universityLogo} alt="logo" sx={{ width: '36px', height: '36px', objectFit: 'contain' }}/>
+          <Box component="img" src={universityLogo} alt="logo" sx={{ width: '36px', height: '36px', objectFit: 'contain' }} />
         )}
         <Typography sx={{ fontWeight: 'bold', fontSize: '10px', lineHeight: 1.2, textAlign: 'center', fontFamily: "'Times New Roman', Times, serif", color: '#000' }}>
           Lahore College for Women University
         </Typography>
       </Box>
 
-      {/* ── Copy Badge ── */}
-      <Box sx={{ backgroundColor: '#d9d9d9', textAlign: 'center',fontWeight: 'bold', fontSize: '9.5px',padding: '2px 0', borderBottom: '1px solid #555', fontFamily: "'Times New Roman', Times, serif",}}>
+      {/* Copy Badge */}
+      <Box sx={{ backgroundColor: '#d9d9d9', textAlign: 'center', fontWeight: 'bold', fontSize: '9.5px', padding: '2px 0', borderBottom: '1px solid #555', fontFamily: "'Times New Roman', Times, serif", }}>
         {copyLabel}
       </Box>
 
-      {/* ── Invoice No ── */}
+      {/* Invoice No */}
       <Box sx={{
         padding: '3px 4px',
         borderBottom: '1px solid #aaa',
@@ -101,7 +87,7 @@ const FeeVoucherSlip = ({
         </Typography>
       </Box>
 
-      {/* ── Issue & Due Date ── */}
+      {/* Issue & Due Date */}
       <Box sx={{
         padding: '2px 4px',
         display: 'flex',
@@ -116,7 +102,7 @@ const FeeVoucherSlip = ({
         </Typography>
       </Box>
 
-      {/* ── Student Info ── */}
+      {/* Student Info */}
       <Box sx={{
         padding: '3px 4px',
         borderBottom: '1px solid #aaa',
@@ -133,11 +119,11 @@ const FeeVoucherSlip = ({
         </Typography>
       </Box>
 
-      {/* ── Fee Table ── */}
+      {/* Fee Table */}
       <Table sx={{ width: '100%', borderCollapse: 'collapse' }}>
         <TableHead>
           <TableRow>
-            <TableCell sx={{ ...thStyle, width: '10%' }}>S.#</TableCell>
+            <TableCell sx={{ ...thStyle, width: '10%' }}>Sr.</TableCell>
             <TableCell sx={{ ...thStyle, width: '50%', textAlign: 'left' }}>Fee Items</TableCell>
             <TableCell sx={{ ...thStyle, width: '20%' }}>Semester</TableCell>
             <TableCell sx={{ ...thStyle, width: '20%' }}>Amount</TableCell>
@@ -182,7 +168,7 @@ const FeeVoucherSlip = ({
         </TableBody>
       </Table>
 
-      {/* ── Instructions ── */}
+      {/* Instructions */}
       <Box sx={{
         padding: '4px',
         fontSize: '7.5px',
