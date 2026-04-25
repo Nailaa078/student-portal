@@ -71,54 +71,20 @@ const FeeVoucherSlip = ({
   };
 
   return (
-    <Box sx={{
-      width: '220px',
-      border: '1px solid #555',
-      fontFamily: "'Times New Roman', Times, serif",
-      fontSize: '9px',
-      backgroundColor: '#fff',
-      color: '#000',
-      pageBreakInside: 'avoid',
-    }}>
+    <Box sx={{ width: '240px', border: '1px solid #555', fontFamily: "'Times New Roman', Times, serif", fontSize: '9px', backgroundColor: '#fff', color: '#000', pageBreakInside: 'avoid'}}>
 
       {/* ── University Header ── */}
-      <Box sx={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: '6px',
-        padding: '6px 4px 4px',
-        borderBottom: '1px solid #555',
-      }}>
+      <Box sx={{ display: 'flex',alignItems: 'center', justifyContent: 'center', gap: '6px',padding: '6px 4px 4px',borderBottom: '1px solid #555', }}>
         {universityLogo && (
-          <Box component="img"
-            src={universityLogo}
-            alt="logo"
-            sx={{ width: '36px', height: '36px', objectFit: 'contain' }}
-          />
+          <Box component="img" src={universityLogo} alt="logo" sx={{ width: '36px', height: '36px', objectFit: 'contain' }}/>
         )}
-        <Typography sx={{
-          fontWeight: 'bold',
-          fontSize: '10px',
-          lineHeight: 1.2,
-          textAlign: 'center',
-          fontFamily: "'Times New Roman', Times, serif",
-          color: '#000',
-        }}>
+        <Typography sx={{ fontWeight: 'bold', fontSize: '10px', lineHeight: 1.2, textAlign: 'center', fontFamily: "'Times New Roman', Times, serif", color: '#000' }}>
           Lahore College for Women University
         </Typography>
       </Box>
 
       {/* ── Copy Badge ── */}
-      <Box sx={{
-        backgroundColor: '#d9d9d9',
-        textAlign: 'center',
-        fontWeight: 'bold',
-        fontSize: '9.5px',
-        padding: '2px 0',
-        borderBottom: '1px solid #555',
-        fontFamily: "'Times New Roman', Times, serif",
-      }}>
+      <Box sx={{ backgroundColor: '#d9d9d9', textAlign: 'center',fontWeight: 'bold', fontSize: '9.5px',padding: '2px 0', borderBottom: '1px solid #555', fontFamily: "'Times New Roman', Times, serif",}}>
         {copyLabel}
       </Box>
 

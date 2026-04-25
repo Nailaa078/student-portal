@@ -1,5 +1,3 @@
-// Fees.jsx  —  Updated to use FeeVoucherSlip component (4-copy LCWU challan layout)
-
 import React, { useState } from 'react';
 import {
   Box,
@@ -12,13 +10,12 @@ import {
 import { useTheme } from '../contexts/ThemeContext';
 import data from '../Data/StudentsData.json';
 import Button from '../components/Button';
-import { Download } from 'lucide-react';
-import universityLogo from '../assets/universityLogo.jpg';
+import { Download, AlertCircle, CheckCircle } from 'lucide-react';
 
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
 
-import FeeVoucherSlip from '../components/FeeVoucherSlip'; // new component
+import FeeVoucherSlip from '../components/FeeVoucherSlip';
 
 const generateInvoiceNumber = () =>
   Math.floor(10000000000 + Math.random() * 90000000000).toString();
@@ -42,15 +39,12 @@ const getIssueAndDueDates = (sem, studentData) => {
   return { issueDate: '', dueDate: '' };
 };
 
-// The four copy labels matching the real LCWU challan 
 const COPY_LABELS = [
   "Student's Copy",
   "Department's Copy",
   "Office's Copy",
   "Bank's Copy",
 ];
-
-// Component 
 
 const Fees = ({ user }) => {
   const { darkMode } = useTheme();
@@ -65,7 +59,17 @@ const Fees = ({ user }) => {
     (s) => s.studentIdNumber === user?.studentIdNumber || s.rollNo === user?.rollNo,
   );
 
-  // Determine semester term label (e.g. "Fall") from studentData
+  // ── Fee Status from JSON ──────────────────────────────────────────────────
+  const getFeeStatus = (sem) => {
+    if (!sem || !studentData?.feeStatus) return null;
+    const entry = studentData.feeStatus.find(f => f.semester === Number(sem));
+    return entry ? entry.status : null;
+  };
+
+  const currentFeeStatus = selectedSemester ? getFeeStatus(selectedSemester) : null;
+  const isPaid = currentFeeStatus === 'paid';
+  const isUnpaid = currentFeeStatus === 'unpaid';
+
   const semesterTerm = selectedSemester
     ? (studentData?.semesterTerms?.[selectedSemester - 1] || '').split(' ')[0]
     : '';
@@ -78,44 +82,32 @@ const Fees = ({ user }) => {
     ? getIssueAndDueDates(Number(selectedSemester), studentData)
     : { issueDate: '', dueDate: '' };
 
-  // ── Build fee rows matching the real LCWU challan structure ──────────────
-  // Map your JSON keys to proper labels; extend/adjust to match your JSON shape.
   const feeRows = selectedSemesterData
     ? [
-        { label: 'ID Card Fee',                  amount: selectedSemesterData.idCardFee                 ?? 370,   semester: semesterTerm },
-        { label: 'Library Security',             amount: selectedSemesterData.libraryFee                ?? 2590,  semester: semesterTerm },
-        { label: 'Computer Fund',                amount: selectedSemesterData.computerLabFee            ?? 1300,  semester: semesterTerm },
-        { label: 'Departmental Development Fund',amount: selectedSemesterData.deptDevelopmentFund       ?? 3080,  semester: semesterTerm },
-        { label: 'General Fund',                 amount: selectedSemesterData.generalFund               ?? 4180,  semester: semesterTerm },
-        { label: 'Medical Fund',                 amount: selectedSemesterData.medicalFee                ?? 500,   semester: semesterTerm },
-        { label: 'Sports and Fitness Fund',      amount: selectedSemesterData.sportsFee                 ?? 370,   semester: semesterTerm },
-        { label: 'Tuition Fee',                  amount: selectedSemesterData.tuitionFee                ?? 18160, semester: semesterTerm },
-        { label: 'Admission Fee',                amount: selectedSemesterData.admissionFee              ?? 5170,  semester: semesterTerm },
-        { label: 'Registration Fee',             amount: selectedSemesterData.registrationFee           ?? 2090,  semester: semesterTerm },
-        { label: 'Magazine Fund',                amount: selectedSemesterData.magazineFee               ?? 800,   semester: semesterTerm },
-        { label: 'Transport Fund',               amount: selectedSemesterData.transportFee              ?? 650,   semester: semesterTerm },
+        { label: 'ID Card Fee',                       amount: selectedSemesterData.idCardFee           ?? 370,   semester: semesterTerm },
+        { label: 'Library Security',                  amount: selectedSemesterData.libraryFee          ?? 2590,  semester: semesterTerm },
+        { label: 'Computer Fund',                     amount: selectedSemesterData.computerLabFee      ?? 1300,  semester: semesterTerm },
+        { label: 'Departmental Development Fund',     amount: selectedSemesterData.deptDevelopmentFund ?? 3080,  semester: semesterTerm },
+        { label: 'General Fund',                      amount: selectedSemesterData.generalFund         ?? 4180,  semester: semesterTerm },
+        { label: 'Medical Fund',                      amount: selectedSemesterData.medicalFee          ?? 500,   semester: semesterTerm },
+        { label: 'Sports and Fitness Fund',           amount: selectedSemesterData.sportsFee           ?? 370,   semester: semesterTerm },
+        { label: 'Tuition Fee',                       amount: selectedSemesterData.tuitionFee          ?? 18160, semester: semesterTerm },
+        { label: 'Admission Fee',                     amount: selectedSemesterData.admissionFee        ?? 5170,  semester: semesterTerm },
+        { label: 'Registration Fee',                  amount: selectedSemesterData.registrationFee     ?? 2090,  semester: semesterTerm },
+        { label: 'Magazine Fund',                     amount: selectedSemesterData.magazineFee         ?? 800,   semester: semesterTerm },
+        { label: 'Transport Fund',                    amount: selectedSemesterData.transportFee        ?? 650,   semester: semesterTerm },
         { label: 'Examination/Thesis Evaluation Fee', amount: selectedSemesterData.examFee             ?? 4140,  semester: semesterTerm },
-      ].filter((r) => r.amount > 0)   // hide zero-amount rows if any
+      ].filter((r) => r.amount > 0)
     : [];
 
   const totalAmount = feeRows.reduce((sum, r) => sum + r.amount, 0);
 
-   // ── Shared props for every copy ───────────────────────────────────────────
-   const slipProps = {
-     invoiceNo,
-     user,
-     issueDate,
-     dueDate,
-     feeRows,
-     totalAmount,
-   };
+  const slipProps = { invoiceNo, user, issueDate, dueDate, feeRows, totalAmount };
 
-  // ── Download: capture the 4-copy grid as one PDF ─────────────────────────
   const handleDownload = () => {
     const input = document.getElementById('fee-challan-grid');
     html2canvas(input, { scale: 2 }).then((canvas) => {
       const imgData = canvas.toDataURL('image/png');
-      // Use landscape A4 to fit 4 copies side-by-side
       const pdf = new jsPDF('l', 'mm', 'a4');
       const pageWidth = pdf.internal.pageSize.getWidth();
       const pageHeight = pdf.internal.pageSize.getHeight();
@@ -137,8 +129,8 @@ const Fees = ({ user }) => {
         minHeight: '100vh',
       }}
     >
-      {/* Semester Selector  */}
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
+      {/* ── Top Bar: Selector + Download ── */}
+      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 2 }}>
         <FormControl sx={{ minWidth: 150, height: 30 }} size="small">
           <InputLabel
             id="fee-semester-label"
@@ -173,22 +165,26 @@ const Fees = ({ user }) => {
         )}
       </Box>
 
+      {selectedSemester && currentFeeStatus && (
+        <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: isPaid ? '#e8f5e9' : '#fdecea', border: `1px solid ${isPaid ? '#a5d6a7' : '#f5c6c2'}`, borderRadius: '8px', padding: '10px 16px', mb: 2, ml: 1, mr:1}}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            {isPaid
+              ? <CheckCircle size={18} color="#2e7d32" />
+              : <AlertCircle size={18} color="#c62828" />
+            }
+            <Typography sx={{ fontWeight: 'bold', fontSize: '13px', color: isPaid ? '#2e7d32' : '#c62828', letterSpacing: '0.5px'}}>
+              STATUS
+            </Typography>
+          </Box>
+          <Typography sx={{ fontWeight: 'bold', fontSize: '13px', color: isPaid ? '#2e7d32' : '#c62828', }}>
+            {isPaid ? 'Paid' : 'Unpaid'}
+          </Typography>
+        </Box>
+      )}
+
       {/* ── 4-Copy Challan Grid ── */}
       {selectedSemester ? (
-        <Box
-          id="fee-challan-grid"
-          sx={{
-            display: 'flex',
-            flexDirection: 'row',
-            gap: '8px',
-            justifyContent: 'center',
-            flexWrap: 'wrap',       // wraps on small screens; prints 4-across on A4 landscape
-            backgroundColor: '#fff',
-            padding: '12px',
-            borderRadius: 1,
-            boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-          }}
-        >
+        <Box id="fee-challan-grid" sx={{ display: 'flex', flexDirection: 'row', gap: '8px', justifyContent: 'center', flexWrap: 'wrap', backgroundColor: '#fff', padding: '20px', borderRadius: 1, boxShadow: '0 4px 12px rgba(0,0,0,0.15)'}}>
           {COPY_LABELS.map((label) => (
             <FeeVoucherSlip
               key={label}
