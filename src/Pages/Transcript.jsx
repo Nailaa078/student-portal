@@ -193,7 +193,7 @@ const Transcript = ({ user }) => {
                     })}
                     <TableRow sx={{backgroundColor: '#e0e0e0'}}>
                       <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '8px' }}><strong>Semester GPA:</strong></TableCell>
-                      <TableCell sx={{ border: '1px solid grey', padding: '8px' }}><strong>{calculateSemesterGPA(selectedSemesterData.subjects)}</strong></TableCell>
+                      <TableCell sx={{ border: '1px solid grey', padding: '8px', textAlign:'center' }}><strong>{calculateSemesterGPA(selectedSemesterData.subjects)}</strong></TableCell>
                     </TableRow>
                     {parseFloat(calculateSemesterGPA(selectedSemesterData.subjects)) > 3.5 && (
                       <TableRow sx={{ backgroundColor: 'white'}}>
@@ -202,7 +202,7 @@ const Transcript = ({ user }) => {
                     )}
                     <TableRow sx={{ border: '1px solid black', backgroundColor: '#e0e0e0' }}>
                       <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '8px' }}><strong>CGPA:</strong></TableCell>
-                      <TableCell sx={{ border: '1px solid grey', padding: '8px',  }}><strong>{cgpa}</strong></TableCell>
+                      <TableCell sx={{ border: '1px solid grey', padding: '8px', textAlign:'center'  }}><strong>{cgpa}</strong></TableCell>
                     </TableRow>
                   </>
                 ) : (
@@ -214,7 +214,7 @@ const Transcript = ({ user }) => {
                 semesters.map((sem, semIndex) => (
                   <React.Fragment key={sem.semester}>
                     <TableRow>
-                      <TableCell colSpan={5}  sx={{ fontWeight: 'bold', padding: '8px', backgroundColor: '#e0e0e0', border: '1px solid black'}}>
+                      <TableCell colSpan={5}  sx={{ fontWeight: 'bold', padding: '3px', pl:'10px', backgroundColor: '#e0e0e0', border: '1px solid black'}}>
                         Semester {sem.semester}
                       </TableCell>
                     </TableRow>
@@ -222,27 +222,27 @@ const Transcript = ({ user }) => {
                       const course = data.courses.find(c => c.name === subject.subject);
                       return (
                         <TableRow key={index}>
-                          <TableCell sx={{ textAlign: 'center', padding: '7px', border: '1px solid grey' }}>{course?.courseId || 'N/A'}</TableCell>
-                          <TableCell sx={{ textAlign: 'center', padding: '7px', border: '1px solid grey' }}>{subject.subject}</TableCell>
-                          <TableCell sx={{ textAlign: 'center', padding: '7px', border: '1px solid grey' }}>{subject.creditHours}</TableCell>
-                          <TableCell sx={{ textAlign: 'center', padding: '7px', border: '1px solid grey' }}>{subject.marks}</TableCell>
-                          <TableCell sx={{ textAlign: 'center', padding: '7px', border: '1px solid grey' }}>{calculateGPA(subject.marks)}</TableCell>
+                          <TableCell sx={{ textAlign: 'center', padding: '2px', border: '1px solid grey' ,fontSize:'small'}}>{course?.courseId || 'N/A'}</TableCell>
+                          <TableCell sx={{ textAlign: 'center', padding: '2px', border: '1px solid grey' ,fontSize:'small'}}>{subject.subject}</TableCell>
+                          <TableCell sx={{ textAlign: 'center', padding: '2px', border: '1px solid grey' ,fontSize:'small'}}>{subject.creditHours}</TableCell>
+                          <TableCell sx={{ textAlign: 'center', padding: '2px', border: '1px solid grey' ,fontSize:'small'}}>{subject.marks}</TableCell>
+                          <TableCell sx={{ textAlign: 'center', padding: '2px', border: '1px solid grey' ,fontSize:'small'}}>{calculateGPA(subject.marks)}</TableCell>
                         </TableRow>
                       );
                     })}
                     <TableRow sx={{ border: '1px solid black',backgroundColor: '#e0e0e0' }}>
-                      <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '8px' }}><strong>Semester GPA:</strong></TableCell>
-                      <TableCell sx={{ border: '1px solid grey', padding: '8px' }}><strong>{calculateSemesterGPA(sem.subjects)}</strong></TableCell>
+                      <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '3px' , pl:'10px' }}><strong>Semester GPA:</strong></TableCell>
+                      <TableCell sx={{ border: '1px solid grey', padding: '3px', textAlign:'center' }}><strong>{calculateSemesterGPA(sem.subjects)}</strong></TableCell>
                     </TableRow>
                     {parseFloat(calculateSemesterGPA(sem.subjects)) > 3.5 && (
                       <TableRow sx={{ backgroundColor: 'white' }}>
-                        <TableCell colSpan={5} sx={{ border: '1px solid grey', padding: '8px', textAlign: 'center', fontWeight: 'bold' }}>Demerit Less</TableCell>
+                        <TableCell colSpan={5} sx={{ border: '1px solid grey', padding: '3px', textAlign: 'center', fontWeight: 'bold' }}>Demerit Less</TableCell>
                       </TableRow>
                     )}
                     {semIndex === semesters.length - 1 && (
                       <TableRow sx={{ border: '1px solid black', backgroundColor: '#e0e0e0' }}>
-                        <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '8px' }}><strong>CGPA:</strong></TableCell>
-                        <TableCell sx={{ border: '1px solid grey', padding: '8px' }}><strong>{cgpa}</strong></TableCell>
+                        <TableCell colSpan={4} sx={{ border: '1px solid grey', padding: '3px', pl:'10px' }}><strong>CGPA:</strong></TableCell>
+                        <TableCell sx={{ border: '1px solid grey', padding: '3px', textAlign:'center'}}><strong>{cgpa}</strong></TableCell>
                       </TableRow>
                     )}
                   </React.Fragment>
