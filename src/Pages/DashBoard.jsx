@@ -9,6 +9,7 @@ import Transcript from "./Transcript";
 import TimeTable from "./TimeTable";
 import Instructors from "./Instructors";
 import Help from "./Help";
+import Fees from "./Fees";
 
 import course from "../assets/course.avif";
 import schedule from "../assets/schedule.jpg";
@@ -56,6 +57,8 @@ function Dashboard({ user, setUserData, setAuth }) {
               return <StudentInfo user={user} setUserData={setUserData} />;
             } else if (active === "Transcript") {
               return <Transcript user={user} />;
+            } else if (active === "Finance") {
+              return <Fees user={user} />;
             } else if (active === "Help") {
               return <Help user={user} />;
             } else {

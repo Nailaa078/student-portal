@@ -133,6 +133,11 @@ const Transcript = ({ user }) => {
             ))}
           </Select>
         </FormControl>
+        <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>
+        <Button onClick={handleDownload} className="download-btn">
+          <Download size={20} style={{ marginRight: '8px' }} /> Download Transcript
+        </Button>
+      </Box>
       </Box>
        
       {/* Student Info and Table */}
@@ -247,11 +252,7 @@ const Transcript = ({ user }) => {
           </Table>
         </TableContainer>
       </Paper>
-      <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 2 }}>
-        <Button onClick={handleDownload} className="download-btn">
-          <Download size={20} style={{ marginRight: '8px' }} /> Download Transcript
-        </Button>
-      </Box>
+      
     </Box>
   );
 };

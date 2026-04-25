@@ -5,7 +5,8 @@ import {
   UserCog,
   BarChart3,
   User,
-  HelpCircle
+  HelpCircle,
+  DollarSign
 } from "lucide-react";
 
 // Helper function to get correct image path
@@ -26,6 +27,7 @@ const menuItems = [
     {name: "Time Table", icon: Calendar},
     {name: "Teachers", icon: UserCog},
     {name: "Transcript", icon: BarChart3},
+    {name: "Finance", icon: DollarSign},
     {name: "Help", icon: HelpCircle},
 ];
 

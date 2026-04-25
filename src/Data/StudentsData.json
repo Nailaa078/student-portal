@@ -492,6 +492,27 @@
     }
   ],
 
+  "feeStructure": {
+    "baseFeeStructure": {
+      "tuitionFee": 50000,
+      "libraryFee": 5000,
+      "computerLabFee": 8000,
+      "examFee": 3000,
+      "sportsFee": 2000,
+      "security": 10000
+    },
+    "semesterWiseFees": {
+      "1": {"tuitionFee": 50000, "libraryFee": 5000, "computerLabFee": 8000, "examFee": 3000, "sportsFee": 2000, "security": 10000},
+      "2": {"tuitionFee": 52000, "libraryFee": 5200, "computerLabFee": 8200, "examFee": 3200, "sportsFee": 2100, "security": 10500},
+      "3": {"tuitionFee": 54000, "libraryFee": 5400, "computerLabFee": 8400, "examFee": 3400, "sportsFee": 2200, "security": 11000},
+      "4": {"tuitionFee": 56000, "libraryFee": 5600, "computerLabFee": 8600, "examFee": 3600, "sportsFee": 2300, "security": 11500},
+      "5": {"tuitionFee": 58000, "libraryFee": 5800, "computerLabFee": 8800, "examFee": 3800, "sportsFee": 2400, "security": 12000},
+      "6": {"tuitionFee": 60000, "libraryFee": 6000, "computerLabFee": 9000, "examFee": 4000, "sportsFee": 2500, "security": 12500},
+      "7": {"tuitionFee": 62000, "libraryFee": 6200, "computerLabFee": 9200, "examFee": 4200, "sportsFee": 2600, "security": 13000},
+      "8": {"tuitionFee": 64000, "libraryFee": 6400, "computerLabFee": 9400, "examFee": 4400, "sportsFee": 2700, "security": 13500}
+    }
+  },
+
   "offCampusResidence": [
     {
       "studentId": "S001",
