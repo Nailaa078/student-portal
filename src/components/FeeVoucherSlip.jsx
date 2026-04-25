@@ -115,7 +115,7 @@ const FeeVoucherSlip = ({ copyLabel, invoiceNo, user, issueDate, dueDate, feeRow
           {user?.name} {user?.rollNo ? `- ${user.rollNo}` : ''}
         </Typography>
         <Typography sx={{ ...baseFont, fontSize: '8px' }}>
-          <strong>Program / Campus</strong>&nbsp;{user?.department || 'N/A'}
+          <strong>Subject </strong>&nbsp;{user?.department || 'N/A'}
         </Typography>
       </Box>
 

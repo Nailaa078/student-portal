@@ -42,7 +42,7 @@ function Footer() {
           <p>Office of Enrollment Management</p>
           <p>5000 Forbes Avenue</p>
           <p>Pittsburgh, PA 15213</p>
-          <a href="#" style={{color:'white', fontWeight: 'bold'}}>Contact Us</a>
+          <a href="#" style={{color: '#1e3a8a', fontWeight: 'bold', textDecoration:'none'}}>Contact Us</a>
         </div>
       </div>
 

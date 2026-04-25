@@ -259,6 +259,7 @@ function TeacherCard({ teacher }) {
     "&:hover": { transform: "translateY(-4px)", boxShadow: 6 },
     background: darkMode ? 'rgba(255,255,255,0.9)' : '#1a237e',
     color: darkMode ? "#000" : "#fff",
+    width:340,
   };
 
   const imageMap = {
@@ -270,11 +271,7 @@ function TeacherCard({ teacher }) {
     <Card sx={cardSx}>
       <CardContent>
         <Box display="flex" alignItems="center" gap={3}>
-          <Avatar
-            src={imageMap[teacher.teacherProfile]}
-            alt={teacher.name}
-            sx={{ width: 90, height: 90 }}
-          />
+          <Avatar src={imageMap[teacher.teacherProfile]} alt={teacher.name} sx={{ width: 90, height: 90 }} />
           <Box flex={1}>
             <Typography variant="h6" fontWeight="bold" sx={{ color: darkMode ? "#000" : "#fff", mb: 1 }}>
               {teacher.name}

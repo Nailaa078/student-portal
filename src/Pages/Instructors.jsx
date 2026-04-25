@@ -48,7 +48,7 @@ const Instructors = ({ user }) => {
 
       <Grid container spacing={4} display="flex" alignContent={"center"} justifyContent={"center"}>
         {teachers.map(teacher => (
-          <Grid size={{ xs: 12 }} key={teacher.teacherId}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={teacher.teacherId}>
             <TeacherCard teacher={teacher} />
           </Grid>
         ))}
