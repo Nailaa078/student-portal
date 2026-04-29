@@ -1,9 +1,16 @@
+// React
 import { useState } from "react";
+
+// Components (Layout)
 import Sidebar from "../components/SideBar";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+
+// Components (UI / Features)
 import HomeCard from "../components/HomeCard";
 import Courses from "../components/Courses";
+
+// Pages
 import StudentInfo from "./studentInfro";
 import Transcript from "./Transcript";
 import TimeTable from "./TimeTable";
@@ -11,11 +18,13 @@ import Instructors from "./Instructors";
 import Help from "./Help";
 import Fees from "./Fees";
 
+// Assets
 import course from "../assets/course.avif";
 import schedule from "../assets/schedule.jpg";
 import gpa from "../assets/result.webp";
 import teacher from "../assets/instructors.avif";
 
+// Styles
 import "./DashBoard.css";
 import "../components/extra.css";
 

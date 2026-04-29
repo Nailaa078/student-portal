@@ -1,13 +1,40 @@
+// React
 import React, { useState } from "react";
-import {Box,Typography,Avatar,List,ListItem,ListItemText,Button,Paper} from "@mui/material"
 
-import {Folder,Mic,IdCard,Users,MapPin, Home,CreditCard,Hash} from "lucide-react";
+// MUI Components
+import {
+  Box,
+  Typography,
+  Avatar,
+  List,
+  ListItem,
+  ListItemText,
+  Button,
+  Paper
+} from "@mui/material";
+
+// Icons
+import {
+  Folder,
+  Mic,
+  IdCard,
+  Users,
+  MapPin,
+  Home,
+  CreditCard,
+  Hash
+} from "lucide-react";
+
+// Components
 import PersonalInfo from "./PersonalInfo";
 import FamilyAndFriend from "./familyAndFriends";
 import CampusAddress from "./CampusAddress";
 import PermanentAddr from "./PermanentAddr";
 import OffCampusResidence from "./OffCampusResidence";
+
+// Styles
 import "./DashBoard.css";
+
 const getProfileImage = (profilePath) => {
   if (!profilePath) return null;
   if (profilePath.startsWith("../")) {

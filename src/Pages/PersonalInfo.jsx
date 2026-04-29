@@ -1,11 +1,27 @@
+// React
 import { useState, useRef } from "react";
-import { Typography, Avatar, Box, TextField, Table, TableBody, TableCell, TableRow } from "@mui/material";
+
+// MUI Components
+import {
+  Typography,
+  Avatar,
+  Box,
+  TextField,
+  Table,
+  TableBody,
+  TableCell,
+  TableRow
+} from "@mui/material";
+
+// Icons
 import { Camera } from "lucide-react";
-import { useTheme } from "../contexts/ThemeContext";
-import Button from "../components/Button";
 import EditIcon from "@mui/icons-material/Edit";
 import SaveIcon from "@mui/icons-material/Save";
 import CancelIcon from "@mui/icons-material/Cancel";
+
+// Custom Hooks & Components
+import { useTheme } from "../contexts/ThemeContext";
+import Button from "../components/Button";
 
 const getProfileImage = (profilePath) => {
   if (!profilePath) return null;

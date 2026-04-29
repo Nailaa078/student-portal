@@ -1,33 +1,44 @@
-import StudentsData from "../Data/StudentsData.json";
-import CourseCard from "../components/Cart";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import { useTheme } from "../contexts/ThemeContext";
+// React
 import { useState, useEffect } from "react";
-import Select from "@mui/material/Select";
-import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import TextField from "@mui/material/TextField";
+
+// Custom Hooks & Components
+import { useTheme } from "../contexts/ThemeContext";
+import CourseCard from "../components/Cart";
 import Button from "../components/Button";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogTitle from "@mui/material/DialogTitle";
-import Checkbox from "@mui/material/Checkbox";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Link from "@mui/material/Link";
-import Autocomplete from "@mui/material/Autocomplete";
-import '../components/extra.css';
+
+// Data
+import StudentsData from "../Data/StudentsData.json";
+
+// MUI Components
+import {
+  Box,
+  Typography,
+  Select,
+  MenuItem,
+  FormControl,
+  InputLabel,
+  TextField,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  Checkbox,
+  FormControlLabel,
+  Card,
+  CardContent,
+  Link,
+  Autocomplete
+} from "@mui/material";
+
+// Styles
+import "../components/extra.css";
 
 //lightenColor defined at module level so it's accessible everywhere
 const lightenColor = (color, percent) => {

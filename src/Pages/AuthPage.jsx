@@ -1,8 +1,14 @@
+// React
 import { useState } from "react";
+
+// Components
 import LoginForm from "../components/Login";
 import RegisterForm from "../components/Register";
 import Button from "../components/Button";
+
+// Styles
 import "../Pages/AuthPage.css";
+
 function AuthPage({ onAuth }) {
   const [activeTab, setActiveTab] = useState("login");
 

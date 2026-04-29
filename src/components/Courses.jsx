@@ -1,30 +1,42 @@
+// Data & Components
 import StudentsData from "../Data/StudentsData.json";
 import CourseCard from "./Cart";
-import Box from "@mui/material/Box";
-import Typography from "@mui/material/Typography";
-import { useTheme } from "../contexts/ThemeContext";
-import { useState } from "react";
-import Select from "@mui/material/Select";
-import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
 import Button from "./Button";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogTitle from "@mui/material/DialogTitle";
-import IconButton from "@mui/material/IconButton";
+
+// React & Custom Hooks
+import { useState } from "react";
+import { useTheme } from "../contexts/ThemeContext";
+
+// MUI Components
+import {
+  Box,
+  Typography,
+  Select,
+  MenuItem,
+  FormControl,
+  InputLabel,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
+  IconButton,
+  Card,
+  CardContent
+} from "@mui/material";
+
+// MUI Icons
 import DeleteIcon from "@mui/icons-material/Delete";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import './extra.css';
+
+// Styles
+import "./extra.css";
+
 function Courses({ user }) {
   const { darkMode } = useTheme();
 

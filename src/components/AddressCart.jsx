@@ -1,17 +1,24 @@
+// React & Custom
 import { useState } from "react";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
-import TextField from "@mui/material/TextField";
+import { useTheme } from "../contexts/ThemeContext";
+import Button from "./Button";
+
+// MUI Components
+import {
+  Card,
+  CardContent,
+  Typography,
+  Box,
+  TextField
+} from "@mui/material";
+
+// MUI Icons
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import HomeIcon from "@mui/icons-material/Home";
 import BusinessIcon from "@mui/icons-material/Business";
 import EditIcon from "@mui/icons-material/Edit";
 import SaveIcon from "@mui/icons-material/Save";
 import CancelIcon from "@mui/icons-material/Cancel";
-import { useTheme } from "../contexts/ThemeContext";
-import Button from "./Button";
 
 function AddressCart({ type, address, showMap = false, coordinates, onSave }) {
   const { darkMode } = useTheme();

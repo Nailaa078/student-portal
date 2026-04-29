@@ -1,7 +1,12 @@
+// External Libraries
 import { Sun, Moon } from "lucide-react";
+
+// Assets
 import logo from "../assets/universityLogo.jpg";
+
+// Custom Hooks & Components
 import { useTheme } from "../contexts/ThemeContext";
-import Button from './Button';
+import Button from "./Button";
 
 
 function Header({ onLogout }) {

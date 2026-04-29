@@ -1,31 +1,40 @@
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
-import Typography from "@mui/material/Typography";
-import Chip from "@mui/material/Chip";
+// React & Custom
+import { useState } from "react";
+import { useTheme } from "../contexts/ThemeContext";
+
+// MUI Components
+import {
+  Card,
+  CardContent,
+  Typography,
+  Chip,
+  IconButton,
+  Box,
+  Collapse,
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Paper,
+  Tooltip,
+  Divider,
+  Avatar
+} from "@mui/material";
+
+// MUI Icons
 import SchoolIcon from "@mui/icons-material/School";
 import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import PersonIcon from "@mui/icons-material/Person";
 import InfoIcon from "@mui/icons-material/Info";
-import IconButton from "@mui/material/IconButton";
-import Box from "@mui/material/Box";
-import Collapse from "@mui/material/Collapse";
-import { useState } from "react";
-import { useTheme } from "../contexts/ThemeContext";
-import Dialog from "@mui/material/Dialog";
-import DialogContent from "@mui/material/DialogContent";
-import DialogTitle from "@mui/material/DialogTitle";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import Paper from "@mui/material/Paper";
-import Tooltip from "@mui/material/Tooltip";
-import Divider from "@mui/material/Divider";
-import Avatar from "@mui/material/Avatar";
+
+// Assets
 import teacherMale from "../assets/teacherMale.jpg";
 import teacherFemale from "../assets/teacher.avif";
 
