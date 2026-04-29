@@ -27,7 +27,7 @@ const Instructors = ({ user }) => {
 
   return (
     <Box sx={{ p: 3 }}>
-      <Typography variant="h5" fontWeight="bold" mb={3} sx={{ color: darkMode ? "#fff" : "#1a237e" }}>
+      <Typography variant="h5" mb={3} sx={{ color: darkMode ? "#fff" : "#1a237e", fontWeight: "bold", fontSize: "22px" }}>
         Instructors
       </Typography>
       <FormControl sx={{ minWidth: 150, height: 30, mb: 3 }} size="small">

@@ -19,12 +19,12 @@ const Help = ({ user }) => {
 
   return (
     <Box sx={{ p: 2 }}>
-      <Typography variant="h4" fontWeight="bold" mb={1} sx={{ color: darkMode ? "#fff" : "#1a237e", fontSize:'larger' }}>
+      <Typography variant="h4" mb={1} sx={{ color: darkMode ? "#fff" : "#1a237e", fontSize:'22px', fontWeight: 'bold' }}>
         Help Center
       </Typography>
 
-      <Paper sx={{ p: 1, mb: 2, backgroundColor: 'white' }}>
-        <Typography variant="h6" gutterBottom sx={{fontSize:'medium', fontWeight: 'bold'}}>
+      <Paper sx={{ p: 1, mb: 2  }}>
+        <Typography variant="h6" gutterBottom sx={{fontSize:'15px', fontWeight: 'bold'}}>
           Welcome to the Student Information Portal Help Page!
         </Typography>
         <Typography variant="body1" sx={{fontSize:'15px'}}>
@@ -35,11 +35,11 @@ const Help = ({ user }) => {
       <Divider sx={{ my: 1 }} />
 
       {/* Getting Started */}
-      <Typography variant="h5" fontWeight="bold" mb={1} sx={{ color: darkMode ? "#fff" : "#1a237e", fontSize:'larger' }}>
+      <Typography variant="h5" fontWeight="bold" mb={1} sx={{ color: darkMode ? "#fff" : "#1a237e", fontSize:'18px' }}>
         Getting Started
       </Typography>
       <Box>
-        <Typography variant="body1">
+        <Typography variant="body1" sx={{fontSize:'15px'}}>
           To get started with the portal, log in using your student credentials. Once logged in, you'll see the dashboard with various options in the sidebar.
         </Typography>
         <List>
@@ -54,7 +54,7 @@ const Help = ({ user }) => {
       <Divider sx={{ my: 1}} />
 
       {/* Frequently Asked Questions */}
-      <Typography variant="h5" fontWeight="bold" mb={1} sx={{ color: darkMode ? "#fff" : "#1a237e", fontSize:'larger' }}>
+      <Typography variant="h5" fontWeight="bold" mb={1} sx={{ color: darkMode ? "#fff" : "#1a237e", fontSize:'18px' }}>
         Frequently Asked Questions
       </Typography>
       <Accordion sx={{ mb: 1, backgroundColor: darkMode ? 'white' : '#fff' }}>
@@ -101,7 +101,7 @@ const Help = ({ user }) => {
       <Divider sx={{ my: 1 }} />
 
       {/* Contact Support */}
-      <Typography variant="h5" fontWeight="bold" mb={1} sx={{ color: darkMode ? "#fff" : "#1a237e", fontSize:'larger' }}>
+      <Typography variant="h5" fontWeight="bold" mb={1} sx={{ color: darkMode ? "#fff" : "#1a237e", fontSize:'18px' }}>
         Contact Support
       </Typography>
       <Box sx={{ mb: 1 }}>
@@ -118,7 +118,7 @@ const Help = ({ user }) => {
       <Divider sx={{ my: 1 }} />
 
       {/* Tips and Tricks */}
-      <Typography variant="h5" fontWeight="bold" sx={{ color: darkMode ? "#fff" : "#1a237e", fontSize:'larger' }}>
+      <Typography variant="h5" fontWeight="bold" sx={{ color: darkMode ? "#fff" : "#1a237e", fontSize:'18px' }}>
         Tips and Tricks
       </Typography>
       <List sx={{ listStyleType: 'disc', pl: 2 }}>

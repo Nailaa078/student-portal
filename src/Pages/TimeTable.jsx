@@ -197,7 +197,7 @@ function TimeTable({ user }) {
                     backgroundColor: darkMode ? "#1976d2" : "#f5f5f5"
                 }}
             >
-                <Typography variant="h5" fontWeight="bold" mb={3} sx={{ color: darkMode ? "#fff" : "#1a237e" }}>
+                <Typography variant="h5" mb={3} sx={{ color: darkMode ? "#fff" : "#1a237e", fontWeight: "bold", fontSize: "22px" }}>
                     Plan Course Schedule
                 </Typography>
 
@@ -207,7 +207,7 @@ function TimeTable({ user }) {
                         <div style={{ backgroundColor: "white" }}>
                             <Box sx={{ padding: '8px', border: darkMode ? '1px solid white' : '1px solid #1a237e' }}>
                                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1, padding: '4px' }}>
-                                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, color: "#1a237e !important" }}>
+                                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, color: "#1a237e !important" , fontSize:"14px", fontWeight:"bold"}}>
                                         Viewing plan for {selectedSchedule?.term || "no selection"}:
                                         <FormControl sx={{ minWidth: 150, height: 30 }} size="small">
                                             <InputLabel id="semester-label" style={{ color: "#1a237e" }}>
@@ -393,10 +393,10 @@ function TimeTable({ user }) {
                                         >
                                             Add course to planned schedule
                                         </Typography>
-                                        <Box sx={{ p: 1.5, fontSize: '15px' }}>
+                                        <Box sx={{ p: 1.5, fontSize: '13px' }}>
                                             <Button
                                                 onClick={() => setIsSearchDialogOpen(true)}
-                                                style={{ color: 'red', textDecoration: 'underline', border: 'none', padding: 0, backgroundColor: 'transparent' }}
+                                                style={{ color: 'red', textDecoration: 'underline', border: 'none', padding: 0, backgroundColor: 'transparent', fontSize: '13px' }}
                                             >
                                                 Search for a course to add
                                             </Button>
@@ -448,16 +448,16 @@ function TimeTable({ user }) {
                             <Typography variant="h6" component="div" fontWeight="bold" color="black" fontSize="15px">
                                 Course Delivery Modes
                             </Typography>
-                            <Typography variant="body2" color="black">
+                            <Typography variant="body2" sx={{ color: "black", fontSize: "13px" }}>
                                 Course delivery modalities can be viewed in SIO in a number of ways.
                             </Typography>
-                            <Typography component="a" href="#" color="red" fontSize="15px" sx={{ display: 'block', textDecoration: 'underline' }}>
+                            <Typography component="a" href="#" color="red" fontSize="13px" sx={{ display: 'block', textDecoration: 'underline' }}>
                                 Learn More
                             </Typography>
                             <Typography variant="h6" component="div" fontWeight="bold" color="black" fontSize="15px">
                                 Courses With Pre-Requisites
                             </Typography>
-                            <Typography variant="body2" color="black">
+                            <Typography variant="body2" sx={{ color: "black", fontSize: "13px" }}>
                                 You may plan to take a course with a pre-requisite if you are currently taking the pre-requisite.
                                 If you do not successfully complete the pre-requisite (with the required minimum grade),
                                 you will be removed from the upcoming course by the teaching department after final grades are available.
@@ -465,11 +465,11 @@ function TimeTable({ user }) {
                             <Typography variant="h6" component="div" fontWeight="bold" color="black" fontSize="15px">
                                 Planned Schedules
                             </Typography>
-                            <Typography variant="body2" color="black">
+                            <Typography variant="body2" sx={{ color: "black", fontSize: "13px" }}>
                                 This is a planning tool ONLY and will not register you for courses. You must still meet course
                                 requirements when registering, and are subject to space availability.
                             </Typography>
-                            <Typography variant="body2" color="black">
+                            <Typography variant="body2" sx={{ color: "black", fontSize: "13px" }}>
                                 You can create several planned schedules to explore multiple possibilities. This can be especially
                                 useful if you are on a waitlist for a course and want to have a backup plan.
                             </Typography>

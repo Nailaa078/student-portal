@@ -9,11 +9,11 @@ function FamilyFriendCard({ person, onEdit, onDelete }) {
         <Edit size={16} onClick={onEdit} style={{ cursor: 'pointer', marginRight: '5px' }} />
         <Trash2 size={16} onClick={onDelete} style={{ cursor: 'pointer' }} />
       </div>
-      <p><strong>Name:</strong> {person.name}</p>
-      <p><strong>Relation:</strong> {person.relation}</p>
-      <p><strong>Contact:</strong> {person.contact}</p>
-      <p><strong>Email:</strong> {person.email}</p>
-      <p><strong>Address:</strong> {person.address}</p>
+      <p style={{fontSize: '13px'}}><strong style={{ fontWeight: 'bold', fontSize: '13px' }}>Name:</strong> {person.name}</p>
+      <p style={{fontSize: '13px'}}><strong style={{ fontWeight: 'bold', fontSize: '13px' }}>Relation:</strong> {person.relation}</p>
+      <p style={{fontSize: '13px'}}><strong style={{ fontWeight: 'bold', fontSize: '13px' }}>Contact:</strong> {person.contact}</p>
+      <p style={{fontSize: '13px'}}><strong style={{ fontWeight: 'bold', fontSize: '13px' }}>Email:</strong> {person.email}</p>
+      <p style={{fontSize: '13px'}}><strong style={{ fontWeight: 'bold', fontSize: '13px' }}>Address:</strong> {person.address}</p>
     </div>
   );
 }
@@ -124,9 +124,9 @@ function FamilyAndFriend({ user }) {
 
   return (
     <div className="info-card">
-      <h2 style={{ padding: '4px', margin: '3px' }}>Family & Friends</h2>
+      <h2 style={{ padding: '4px', margin: '3px', fontWeight: 'bold', fontSize: '18px' }}>Family & Friends</h2>
 
-      <h3 style={{ marginBottom: '2px' }}>Family</h3>
+      <h3 style={{ marginBottom: '2px', fontWeight: 'bold', fontSize: '16px' }}>Family</h3>
       <div className="cards-container">
         {family.map((member, index) => (
           <FamilyFriendCard key={`family-${index}`} person={member} onEdit={() => handleEditFamily(index)} onDelete={() => handleDeleteFamily(index)} />
@@ -148,7 +148,7 @@ function FamilyAndFriend({ user }) {
         )}
       </div>
 
-      <h3 style={{ marginBottom: '2px' }}>Friends</h3>
+      <h3 style={{ marginBottom: '2px', fontWeight: 'bold', fontSize: '16px' }}>Friends</h3>
       <div className="cards-container">
         {friends.map((friend, index) => (
           <FamilyFriendCard key={`friend-${index}`}

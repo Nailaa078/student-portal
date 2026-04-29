@@ -65,7 +65,7 @@ function StudentInfo({ user, setUserData }) {
         setRecordedBlob(blob);
         localStorage.setItem('pronunciationAudio', URL.createObjectURL(blob));
         setShowSuccess(true);
-        setTimeout(() => setShowSuccess(false),(20000000));
+        setTimeout(() => setShowSuccess(false), (20000000));
       };
 
       recorder.start();
@@ -88,45 +88,45 @@ function StudentInfo({ user, setUserData }) {
     <Box className="student-info-container" sx={{ display: "flex", height: "auto", overflow: "hidden" }}>  {/*issue*/}
 
       {/* LEFT SIDEBAR */}
-      <Paper elevation={1} className="student-info-paper" sx={{ width: 260,borderRight: "1px solid #ddd", display: 'flex', flexDirection: 'column' }}>
+      <Paper elevation={1} className="student-info-paper" sx={{ width: 260, borderRight: "1px solid #ddd", display: 'flex', flexDirection: 'column' }}>
         {/* Profile */}
         <Box sx={{ textAlign: "center", p: 1 }} className="student-info-profile">
-          <Avatar  src={getProfileImage(user.studentProfile)} sx={{ width: 120, height: 120, margin: "auto" }}/>
-          <Box sx={{mt: 1, background: "#1a1a3e",color: "#fff",padding: "6px",fontWeight: 500}}>
+          <Avatar src={getProfileImage(user.studentProfile)} sx={{ width: 120, height: 120, margin: "auto" }} />
+          <Box sx={{ mt: 1, background: "#1a1a3e", color: "#fff", padding: "6px", fontWeight: 500 }}>
             {user?.name}
           </Box>
         </Box>
-        
+
         {/* Menu */}
-        <Box sx={{ flex:1, overflow: 'auto',scrollbarWidth: 'none' }} className="student-info-menu"><List>
+        <Box sx={{ flex: 1, overflow: 'auto', scrollbarWidth: 'none' }} className="student-info-menu"><List>
           <ListItem onClick={() => setActiveSection('Personal Information')}>
             <Folder size={14} style={{ marginRight: 10 }} />
-            <ListItemText size={14} style={{cursor:"pointer"}} primary="Personal Information" />
+            <ListItemText size={14} style={{ cursor: "pointer" }} primary="Personal Information" />
           </ListItem>
 
           <ListItem onClick={() => setActiveSection('Pronunciation & Pronouns')}>
             <Mic size={14} style={{ marginRight: 10 }} />
-            <ListItemText size={14} style={{cursor:"pointer"}} primary="Pronunciation & Pronouns" />
+            <ListItemText size={14} style={{ cursor: "pointer" }} primary="Pronunciation & Pronouns" />
           </ListItem>
 
           <ListItem onClick={() => setActiveSection('Family & Friends')}>
             <Users size={14} style={{ marginRight: 10 }} />
-            <ListItemText size={14} style={{cursor:"pointer"}} primary="Family & Friends" />
+            <ListItemText size={14} style={{ cursor: "pointer" }} primary="Family & Friends" />
           </ListItem>
 
           <ListItem onClick={() => setActiveSection('Campus Address')}>
             <MapPin size={14} style={{ marginRight: 10 }} />
-            <ListItemText size={14} style={{cursor:"pointer"}} primary="Campus Address" />
+            <ListItemText size={14} style={{ cursor: "pointer" }} primary="Campus Address" />
           </ListItem>
 
           <ListItem onClick={() => setActiveSection('Off Campus Residence')}>
             <Home size={14} style={{ marginRight: 10 }} />
-            <ListItemText size={14} style={{cursor:"pointer"}}  primary="Off Campus Residence" />
+            <ListItemText size={14} style={{ cursor: "pointer" }} primary="Off Campus Residence" />
           </ListItem>
 
           <ListItem onClick={() => setActiveSection('Permanent Address')}>
             <Home size={14} style={{ marginRight: 10 }} />
-            <ListItemText size={14} style={{cursor:"pointer"}} primary="Permanent Address" />
+            <ListItemText size={14} style={{ cursor: "pointer" }} primary="Permanent Address" />
           </ListItem>
 
         </List></Box>
@@ -140,10 +140,10 @@ function StudentInfo({ user, setUserData }) {
           } else if (activeSection === 'Pronunciation & Pronouns') {
             return (
               <>
-                <Typography variant="h5" className="student-info-title" sx={{ m: 3 }}>
+                <Typography variant="h5" className="student-info-title" sx={{ m: 3, mb: 1, fontWeight: "bold", fontSize: "18px" }}>
                   Pronunciation & Pronouns
                 </Typography>
-                <Typography className="student-info-desc" sx={{ m: 3 }}>
+                <Typography className="student-info-desc" sx={{ m: 3, mt: 1, fontSize: "15px" }}>
                   Share your name pronunciation and phonetic spelling, as well as your
                   pronouns, with authorized academic and administrative advisors and
                   system users.
@@ -154,10 +154,10 @@ function StudentInfo({ user, setUserData }) {
                   </Button>
                   <Mic size={160} color="#1a1a3e" style={{ opacity: 0.15 }} />
                 </Paper>
-                {showSuccess && <Typography sx={{ m: 3, color: 'green', fontWeight:"bolder" }}>Voice successfully recorded!</Typography>}
+                {showSuccess && <Typography sx={{ m: 3, color: 'green', fontWeight: "bolder" }}>Voice successfully recorded!</Typography>}
               </>
             );
-          }  else if (activeSection === 'Family & Friends') {
+          } else if (activeSection === 'Family & Friends') {
             return <FamilyAndFriend user={user} />;
           } else if (activeSection === 'Campus Address') {
             return <CampusAddress />;

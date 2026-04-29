@@ -93,7 +93,7 @@ function PersonalInfo({ user }) {
     <>
       <div className="info-card">
         <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>
-          <Typography variant="h5" sx={{ color: darkMode ? 'black' : 'white' }}>Personal Information</Typography>
+          <Typography variant="h5" sx={{ color: darkMode ? 'black' : 'white', fontWeight: "bold", fontSize: "18px" }}>Personal Information</Typography>
           {!isEditing ? (
             <Button
               className="btn"
@@ -108,7 +108,7 @@ function PersonalInfo({ user }) {
               <Button
                 className="btn"
                 onClick={handleSave}
-                style={{ background: "#4caf50", color: "white", border: 'none', padding: '6px 12px', fontSize: '0.875rem', marginRight: '8px' }}
+                style={{ background: "#1a1a3e", color: "white", border: 'none', padding: '6px 12px', fontSize: '0.875rem', marginRight: '8px' }}
               >
                 <SaveIcon style={{ marginRight: '8px', fontSize: '1rem' }} />
                 Save
@@ -144,16 +144,16 @@ function PersonalInfo({ user }) {
         <Table sx={{ border: 'none', '& .MuiTableCell-root': { border: 'none', padding: '4px 8px' } }}>
           <TableBody>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', width: '150px', color: darkMode ? 'black' : 'white' }}>Name</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>{user.name}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold',fontSize:"13px", width: '150px', color: darkMode ? 'black' : 'white' }}>Name</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white' ,fontSize:"13px" }}>{user.name}</TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white' }}>Father's Name</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>{user.fatherName}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white' ,fontSize:"13px" }}>Father's Name</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white' ,fontSize:"13px" }}>{user.fatherName}</TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white' }}>Location</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>
+              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white' ,fontSize:"13px" }}>Location</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white',fontSize:"13px" }}>
                 {isEditing ? (
                   <TextField
                     value={editedLocation}
@@ -166,16 +166,16 @@ function PersonalInfo({ user }) {
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white' }}>Roll No</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>{user.rollNo}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white',fontSize:"13px" }}>Roll No</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white',fontSize:"13px" }}>{user.rollNo}</TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white' }}>Department</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>{user.department}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white',fontSize:"13px" }}>Department</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white',fontSize:"13px" }}>{user.department}</TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white' }}>Email</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>
+              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white',fontSize:"13px" }}>Email</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white',fontSize:"13px" }}>
                 {isEditing ? (
                   <TextField
                     value={editedEmail}
@@ -195,60 +195,60 @@ function PersonalInfo({ user }) {
         </Table>
       </div>
       <div className="info-card">
-        <Typography variant="h5" sx={{ mb: 2, color: darkMode ? 'black' : 'white' }}>Student Identity</Typography>
+        <Typography variant="h5" sx={{ mb: 2, color: darkMode ? 'black' : 'white', fontWeight: 'bold',fontSize:"18px" }}>Student Identity</Typography>
         <Table sx={{ border: 'none', '& .MuiTableCell-root': { border: 'none', padding: '4px 8px' } }}>
           <TableBody>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', width: '150px', color: darkMode ? 'black' : 'white' }}>Name</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>{user.name}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', width: '150px', color: darkMode ? 'black' : 'white', fontSize: "13px" }}>Name</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white', fontSize: "13px" }}>{user.name}</TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white' }}>Father's Name</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>{user.fatherName}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white', fontSize: "13px" }}>Father's Name</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white', fontSize: "13px" }}>{user.fatherName}</TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white' }}>Student ID</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>{user.studentIdNumber}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white', fontSize: "13px" }}>Student ID</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white', fontSize: "13px" }}>{user.studentIdNumber}</TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white' }}>Roll No</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>{user.rollNo}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white', fontSize: "13px" }}>Roll No</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white', fontSize: "13px" }}>{user.rollNo}</TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white' }}>Semester</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>{user.semester}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white',fontSize:"13px" }}>Semester</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white', fontSize:"13px" }}>{user.semester}</TableCell>
             </TableRow>
           </TableBody>
         </Table>
       </div>
       <div className="info-card">
-        <Typography variant="h5" sx={{ mb: 2, color: darkMode ? 'black' : 'white' }}>Student ID Number & Card ID</Typography>
+        <Typography variant="h5" sx={{ mb: 2, color: darkMode ? 'black' : 'white', fontWeight: 'bold', fontSize: "18px" }}>Student ID Number & Card ID</Typography>
         <Table sx={{ border: 'none', '& .MuiTableCell-root': { border: 'none', padding: '4px 8px' } }}>
           <TableBody>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', width: '150px', color: darkMode ? 'black' : 'white' }}>Student ID Number</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>{user.studentIdNumber}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', width: '150px', color: darkMode ? 'black' : 'white', fontSize: "13px" }}>Student ID Number</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white', fontSize: "13px" }}>{user.studentIdNumber}</TableCell>
             </TableRow>
             <TableRow>
-              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white' }}>Card ID</TableCell>
-              <TableCell sx={{ color: darkMode ? 'black' : 'white' }}>{user.CardID}</TableCell>
+              <TableCell sx={{ fontWeight: 'bold', color: darkMode ? 'black' : 'white', fontSize: "13px" }}>Card ID</TableCell>
+              <TableCell sx={{ color: darkMode ? 'black' : 'white', fontSize: "13px" }}>{user.CardID}</TableCell>
             </TableRow>
           </TableBody>
         </Table>
-        <Typography sx={{ mt: 2, color: darkMode ? 'black' : 'white', fontSize:"small" }}>
+        <Typography sx={{ mt: 2, color: darkMode ? 'black' : 'white', fontSize:"13px" }}>
           Your Carnegie Mellon Card ID number is also printed on your Carnegie Mellon ID Card.
         </Typography>
-        <Typography sx={{ mt: 1, color: darkMode ? 'black' : 'white', fontSize:"small" }}>
+        <Typography sx={{ mt: 1, color: darkMode ? 'black' : 'white', fontSize:"13px" }}>
           If you believe your Student ID number is incorrect, you can submit a Student ID Number Change Form to The HUB. You will need official documentation to make this change.
         </Typography>
       </div>
       <div className="info-card">
-        <Typography variant="h5" sx={{ mb: 2, color: darkMode ? 'black' : 'white' }}>Computerized National Identity Card</Typography>
-        <Typography sx={{ mb: 2, color: darkMode ? 'black' : 'white', fontSize:"small" }}>
+        <Typography variant="h5" sx={{ mb: 2, color: darkMode ? 'black' : 'white', fontWeight: 'bold', fontSize: "18px" }}>Computerized National Identity Card</Typography>
+        <Typography sx={{ mb: 2, color: darkMode ? 'black' : 'white', fontSize:"13px" }}>
           Carnegie Mellon does not have your Carnegie Mellon does not have your Social Security Number (SSN) on file. Please enter your SSN, so that we may use your SSN for loan deferment, federal financial aid matching and for completing your 1098T for federal tax credits.
           This service is only for entering an SSN that we will use for that reporting. For changes to SSNs or Student ID numbers, please visit The HUB. (SSN) on file. Please enter your SSN, so that we may use your SSN for loan deferment, federal financial aid matching and for completing your 1098T for federal tax credits.
         </Typography>
-        <Typography sx={{ mb: 2, color: darkMode ? 'black' : 'white', fontSize:"small" }}>
+        <Typography sx={{ mb: 2, color: darkMode ? 'black' : 'white', fontSize:"13px" }}>
           This service is only for entering an SSN that we will use for that reporting. For changes to SSNs or Student ID numbers, please visit The HUB.
         </Typography>
         {!isSSNAdded ? (

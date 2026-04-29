@@ -85,7 +85,7 @@ function AddressCart({ type, address, showMap = false, coordinates, onSave }) {
         <Box display="flex" alignItems="center" justifyContent="space-between" mb={2}>
           <Box display="flex" alignItems="center" gap={1}>
             {getIcon()}
-            <Typography variant="h6" fontWeight="bold">
+            <Typography variant="h6" fontWeight="bold" fontSize={'18px'}>
               {getTitle()}
             </Typography>
           </Box>
@@ -104,7 +104,7 @@ function AddressCart({ type, address, showMap = false, coordinates, onSave }) {
               <Button
                 className="btn"
                 onClick={handleSave}
-                style={{ background: "#4caf50", color: "white", border: 'none', padding: '6px 12px', fontSize: '0.875rem', marginRight: '8px' }}
+                style={{ background: "#1a1a3e", color: "white", border: 'none', padding: '6px 12px', fontSize: '0.875rem', marginRight: '8px' }}
               >
                 <SaveIcon style={{ marginRight: '8px', fontSize: '1rem' }} />
                 Save
@@ -124,33 +124,33 @@ function AddressCart({ type, address, showMap = false, coordinates, onSave }) {
         {/* Country and Province */}
         <Box display="flex" gap={2} mb={2}>
           <Box flex={1}>
-            <Typography variant="body2" sx={{ color: "white", mb: 0.5 }}>Country</Typography>
+            <Typography variant="body2" sx={{ color: "white", mb: 0.5, fontSize: '13px' }}>Country</Typography>
             {isEditing ? (
               <TextField
                 value={editedAddress.country}
                 onChange={(e) => setEditedAddress({ ...editedAddress, country: e.target.value })}
                 fullWidth
                 size="small"
-                sx={{ input: { color: darkMode ? "black" : "#fff", fontSize: '14px' }, fieldset: { borderColor: darkMode ? "black" : "#fff" } }}
+                sx={{ input: { color: darkMode ? "black" : "#fff", fontSize: '13px' }, fieldset: { borderColor: darkMode ? "black" : "#fff" } }}
               />
             ) : (
-              <Typography variant="body2" sx={{ color: darkMode ? "black" : "white", border: `1px solid ${darkMode ? "black" : "#fff"}`, padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px' }}>
+              <Typography variant="body2" sx={{ color: darkMode ? "black" : "white", border: `1px solid ${darkMode ? "black" : "#fff"}`, padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px' }}>
                 {address.country}
               </Typography>
             )}
           </Box>
           <Box flex={1}>
-            <Typography variant="body2" sx={{ color: "white", mb: 0.5 }}>Province</Typography>
+            <Typography variant="body2" sx={{ color: "white", mb: 0.5, fontSize: '13px' }}>Province</Typography>
             {isEditing ? (
               <TextField
                 value={editedAddress.province}
                 onChange={(e) => setEditedAddress({ ...editedAddress, province: e.target.value })}
                 fullWidth
                 size="small"
-                sx={{ input: { color: darkMode ? "black" : "#fff", fontSize: '14px' }, fieldset: { borderColor: darkMode ? "black" : "#fff" } }}
+                sx={{ input: { color: darkMode ? "black" : "#fff", fontSize: '13px' }, fieldset: { borderColor: darkMode ? "black" : "#fff" } }}
               />
             ) : (
-              <Typography variant="body2" sx={!darkMode ? { color: "white", border: '1px solid white', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px' } : { color: "white", border: '1px solid black', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px' }}>
+              <Typography variant="body2" sx={!darkMode ? { color: "white", border: '1px solid white', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px' } : { color: "white", border: '1px solid black', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px' }}>
                 {address.province}
               </Typography>
             )}
@@ -160,33 +160,33 @@ function AddressCart({ type, address, showMap = false, coordinates, onSave }) {
         {/* City and City Code */}
         <Box display="flex" gap={2} mb={2}>
           <Box flex={1}>
-            <Typography variant="body2" sx={{ color: "white", mb: 0.5 }}>City</Typography>
+            <Typography variant="body2" sx={{ color: "white", mb: 0.5, fontSize: '13px' }}>City</Typography>
             {isEditing ? (
               <TextField
                 value={editedAddress.city}
                 onChange={(e) => setEditedAddress({ ...editedAddress, city: e.target.value })}
                 fullWidth
                 size="small"
-                sx={{ input: { color: darkMode ? "black" : "#fff", fontSize: '14px' }, fieldset: { borderColor: darkMode ? "black" : "#fff" } }}
+                sx={{ input: { color: darkMode ? "black" : "#fff", fontSize: '13px' }, fieldset: { borderColor: darkMode ? "black" : "#fff" } }}
               />
             ) : (
-              <Typography variant="body2" sx={!darkMode ? { color: "white", border: '1px solid white', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px' } : { color: "white", border: '1px solid black', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px' }}>
+              <Typography variant="body2" sx={!darkMode ? { color: "white", border: '1px solid white', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px' } : { color: "white", border: '1px solid black', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px' }}>
                 {address.city}
               </Typography>
             )}
           </Box>
           <Box flex={1}>
-            <Typography variant="body2" sx={{ color: "white", mb: 0.5 }}>City Code</Typography>
+            <Typography variant="body2" sx={{ color: "white", mb: 0.5, fontSize: '13px' }}>City Code</Typography>
             {isEditing ? (
               <TextField
                 value={editedAddress.cityCode}
                 onChange={(e) => setEditedAddress({ ...editedAddress, cityCode: e.target.value })}
                 fullWidth
                 size="small"
-                sx={{ input: { color: darkMode ? "black" : "#fff", fontSize: '14px' }, fieldset: { borderColor: darkMode ? "black" : "#fff" } }}
+                sx={{ input: { color: darkMode ? "black" : "#fff", fontSize: '13px' }, fieldset: { borderColor: darkMode ? "black" : "#fff" } }}
               />
             ) : (
-              <Typography variant="body2" sx={!darkMode ? { color: "white", border: '1px solid #fff', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px' } : { color: "white", border: '1px solid black', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px' }}>
+              <Typography variant="body2" sx={!darkMode ? { color: "white", border: '1px solid #fff', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px' } : { color: "white", border: '1px solid black', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px' }}>
                 {address.cityCode}
               </Typography>
             )}
@@ -205,7 +205,7 @@ function AddressCart({ type, address, showMap = false, coordinates, onSave }) {
               sx={{ input: { color: darkMode ? "black" : "#fff", fontSize: '14px' }, fieldset: { borderColor: darkMode ? "black" : "#fff" } }}
             />
           ) : (
-            <Typography variant="body2"  sx={!darkMode ? { color: "white", border: '1px solid #fff', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px' } : {color: "white", border: '1px solid black', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px'}}>
+            <Typography variant="body2"  sx={!darkMode ? { color: "white", border: '1px solid #fff', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px' } : {color: "white", border: '1px solid black', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px'}}>
               {address.streetAddress}
             </Typography>
           )}
@@ -214,20 +214,20 @@ function AddressCart({ type, address, showMap = false, coordinates, onSave }) {
         {/* Landlord details for residence */}
         {type === 'residence' && (
           <>
-            <Typography variant="h6" sx={{ color: "white", mb: 1, fontWeight: "bold" }}>Landlord Honor</Typography>
+            <Typography variant="h6" sx={{ color: "white", mb: 1, fontWeight: "bold", fontSize: '14px' }}>Landlord Honor</Typography>
             <Box display="flex" gap={2} mb={2}>
               <Box flex={1}>
-                <Typography variant="body2" sx={{ color: "white", mb: 0.5 }}>Name</Typography>
+                <Typography variant="body2" sx={{ color: "white", mb: 0.5, fontSize: '13px' }}>Name</Typography>
                 {isEditing ? (
                   <TextField
                     value={editedAddress.landlordName || ''}
                     onChange={(e) => setEditedAddress({ ...editedAddress, landlordName: e.target.value })}
                     fullWidth
                     size="small"
-                    sx={!darkMode ? { input: { color: "#fff", fontSize: '14px' }, fieldset: { borderColor: "#fff" } } : { input: { color: "black", fontSize: '14px' }, fieldset: { borderColor: "black" } }}
+                    sx={!darkMode ? { input: { color: "#fff", fontSize: '13px' }, fieldset: { borderColor: "#fff" } } : { input: { color: "black", fontSize: '13px' }, fieldset: { borderColor: "black" } }}
                   />
                 ) : (
-                  <Typography variant="body2" sx={!darkMode ? { color: "white", border: '1px solid #fff', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px' } : { color: "white", border: '1px solid black', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px' }}>
+                  <Typography variant="body2" sx={!darkMode ? { color: "white", border: '1px solid #fff', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px' } : { color: "white", border: '1px solid black', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px' }}>
                     {address.landlordName || ''}
                   </Typography>
                 )}
@@ -240,10 +240,10 @@ function AddressCart({ type, address, showMap = false, coordinates, onSave }) {
                     onChange={(e) => setEditedAddress({ ...editedAddress, landlordContact: e.target.value })}
                     fullWidth
                     size="small"
-                    sx={!darkMode ? { input: { color: "#fff", fontSize: '14px' }, fieldset: { borderColor: "#fff" } } : { input: { color: "black", fontSize: '14px' }, fieldset: { borderColor: "black" } }}
+                    sx={!darkMode ? { input: { color: "#fff", fontSize: '13px' }, fieldset: { borderColor: "#fff" } } : { input: { color: "black", fontSize: '13px' }, fieldset: { borderColor: "black" } }}
                   />
                 ) : (
-                  <Typography variant="body2" sx={!darkMode ? { color: "white", border: '1px solid #fff', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px' } : { color: "white", border: '1px solid black', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '14px' }}>
+                  <Typography variant="body2" sx={!darkMode ? { color: "white", border: '1px solid #fff', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px' } : { color: "white", border: '1px solid black', padding: '2px 6px', borderRadius: '4px', minHeight: '28px', display: 'flex', alignItems: 'center', fontSize: '13px' }}>
                     {address.landlordContact || ''}
                   </Typography>
                 )}

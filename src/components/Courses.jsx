@@ -110,7 +110,7 @@ function Courses({ user }) {
   return (
     <>
       <Box className="coursesCard" sx={{ minHeight: "70vh", width: "97%", padding: "32px 5px 32px 32px", backgroundColor: darkMode ? "#1976d2" : "#f5f5f5" }}>
-        <Typography variant="h5" fontWeight="bold" mb={3} sx={{ color: darkMode ? "#fff" : "#1a237e" }}>
+        <Typography variant="h5" mb={3} sx={{ color: darkMode ? "#fff" : "#1a237e", fontWeight: "bold", fontSize: "22px" }}>
           Semester Schedule
         </Typography>
         <Box sx={{ display: 'flex', gap: 2 }}>
@@ -118,7 +118,7 @@ function Courses({ user }) {
             <div style={{ backgroundColor: "white" }}>
         <Box sx={{ padding: '8px', border: darkMode ? '1px solid white' : '1px solid #1a237e' }}>
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1, padding: '4px' }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, color: "#1a237e !important" }}>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, color: "#1a237e !important", fontSize:"14px", fontWeight:"bold" }}>
               View Term:
               <FormControl sx={{ minWidth: 150, height: 30 }} size="small">
                 <InputLabel id="semester-term-label" style={{ color: "#1a237e" }}>Semester Term</InputLabel>
