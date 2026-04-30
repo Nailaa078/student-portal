@@ -48,8 +48,6 @@ function LoginForm({ onAuth }) {
       isAuthenticated: true,
       userData: student,
     });
-
-    alert("Login successful!");
   };
 
   return (

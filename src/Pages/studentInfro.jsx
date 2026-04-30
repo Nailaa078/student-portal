@@ -85,7 +85,7 @@ function StudentInfo({ user, setUserData }) {
   };
 
   return (
-    <Box className="student-info-container" sx={{ display: "flex", height: "auto", overflow: "hidden" }}>  {/*issue*/}
+    <Box className="student-info-container" sx={{ display: "flex", height: "auto", overflow: "hidden" }}>
 
       {/* LEFT SIDEBAR */}
       <Paper elevation={1} className="student-info-paper" sx={{ width: 260, borderRight: "1px solid #ddd", display: 'flex', flexDirection: 'column' }}>
