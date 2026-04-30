@@ -240,7 +240,7 @@ function TimeTable({ user }) {
                                             disabled={!isCurrentOrLatestSemester}
                                             onClick={() => { setIsPlanningNew(true); setIsModalOpen(true); }}
                                             style={{
-                                                color: !isCurrentOrLatestSemester ? '#fd4848ff' : 'red',
+                                                color: !isCurrentOrLatestSemester ? '#fe3434ff' : 'red',
                                                 opacity: !isCurrentOrLatestSemester ? 0.5 : 1,
                                                 textDecoration: 'underline',
                                                 border: 'none',
@@ -274,7 +274,7 @@ function TimeTable({ user }) {
                                                 }
                                             }}
                                             style={{
-                                                color: (!isCurrentOrLatestSemester || !selectedSchedule || selectedSchedule.name === selectedSchedule.term) ? '#fd4848ff' : 'red',
+                                                color: (!isCurrentOrLatestSemester || !selectedSchedule || selectedSchedule.name === selectedSchedule.term) ? '#fe3434ff' : 'red',
                                                 opacity: (!isCurrentOrLatestSemester || !selectedSchedule || selectedSchedule.name === selectedSchedule.term) ? 0.5 : 1,
                                                 textDecoration: 'underline',
                                                 border: 'none',
@@ -311,17 +311,17 @@ function TimeTable({ user }) {
                                                             e => timesOverlap(e.time, time) && e.day === day
                                                         );
                                                         return (
-                                                            <TableCell key={day} sx={{ border: '1px solid #ccc', textAlign: 'center', padding: '8px' }}>
+                                                            <TableCell key={day} sx={{ border: '1px solid #ccc', textAlign: 'center', padding: '10px' }}>
                                                                 {entry ? (
                                                                     <Box
                                                                         sx={{
                                                                             backgroundColor: subjectColors[entry.subjectId],
-                                                                            p: 0.5,
+                                                                            p: "10px",
                                                                             borderRadius: 1,
                                                                             color: 'white',
                                                                             textAlign: 'center',
                                                                             ...(entry.subjectId === selectedCourseId
-                                                                                ? { border: '2px dashed orange' }
+                                                                                ? { border: '2px dashed black' }
                                                                                 : {}),
                                                                         }}
                                                                     >
