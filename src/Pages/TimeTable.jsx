@@ -122,8 +122,11 @@ function TimeTable({ user }) {
     const baseTimetable = [...StudentsData.timetable, ...additionalTimetable];
     const filteredTimetable =
         selectedSchedule?.name === selectedSchedule?.term
-            ? baseTimetable.filter(entry =>
-                filteredCourses.some(course => course.courseId === entry.subjectId)
+            ? (selectedSemester === latestSemesterNumber && !plannedTimetable[selectedSchedule?.name]
+                ? [] 
+                : baseTimetable.filter(entry => 
+                    filteredCourses.some(course => course.courseId === entry.subjectId)
+                  )
               )
             : (plannedTimetable[selectedSchedule?.name] || []);
 
