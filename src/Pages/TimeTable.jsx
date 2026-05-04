@@ -40,7 +40,7 @@ import {
 // Styles
 import "../components/extra.css";
 
-//lightenColor defined at module level so it's accessible everywhere
+// lightenColor defined at module level so it's accessible everywhere
 const lightenColor = (color, percent) => {
     if (!color) return '#cccccc';
     const num = parseInt(color.replace("#", ""), 16);
@@ -223,7 +223,6 @@ function TimeTable({ user }) {
                                                     const selectedName = e.target.value;
                                                     const schedule = schedules.find(s => s.name === selectedName);
                                                     setSelectedSchedule(schedule);
-
                                                 }}
                                             >
                                                 {schedules.map(s => (
@@ -353,7 +352,6 @@ function TimeTable({ user }) {
                                             <div key={course.courseId} style={{ marginBottom: '8px' }}>
                                                 <CourseCard
                                                     course={course}
-                                                    //  lightenColor now accessible here
                                                     color={
                                                         selectedCourseId === course.courseId
                                                             ? subjectColors[course.courseId]
@@ -516,7 +514,6 @@ function TimeTable({ user }) {
                                     }
                                     return newSchedules;
                                 });
-                                // lightenColor no longer defined here (moved to module scope)
                                 setSelectedSchedule(newSchedule);
                                 setIsPlanningNew(false);
                             }
@@ -539,15 +536,22 @@ function TimeTable({ user }) {
                 </DialogTitle>
                 <DialogContent sx={{ pb: 0 }}>
                     <Box sx={{ display: 'flex', gap: 2, mb: 2 }}>
+
+                        {/* ───── Course Code ───── */}
                         <Box>
                             <Typography sx={{ fontSize: '0.875rem', fontWeight: 600 }}>Course Code# (%)</Typography>
                             <Autocomplete
                                 options={filteredCourses}
                                 getOptionLabel={(option) => option.courseId || ''}
+                                filterOptions={(options, { inputValue }) => {
+                                    const input = inputValue.toLowerCase().trim();
+                                    if (!input) return [];   // ← خالی ہو تو کچھ نہ دکھائیں
+                                    return options.filter(option =>
+                                        option.courseId.toLowerCase().includes(input)
+                                    );
+                                }}
                                 renderOption={(props, option) => (
-                                    <li {...props}>
-                                        {option.courseId}
-                                    </li>
+                                    <li {...props}>{option.courseId}</li>
                                 )}
                                 inputValue={courseCode}
                                 onInputChange={(event, newInputValue) => setCourseCode(newInputValue)}
@@ -563,19 +567,27 @@ function TimeTable({ user }) {
                                 renderInput={(params) => (
                                     <TextField {...params} sx={{ height: 30, width: 150 }} size="small" />
                                 )}
-                                openOnFocus
+                                // openOnFocus ہٹا دیا ← اب focus پر dropdown نہیں کھلے گا
                                 freeSolo
+                                ListboxProps={{ style: { maxHeight: 200 } }}
                             />
                         </Box>
+
+                        {/* ───── Course Name ───── */}
                         <Box>
                             <Typography sx={{ fontSize: '0.875rem', fontWeight: 600 }}>Course Name (%)</Typography>
                             <Autocomplete
                                 options={filteredCourses}
                                 getOptionLabel={(option) => option.name || ''}
+                                filterOptions={(options, { inputValue }) => {
+                                    const input = inputValue.toLowerCase().trim();
+                                    if (!input) return [];   // ← خالی ہو تو کچھ نہ دکھائیں
+                                    return options.filter(option =>
+                                        option.name.toLowerCase().includes(input)
+                                    );
+                                }}
                                 renderOption={(props, option) => (
-                                    <li {...props}>
-                                        {option.name}
-                                    </li>
+                                    <li {...props}>{option.name}</li>
                                 )}
                                 inputValue={courseName}
                                 onInputChange={(event, newInputValue) => setCourseName(newInputValue)}
@@ -591,19 +603,27 @@ function TimeTable({ user }) {
                                 renderInput={(params) => (
                                     <TextField {...params} sx={{ height: 30, width: 150 }} size="small" />
                                 )}
-                                openOnFocus
+                                // openOnFocus ہٹا دیا ← اب focus پر dropdown نہیں کھلے گا
                                 freeSolo
+                                ListboxProps={{ style: { maxHeight: 200 } }}
                             />
                         </Box>
+
+                        {/* ───── Instructor Name ───── */}
                         <Box>
                             <Typography sx={{ fontSize: '0.875rem', fontWeight: 600 }}>Instructor Name (%)</Typography>
                             <Autocomplete
                                 options={filteredCourses}
                                 getOptionLabel={(option) => option.teacherName || ''}
+                                filterOptions={(options, { inputValue }) => {
+                                    const input = inputValue.toLowerCase().trim();
+                                    if (!input) return [];   // ← خالی ہو تو کچھ نہ دکھائیں
+                                    return options.filter(option =>
+                                        option.teacherName.toLowerCase().includes(input)
+                                    );
+                                }}
                                 renderOption={(props, option) => (
-                                    <li {...props}>
-                                        {option.teacherName}
-                                    </li>
+                                    <li {...props}>{option.teacherName}</li>
                                 )}
                                 inputValue={instructorName}
                                 onInputChange={(event, newInputValue) => setInstructorName(newInputValue)}
@@ -619,8 +639,9 @@ function TimeTable({ user }) {
                                 renderInput={(params) => (
                                     <TextField {...params} sx={{ height: 30, width: 150 }} size="small" />
                                 )}
-                                openOnFocus
+                                // openOnFocus ہٹا دیا ← اب focus پر dropdown نہیں کھلے گا
                                 freeSolo
+                                ListboxProps={{ style: { maxHeight: 200 } }}
                             />
                         </Box>
                     </Box>
@@ -784,6 +805,19 @@ function TimeTable({ user }) {
                     <Autocomplete
                         options={searchType === 'course' ? filteredCourses : [...new Set(filteredCourses.map(c => c.teacherName))].map(name => ({ teacherName: name }))}
                         getOptionLabel={(option) => searchType === 'course' ? (option.name || '') : (option.teacherName || '')}
+                        filterOptions={(options, { inputValue }) => {
+                            const input = inputValue.toLowerCase().trim();
+                            if (!input) return [];   // ← خالی ہو تو کچھ نہ دکھائیں
+                            if (searchType === 'course') {
+                                return options.filter(option =>
+                                    option.name.toLowerCase().includes(input)
+                                );
+                            } else {
+                                return options.filter(option =>
+                                    option.teacherName.toLowerCase().includes(input)
+                                );
+                            }
+                        }}
                         inputValue={searchTerm}
                         onInputChange={(event, newInputValue) => setSearchTerm(newInputValue)}
                         onChange={(event, newValue) => {
@@ -792,8 +826,9 @@ function TimeTable({ user }) {
                         renderInput={(params) => (
                             <TextField {...params} label={searchType === 'course' ? 'Course Name' : 'Instructor Name'} fullWidth sx={{ mt: 2 }} />
                         )}
-                        openOnFocus
+                        // openOnFocus ہٹا دیا ← اب focus پر dropdown نہیں کھلے گا
                         freeSolo
+                        ListboxProps={{ style: { maxHeight: 200 } }}
                     />
                 </DialogContent>
                 <DialogActions>
