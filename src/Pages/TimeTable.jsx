@@ -1,5 +1,5 @@
 // React
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 
 // Custom Hooks & Components
 import { useTheme } from "../contexts/ThemeContext";
@@ -240,8 +240,23 @@ function TimeTable({ user }) {
     user.semesterCredits?.find((sc) => sc.term === selectedSchedule?.term)
       ?.attainedCredits || 0;
 
+  // Use a ref to track if we've already initialized for this schedule
+  // This prevents infinite loops caused by derived values in dependencies
+  const initializedSchedulesRef = useRef(new Set());
+
   useEffect(() => {
-    if (selectedSchedule && isCurrentOrLatestSemester) {
+    if (!selectedSchedule) return;
+
+    const scheduleKey = selectedSchedule.name;
+
+    // Only initialize if we haven't already for this schedule
+    if (initializedSchedulesRef.current.has(scheduleKey)) {
+      return;
+    }
+
+    initializedSchedulesRef.current.add(scheduleKey);
+
+    if (isCurrentOrLatestSemester) {
       const compulsoryCourseIds = compulsoryCourses.map((c) => c.courseId);
       const compulsoryTimetableEntries = baseTimetable.filter((entry) =>
         compulsoryCourseIds.includes(entry.subjectId)
@@ -249,26 +264,26 @@ function TimeTable({ user }) {
 
       setPlannedCourses((prev) => ({
         ...prev,
-        [selectedSchedule.name]: [
-          ...(prev[selectedSchedule.name] || []),
+        [scheduleKey]: [
+          ...(prev[scheduleKey] || []),
           ...compulsoryCourseIds,
         ],
       }));
 
       setPlannedTimetable((prev) => ({
         ...prev,
-        [selectedSchedule.name]: [
-          ...(prev[selectedSchedule.name] || []),
+        [scheduleKey]: [
+          ...(prev[scheduleKey] || []),
           ...compulsoryTimetableEntries,
         ],
       }));
-    } else if (selectedSchedule && !isCurrentOrLatestSemester) {
+    } else {
       setPlannedCourses((prev) => ({
         ...prev,
-        [selectedSchedule.name]: filteredCourses.map((c) => c.courseId),
+        [scheduleKey]: filteredCourses.map((c) => c.courseId),
       }));
     }
-  }, [selectedSchedule, isCurrentOrLatestSemester, compulsoryCourses, baseTimetable]);
+  }, [selectedSchedule, isCurrentOrLatestSemester, compulsoryCourses, baseTimetable, filteredCourses]);
 
   const times = [
     "08:00-09:00",

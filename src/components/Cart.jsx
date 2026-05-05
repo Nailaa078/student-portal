@@ -119,7 +119,6 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
                 onClick={(e) => {
                   e.stopPropagation();
                   setOpen(true);
-                  e.target.blur();
                 }}
               >
                 <InfoIcon fontSize="small" />
