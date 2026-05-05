@@ -97,7 +97,7 @@
       "teacherId": "T06",
       "teacherName": "Dr. Bilal",
       "creditHours": 2,
-      "compulsory": false,
+      "compulsory": true,
       "prerequisites": [],
       "description": "ICT Applications provides an introduction to information and communication technologies.",
       "specialPermission": false,
@@ -169,7 +169,7 @@
       "teacherId": "T03",
       "teacherName": "Dr. Ali",
       "creditHours": 3,
-      "compulsory": false,
+      "compulsory": true,
       "prerequisites": [],
       "description": "Computer Networks covers the principles of networking and data communication.",
       "specialPermission": false,
@@ -769,7 +769,7 @@
       "creditHours": 3,
       "compulsory": true,
       "prerequisites": [
-        "C804"
+        "C704"
       ],
       "description": "Final Year Project II completes the capstone project development.",
       "specialPermission": false,
@@ -922,7 +922,7 @@
         {"subject":"Computer Organization","marks":88,"creditHours":3},
         {"subject":"Computer Networks","marks":87,"creditHours":3},
         {"subject":"Expository Writing","marks":89,"creditHours":2},
-        {"subject":"Discrete Structures","marks":91,"creditHours":3}
+        {"subject":"Discrete Structures","marks":41,"creditHours":3}
       ],"gpa":3.58},
       {"semester":3,"subjects":[{"subject":"Data Structures","marks":"-","creditHours":3}],"gpa":"-"}
     ]},

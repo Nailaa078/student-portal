@@ -34,7 +34,10 @@ import {
   Card,
   CardContent,
   Link,
-  Autocomplete
+  Autocomplete,
+  // ✅ NEW: Alert dialog ke liye
+  Snackbar,
+  Alert,
 } from "@mui/material";
 
 // Styles
@@ -42,835 +45,1368 @@ import "../components/extra.css";
 
 // lightenColor defined at module level so it's accessible everywhere
 const lightenColor = (color, percent) => {
-    if (!color) return '#cccccc';
-    const num = parseInt(color.replace("#", ""), 16);
-    const amt = Math.round(2.55 * percent);
-    const R = (num >> 16) + amt;
-    const G = (num >> 8 & 0x00FF) + amt;
-    const B = (num & 0x0000FF) + amt;
-    return '#' + (
-        0x1000000 +
-        (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
-        (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
-        (B < 255 ? B < 1 ? 0 : B : 255)
-    ).toString(16).slice(1);
+  if (!color) return "#cccccc";
+  const num = parseInt(color.replace("#", ""), 16);
+  const amt = Math.round(2.55 * percent);
+  const R = (num >> 16) + amt;
+  const G = ((num >> 8) & 0x00ff) + amt;
+  const B = (num & 0x0000ff) + amt;
+  return (
+    "#" +
+    (
+      0x1000000 +
+      (R < 255 ? (R < 1 ? 0 : R) : 255) * 0x10000 +
+      (G < 255 ? (G < 1 ? 0 : G) : 255) * 0x100 +
+      (B < 255 ? (B < 1 ? 0 : B) : 255)
+    )
+      .toString(16)
+      .slice(1)
+  );
 };
 
 function TimeTable({ user }) {
-    const { darkMode } = useTheme();
+  const { darkMode } = useTheme();
 
-    // Sort semesterTerms with latest on top (descending by date)
-    const sortedSemesterTerms = [...(user?.semesterTerms || [])].sort((a, b) => {
-        const [termA, yearA] = a.split(' ');
-        const [termB, yearB] = b.split(' ');
-        if (yearA !== yearB) return parseInt(yearB) - parseInt(yearA);
-        if (termA === 'Fall' && termB === 'Spring') return -1;
-        if (termA === 'Spring' && termB === 'Fall') return 1;
-        return 0;
-    });
+  // Sort semesterTerms with latest on top (descending by date)
+  const sortedSemesterTerms = [...(user?.semesterTerms || [])].sort((a, b) => {
+    const [termA, yearA] = a.split(" ");
+    const [termB, yearB] = b.split(" ");
+    if (yearA !== yearB) return parseInt(yearB) - parseInt(yearA);
+    if (termA === "Fall" && termB === "Spring") return -1;
+    if (termA === "Spring" && termB === "Fall") return 1;
+    return 0;
+  });
 
-    // Create options with term and corresponding semester number
-    const semesterOptions = sortedSemesterTerms.map(term => ({
-        term,
-        semesterNumber: user.semesterTerms.indexOf(term) + 1
-    }));
+  // Create options with term and corresponding semester number
+  const semesterOptions = sortedSemesterTerms.map((term) => ({
+    term,
+    semesterNumber: user.semesterTerms.indexOf(term) + 1,
+  }));
 
-    const [schedules, setSchedules] = useState(
-        semesterOptions.map(option => ({ name: option.term, term: option.term }))
+  const [schedules, setSchedules] = useState(
+    semesterOptions.map((option) => ({ name: option.term, term: option.term }))
+  );
+  const [selectedSchedule, setSelectedSchedule] = useState(null);
+  const [courseNumber, setCourseNumber] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalSemester, setModalSemester] = useState(semesterOptions[0]?.term || "");
+  const [scheduleName, setScheduleName] = useState("");
+  const [isSearchDialogOpen, setIsSearchDialogOpen] = useState(false);
+  const [courseCode, setCourseCode] = useState("");
+  const [courseName, setCourseName] = useState("");
+  const [instructorName, setInstructorName] = useState("");
+  const [selectedDays, setSelectedDays] = useState([]);
+  const [fromHour, setFromHour] = useState("");
+  const [fromMin, setFromMin] = useState("");
+  const [fromAmpm, setFromAmpm] = useState("AM");
+  const [toHour, setToHour] = useState("");
+  const [toMin, setToMin] = useState("");
+  const [toAmpm, setToAmpm] = useState("AM");
+  const [plannedCourses, setPlannedCourses] = useState({});
+  const [plannedTimetable, setPlannedTimetable] = useState({});
+  const [selectedCourseId, setSelectedCourseId] = useState(null);
+  const [isPlanningNew, setIsPlanningNew] = useState(false);
+  const [isSimpleSearchDialogOpen, setIsSimpleSearchDialogOpen] = useState(false);
+  const [searchType, setSearchType] = useState("course");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [additionalCourses, setAdditionalCourses] = useState([]);
+  const [additionalTimetable, setAdditionalTimetable] = useState([]);
+
+  // ✅ NEW: Snackbar / alert state for prerequisite errors
+  const [prereqAlert, setPrereqAlert] = useState({ open: false, message: "" });
+
+  // ─────────────────────────────────────────────────────────────
+  // ✅ NEW: Prerequisites check karne ka function
+  // Course ki prerequisites list check karta hai student ke marks se
+  // Return: { passed: true } ya { passed: false, failedCourses: [...] }
+  // ─────────────────────────────────────────────────────────────
+  const checkPrerequisites = (course) => {
+    // Agar koi prerequisite nahi to seedha allow karo
+    if (!course.prerequisites || course.prerequisites.length === 0) {
+      return { passed: true };
+    }
+
+    // Current student ka result dhundho (studentId ya name se)
+    const studentResult = StudentsData.results.find(
+      (r) => r.studentId === user?.studentId || r.name === user?.name
     );
-    const [selectedSchedule, setSelectedSchedule] = useState(null);
-    const [courseNumber, setCourseNumber] = useState('');
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [modalSemester, setModalSemester] = useState(semesterOptions[0]?.term || '');
-    const [scheduleName, setScheduleName] = useState('');
-    const [isSearchDialogOpen, setIsSearchDialogOpen] = useState(false);
-    const [courseCode, setCourseCode] = useState('');
-    const [courseName, setCourseName] = useState('');
-    const [instructorName, setInstructorName] = useState('');
-    const [selectedDays, setSelectedDays] = useState([]);
-    const [fromHour, setFromHour] = useState('');
-    const [fromMin, setFromMin] = useState('');
-    const [fromAmpm, setFromAmpm] = useState('AM');
-    const [toHour, setToHour] = useState('');
-    const [toMin, setToMin] = useState('');
-    const [toAmpm, setToAmpm] = useState('AM');
-    const [plannedCourses, setPlannedCourses] = useState({});
-    const [plannedTimetable, setPlannedTimetable] = useState({});
-    const [selectedCourseId, setSelectedCourseId] = useState(null);
-    const [isPlanningNew, setIsPlanningNew] = useState(false);
-    const [isSimpleSearchDialogOpen, setIsSimpleSearchDialogOpen] = useState(false);
-    const [searchType, setSearchType] = useState('course');
-    const [searchTerm, setSearchTerm] = useState('');
-    const [additionalCourses, setAdditionalCourses] = useState([]);
-    const [additionalTimetable, setAdditionalTimetable] = useState([]);
 
-    const selectedSemester = selectedSchedule
-        ? user.semesterTerms.indexOf(selectedSchedule.term) + 1
-        : null;
+    // Agar student ka data nahi mila to allow karo (graceful fallback)
+    if (!studentResult) {
+      return { passed: true };
+    }
 
-    const latestSemesterNumber = user.semesterTerms.indexOf(semesterOptions[0]?.term) + 1;
-    const currentSemesterNumber = Number(user?.semester);
-    const isCurrentOrLatestSemester =
-        selectedSemester === currentSemesterNumber ||
-        selectedSemester === latestSemesterNumber;
-
-    const allCourses = [...StudentsData.courses, ...additionalCourses];
-    const filteredCourses = allCourses.filter(
-        (course) => course.semester === selectedSemester
+    // Student ke sare completed subjects ek flat list mein
+    const allCompletedSubjects = studentResult.semesters.flatMap(
+      (sem) => sem.subjects || []
     );
 
-    const baseTimetable = [...StudentsData.timetable, ...additionalTimetable];
-    const filteredTimetable =
-        selectedSchedule?.name === selectedSchedule?.term
-            ? (selectedSemester === latestSemesterNumber && !plannedTimetable[selectedSchedule?.name]
-                ? [] 
-                : baseTimetable.filter(entry => 
-                    filteredCourses.some(course => course.courseId === entry.subjectId)
-                  )
-              )
-            : (plannedTimetable[selectedSchedule?.name] || []);
+    const failedCourses = [];
 
-    const attainedCredits =
-        user.semesterCredits?.find(sc => sc.term === selectedSchedule?.term)?.attainedCredits || 0;
+    for (const prereqId of course.prerequisites) {
+      // Prerequisite course ka naam dhundho courses list se
+      const prereqCourse = StudentsData.courses.find((c) => c.courseId === prereqId);
+      if (!prereqCourse) continue; // Course nahi mila to skip
 
-    useEffect(() => {
-        if (selectedSchedule && !isCurrentOrLatestSemester) {
-            setPlannedCourses(prev => ({
-                ...prev,
-                [selectedSchedule.name]: filteredCourses.map(c => c.courseId)
-            }));
-        }
-    }, [selectedSchedule, isCurrentOrLatestSemester]);
+      // Student ke results mein woh subject dhundho
+      const subjectResult = allCompletedSubjects.find(
+        (s) => s.subject === prereqCourse.name
+      );
 
-    const times = ['08:00-09:00', '09:00-10:00', '10:00-11:00', '11:00-12:00', '12:00-13:00'];
-    const uniqueDays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
-    const dayMap = { 'M': 'Monday', 'T': 'Tuesday', 'W': 'Wednesday', 'Th': 'Thursday', 'Fri': 'Friday' };
+      // ✅ MAIN CHECK: marks exist karein, '-' na hon, aur 50 se zyada hon
+      if (
+        !subjectResult ||
+        subjectResult.marks === "-" ||
+        Number(subjectResult.marks) < 50
+      ) {
+        failedCourses.push({
+          courseId: prereqId,
+          courseName: prereqCourse.name,
+          marks:
+            subjectResult && subjectResult.marks !== "-"
+              ? subjectResult.marks
+              : "N/A",
+        });
+      }
+    }
 
-    const timesOverlap = (time1, time2) => {
-        const parseTime = (time) => {
-            const [start, end] = time.split('-');
-            const [startH, startM] = start.split(':').map(Number);
-            const [endH, endM] = end.split(':').map(Number);
-            return { start: startH * 60 + startM, end: endH * 60 + endM };
-        };
-        const t1 = parseTime(time1);
-        const t2 = parseTime(time2);
-        return t1.start < t2.end && t2.start < t1.end;
-    };
+    if (failedCourses.length > 0) {
+      return { passed: false, failedCourses };
+    }
 
-    const links = ["Search by Instructor"];
+    return { passed: true };
+  };
 
-    const subjectColors = {};
-    const colorPalette = ['#FF5733', '#33FF57', '#3357FF', '#F033FF', '#FF8C33', '#33FFF8', '#8C33FF', '#FF338C'];
-    filteredCourses.forEach((course, index) => {
-        if (!subjectColors[course.courseId]) {
-            subjectColors[course.courseId] = colorPalette[index % colorPalette.length];
-        }
+  // ✅ NEW: Alert dikhane ka helper
+  const showPrereqAlert = (failedCourses) => {
+    const courseList = failedCourses
+      .map(
+        (fc) =>
+          `• ${fc.courseName} (${fc.courseId}) — Marks: ${fc.marks}`
+      )
+      .join("\n");
+
+    setPrereqAlert({
+      open: true,
+      message: `Prerequisites are not cleared (50+ marks required)\n${courseList}`,
     });
+  };
 
-    // helper to reset search dialog fields
-    const resetSearchFields = () => {
-        setCourseCode('');
-        setCourseName('');
-        setInstructorName('');
-        setSelectedDays([]);
-        setFromHour('');
-        setFromMin('');
-        setFromAmpm('AM');
-        setToHour('');
-        setToMin('');
-        setToAmpm('AM');
+  const selectedSemester = selectedSchedule
+    ? user.semesterTerms.indexOf(selectedSchedule.term) + 1
+    : null;
+
+  const latestSemesterNumber =
+    user.semesterTerms.indexOf(semesterOptions[0]?.term) + 1;
+  const currentSemesterNumber = Number(user?.semester);
+  const isCurrentOrLatestSemester =
+    selectedSemester === currentSemesterNumber ||
+    selectedSemester === latestSemesterNumber;
+
+  const allCourses = [...StudentsData.courses, ...additionalCourses];
+  const filteredCourses = allCourses.filter(
+    (course) => course.semester === selectedSemester
+  );
+
+  // Separate compulsory and non-compulsory courses
+  const compulsoryCourses = filteredCourses.filter(
+    (course) => course.compulsory === true
+  );
+  const nonCompulsoryCourses = filteredCourses.filter(
+    (course) => course.compulsory === false
+  );
+
+  const baseTimetable = [...StudentsData.timetable, ...additionalTimetable];
+
+  // For latest/current semester, include compulsory courses' timetable entries
+  const compulsoryCourseIds = compulsoryCourses.map((c) => c.courseId);
+  const compulsoryTimetableEntries = baseTimetable.filter((entry) =>
+    compulsoryCourseIds.includes(entry.subjectId)
+  );
+
+  const filteredTimetable =
+    selectedSchedule?.name === selectedSchedule?.term
+      ? selectedSemester === latestSemesterNumber
+        ? [
+            ...compulsoryTimetableEntries,
+            ...(plannedTimetable[selectedSchedule?.name] || []),
+          ]
+        : baseTimetable.filter((entry) =>
+            filteredCourses.some((course) => course.courseId === entry.subjectId)
+          )
+      : plannedTimetable[selectedSchedule?.name] || [];
+
+  const attainedCredits =
+    user.semesterCredits?.find((sc) => sc.term === selectedSchedule?.term)
+      ?.attainedCredits || 0;
+
+  useEffect(() => {
+    if (selectedSchedule && isCurrentOrLatestSemester) {
+      const compulsoryCourseIds = compulsoryCourses.map((c) => c.courseId);
+      const compulsoryTimetableEntries = baseTimetable.filter((entry) =>
+        compulsoryCourseIds.includes(entry.subjectId)
+      );
+
+      setPlannedCourses((prev) => ({
+        ...prev,
+        [selectedSchedule.name]: [
+          ...(prev[selectedSchedule.name] || []),
+          ...compulsoryCourseIds,
+        ],
+      }));
+
+      setPlannedTimetable((prev) => ({
+        ...prev,
+        [selectedSchedule.name]: [
+          ...(prev[selectedSchedule.name] || []),
+          ...compulsoryTimetableEntries,
+        ],
+      }));
+    } else if (selectedSchedule && !isCurrentOrLatestSemester) {
+      setPlannedCourses((prev) => ({
+        ...prev,
+        [selectedSchedule.name]: filteredCourses.map((c) => c.courseId),
+      }));
+    }
+  }, [selectedSchedule, isCurrentOrLatestSemester, compulsoryCourses, baseTimetable]);
+
+  const times = [
+    "08:00-09:00",
+    "09:00-10:00",
+    "10:00-11:00",
+    "11:00-12:00",
+    "12:00-13:00",
+  ];
+  const uniqueDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+  const dayMap = {
+    M: "Monday",
+    T: "Tuesday",
+    W: "Wednesday",
+    Th: "Thursday",
+    Fri: "Friday",
+  };
+
+  const timesOverlap = (time1, time2) => {
+    const parseTime = (time) => {
+      const [start, end] = time.split("-");
+      const [startH, startM] = start.split(":").map(Number);
+      const [endH, endM] = end.split(":").map(Number);
+      return { start: startH * 60 + startM, end: endH * 60 + endM };
     };
+    const t1 = parseTime(time1);
+    const t2 = parseTime(time2);
+    return t1.start < t2.end && t2.start < t1.end;
+  };
 
-    const formatTime = (hour, min, ampm) => {
-        let h = parseInt(hour);
-        if (ampm === 'PM' && h !== 12) h += 12;
-        if (ampm === 'AM' && h === 12) h = 0;
-        return `${h.toString().padStart(2, '0')}:${(min || '00').padStart(2, '0')}`;
+  const links = ["Search by Instructor"];
+
+  const subjectColors = {};
+  const colorPalette = [
+    "#FF5733",
+    "#33FF57",
+    "#3357FF",
+    "#F033FF",
+    "#FF8C33",
+    "#33FFF8",
+    "#8C33FF",
+    "#FF338C",
+  ];
+  filteredCourses.forEach((course, index) => {
+    if (!subjectColors[course.courseId]) {
+      subjectColors[course.courseId] = colorPalette[index % colorPalette.length];
+    }
+  });
+
+  // helper to reset search dialog fields
+  const resetSearchFields = () => {
+    setCourseCode("");
+    setCourseName("");
+    setInstructorName("");
+    setSelectedDays([]);
+    setFromHour("");
+    setFromMin("");
+    setFromAmpm("AM");
+    setToHour("");
+    setToMin("");
+    setToAmpm("AM");
+  };
+
+  const formatTime = (hour, min, ampm) => {
+    let h = parseInt(hour);
+    if (ampm === "PM" && h !== 12) h += 12;
+    if (ampm === "AM" && h === 12) h = 0;
+    return `${h.toString().padStart(2, "0")}:${(min || "00").padStart(2, "0")}`;
+  };
+
+  // ─────────────────────────────────────────────────────────────
+  // ✅ NEW: onAdd handler factory — prerequisites check ke saath
+  // ─────────────────────────────────────────────────────────────
+  const makeOnAdd = (course) => {
+    if (!isCurrentOrLatestSemester) return null;
+
+    return () => {
+      const result = checkPrerequisites(course);
+
+      if (!result.passed) {
+        // ✅ Prerequisites clear nahi — alert dikhao, course mat add karo
+        showPrereqAlert(result.failedCourses);
+        return;
+      }
+
+      // ✅ Prerequisites clear hain — course add karo
+      setPlannedCourses((prev) => ({
+        ...prev,
+        [selectedSchedule.name]: [
+          ...(prev[selectedSchedule.name] || []),
+          course.courseId,
+        ],
+      }));
     };
+  };
 
-    return (
-        <>
-            <Box
-                className="coursesCard"
+  // ✅ NEW: isOnAddValid — kya course add ho sakta hai (lock icon ke liye)
+  const canAddCourse = (course) => {
+    if (course.compulsory) return true;
+    const result = checkPrerequisites(course);
+    return result.passed;
+  };
+
+  return (
+    <>
+      {/* ✅ NEW: Prerequisite Alert Snackbar */}
+      <Snackbar
+        open={prereqAlert.open}
+        autoHideDuration={6000}
+        onClose={() => setPrereqAlert({ open: false, message: "" })}
+        anchorOrigin={{ vertical: "top", horizontal: "center" }}
+      >
+        <Alert
+          onClose={() => setPrereqAlert({ open: false, message: "" })}
+          severity="error"
+          variant="filled"
+          sx={{
+            width: "100%",
+            whiteSpace: "pre-line", // \n newline support
+            fontFamily: "inherit",
+          }}
+        >
+          {prereqAlert.message}
+        </Alert>
+      </Snackbar>
+
+      <Box
+        className="coursesCard"
+        sx={{
+          minHeight: "70vh",
+          width: "97%",
+          padding: "32px 5px 32px 32px",
+          backgroundColor: darkMode ? "#1976d2" : "#f5f5f5",
+        }}
+      >
+        <Typography
+          variant="h5"
+          mb={3}
+          sx={{
+            color: darkMode ? "#fff" : "#1a237e",
+            fontWeight: "bold",
+            fontSize: "22px",
+          }}
+        >
+          Plan Course Schedule
+        </Typography>
+
+        <Box sx={{ display: "flex", gap: 2 }}>
+          {/* Left: Timetable Grid */}
+          <Box flex={2}>
+            <div style={{ backgroundColor: "white" }}>
+              <Box
                 sx={{
-                    minHeight: "70vh",
-                    width: "97%",
-                    padding: "32px 5px 32px 32px",
-                    backgroundColor: darkMode ? "#1976d2" : "#f5f5f5"
+                  padding: "8px",
+                  border: darkMode ? "1px solid white" : "1px solid #1a237e",
                 }}
-            >
-                <Typography variant="h5" mb={3} sx={{ color: darkMode ? "#fff" : "#1a237e", fontWeight: "bold", fontSize: "22px" }}>
-                    Plan Course Schedule
-                </Typography>
+              >
+                <Box
+                  sx={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    mb: 1,
+                    padding: "4px",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 2,
+                      color: "#1a237e !important",
+                      fontSize: "14px",
+                      fontWeight: "bold",
+                    }}
+                  >
+                    Viewing plan for {selectedSchedule?.term || "no selection"}:
+                    <FormControl sx={{ minWidth: 150, height: 30 }} size="small">
+                      <InputLabel id="semester-label" style={{ color: "#1a237e" }}>
+                        Select Semester
+                      </InputLabel>
+                      <Select
+                        style={{ color: "#1a237e" }}
+                        labelId="semester-label"
+                        value={selectedSchedule?.name || ""}
+                        label="Select Semester"
+                        IconComponent={() => null}
+                        onChange={(e) => {
+                          const selectedName = e.target.value;
+                          const schedule = schedules.find((s) => s.name === selectedName);
+                          setSelectedSchedule(schedule);
+                        }}
+                      >
+                        {schedules.map((s) => (
+                          <MenuItem key={s.name} value={s.name}>
+                            {s.name}
+                          </MenuItem>
+                        ))}
+                      </Select>
+                    </FormControl>
+                  </Box>
 
-                <Box sx={{ display: 'flex', gap: 2 }}>
-                    {/* Left: Timetable Grid */}
-                    <Box flex={2}>
-                        <div style={{ backgroundColor: "white" }}>
-                            <Box sx={{ padding: '8px', border: darkMode ? '1px solid white' : '1px solid #1a237e' }}>
-                                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1, padding: '4px' }}>
-                                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, color: "#1a237e !important" , fontSize:"14px", fontWeight:"bold"}}>
-                                        Viewing plan for {selectedSchedule?.term || "no selection"}:
-                                        <FormControl sx={{ minWidth: 150, height: 30 }} size="small">
-                                            <InputLabel id="semester-label" style={{ color: "#1a237e" }}>
-                                                Select Semester
-                                            </InputLabel>
-                                            <Select
-                                                style={{ color: "#1a237e" }}
-                                                labelId="semester-label"
-                                                value={selectedSchedule?.name || ''}
-                                                label="Select Semester"
-                                                IconComponent={() => null}
-                                                onChange={(e) => {
-                                                    const selectedName = e.target.value;
-                                                    const schedule = schedules.find(s => s.name === selectedName);
-                                                    setSelectedSchedule(schedule);
-                                                }}
-                                            >
-                                                {schedules.map(s => (
-                                                    <MenuItem key={s.name} value={s.name}>
-                                                        {s.name}
-                                                    </MenuItem>
-                                                ))}
-                                            </Select>
-                                        </FormControl>
-                                    </Box>
+                  <Box sx={{ display: "flex" }}>
+                    <Button
+                      disabled={!isCurrentOrLatestSemester}
+                      onClick={() => {
+                        setIsPlanningNew(true);
+                        setIsModalOpen(true);
+                      }}
+                      style={{
+                        color: !isCurrentOrLatestSemester ? "#fe3434ff" : "red",
+                        opacity: !isCurrentOrLatestSemester ? 0.5 : 1,
+                        textDecoration: "underline",
+                        border: "none",
+                        backgroundColor: "transparent",
+                      }}
+                    >
+                      Plan new schedule
+                    </Button>
 
-                                    <Box sx={{ display: 'flex' }}>
-                                        <Button
-                                            disabled={!isCurrentOrLatestSemester}
-                                            onClick={() => { setIsPlanningNew(true); setIsModalOpen(true); }}
-                                            style={{
-                                                color: !isCurrentOrLatestSemester ? '#fe3434ff' : 'red',
-                                                opacity: !isCurrentOrLatestSemester ? 0.5 : 1,
-                                                textDecoration: 'underline',
-                                                border: 'none',
-                                                backgroundColor: 'transparent'
-                                            }}
-                                        >
-                                            Plan new schedule
-                                        </Button>
-
-                                        <Button
-                                            disabled={
-                                                !isCurrentOrLatestSemester ||
-                                                !selectedSchedule ||
-                                                selectedSchedule.name === selectedSchedule.term
-                                            }
-                                            onClick={() => {
-                                                if (selectedSchedule && selectedSchedule.name !== selectedSchedule.term) {
-                                                    const newSchedules = schedules.filter(s => s.name !== selectedSchedule.name);
-                                                    setSchedules(newSchedules);
-                                                    setSelectedSchedule(newSchedules[0] || null);
-                                                    setPlannedCourses(prev => {
-                                                        const updated = { ...prev };
-                                                        delete updated[selectedSchedule.name];
-                                                        return updated;
-                                                    });
-                                                    setPlannedTimetable(prev => {
-                                                        const updated = { ...prev };
-                                                        delete updated[selectedSchedule.name];
-                                                        return updated;
-                                                    });
-                                                }
-                                            }}
-                                            style={{
-                                                color: (!isCurrentOrLatestSemester || !selectedSchedule || selectedSchedule.name === selectedSchedule.term) ? '#fe3434ff' : 'red',
-                                                opacity: (!isCurrentOrLatestSemester || !selectedSchedule || selectedSchedule.name === selectedSchedule.term) ? 0.5 : 1,
-                                                textDecoration: 'underline',
-                                                border: 'none',
-                                                backgroundColor: 'transparent'
-                                            }}
-                                        >
-                                            Delete this planned schedule
-                                        </Button>
-                                    </Box>
-                                </Box>
-
-                                <hr style={{ border: '0.5px solid #1a237e' }} />
-
-                                <TableContainer component={Paper}>
-                                    <Table className="courses-table">
-                                        <TableHead>
-                                            <TableRow>
-                                                <TableCell sx={{ border: '1px solid #ccc', width: '16.67%', textAlign: 'center', padding: '8px' }}> </TableCell>
-                                                {uniqueDays.map(day => (
-                                                    <TableCell key={day} sx={{ border: '1px solid #ccc', width: '16.67%', textAlign: 'center', padding: '8px' }}>
-                                                        {day}
-                                                    </TableCell>
-                                                ))}
-                                            </TableRow>
-                                        </TableHead>
-                                        <TableBody>
-                                            {times.map(time => (
-                                                <TableRow key={time}>
-                                                    <TableCell sx={{ border: '1px solid #ccc', textAlign: 'center', padding: '8px' }}>
-                                                        {time}
-                                                    </TableCell>
-                                                    {uniqueDays.map(day => {
-                                                        const entry = filteredTimetable.find(
-                                                            e => timesOverlap(e.time, time) && e.day === day
-                                                        );
-                                                        return (
-                                                            <TableCell key={day} sx={{ border: '1px solid #ccc', textAlign: 'center', padding: '10px' }}>
-                                                                {entry ? (
-                                                                    <Box
-                                                                        sx={{
-                                                                            backgroundColor: subjectColors[entry.subjectId],
-                                                                            p: "10px",
-                                                                            borderRadius: 1,
-                                                                            color: 'white',
-                                                                            textAlign: 'center',
-                                                                            ...(entry.subjectId === selectedCourseId
-                                                                                ? { border: '2px dashed black' }
-                                                                                : {}),
-                                                                        }}
-                                                                    >
-                                                                        {entry.subject}<br />({entry.subjectId})
-                                                                    </Box>
-                                                                ) : null}
-                                                            </TableCell>
-                                                        );
-                                                    })}
-                                                </TableRow>
-                                            ))}
-                                        </TableBody>
-                                    </Table>
-                                </TableContainer>
-                            </Box>
-                        </div>
-                    </Box>
-
-                    {/* Right: Course Cards / Add Card */}
-                    <Box flex={1} key={selectedSchedule?.term}>
-                        {(() => {
-                            const showAddCard = isPlanningNew || (selectedSchedule && selectedSchedule.name !== selectedSchedule.term);
-                            return selectedSchedule && !showAddCard ? (
-                                <Box sx={{ maxWidth: 400, mr: 2, ml: 2, mb: 2, maxHeight: '400px', overflowY: 'auto' }}>
-                                    {filteredCourses.map(course => {
-                                        const timetable = baseTimetable.filter(entry => entry.subjectId === course.courseId);
-                                        const isAdded = plannedCourses[selectedSchedule.name]?.includes(course.courseId);
-                                        return (
-                                            <div key={course.courseId} style={{ marginBottom: '8px' }}>
-                                                <CourseCard
-                                                    course={course}
-                                                    color={
-                                                        selectedCourseId === course.courseId
-                                                            ? subjectColors[course.courseId]
-                                                            : lightenColor(subjectColors[course.courseId], 40)
-                                                    }
-                                                    selected={selectedCourseId === course.courseId}
-                                                    timetable={timetable}
-                                                    onAdd={isCurrentOrLatestSemester
-                                                        ? () => setPlannedCourses(prev => ({
-                                                            ...prev,
-                                                            [selectedSchedule.name]: [
-                                                                ...(prev[selectedSchedule.name] || []),
-                                                                course.courseId
-                                                            ]
-                                                        }))
-                                                        : null
-                                                    }
-                                                    isAdded={isAdded}
-                                                    onSelect={() => setSelectedCourseId(course.courseId)}
-                                                    department={user.department}
-                                                />
-                                            </div>
-                                        );
-                                    })}
-                                </Box>
-                            ) : (
-                                <Card sx={{ maxWidth: 400, mr: 2, ml: 2, mb: 2 }}>
-                                    <CardContent sx={{ p: 0 }}>
-                                        <Typography
-                                            variant="h6"
-                                            component="div"
-                                            fontWeight="bold"
-                                            backgroundColor="#dbd8d8"
-                                            color="black"
-                                            fontSize="15px"
-                                            sx={{ m: 0, p: 1.5 }}
-                                        >
-                                            Add course to planned schedule
-                                        </Typography>
-                                        <Box sx={{ p: 1.5, fontSize: '13px' }}>
-                                            <Button
-                                                onClick={() => setIsSearchDialogOpen(true)}
-                                                style={{ color: 'red', textDecoration: 'underline', border: 'none', padding: 0, backgroundColor: 'transparent', fontSize: '13px' }}
-                                            >
-                                                Search for a course to add
-                                            </Button>
-                                            , or type the course number below and click 'Add'
-                                        </Box>
-                                        <TextField
-                                            value={courseNumber}
-                                            onChange={(e) => setCourseNumber(e.target.value)}
-                                            sx={{ width: '50%', '& .MuiInputBase-root': { height: '32px' }, ml: 1 }}
-                                        />
-                                        <Button
-                                            onClick={() => {
-                                                const course = StudentsData.courses.find(
-                                                    c => c.courseId === courseNumber.trim()
-                                                );
-                                                if (course && course.semester === selectedSemester) {
-                                                    setPlannedCourses(prev => ({
-                                                        ...prev,
-                                                        [selectedSchedule.name]: [
-                                                            ...(prev[selectedSchedule.name] || []),
-                                                            course.courseId
-                                                        ]
-                                                    }));
-                                                    const timetableEntries = baseTimetable.filter(
-                                                        entry => entry.subjectId === course.courseId
-                                                    );
-                                                    setPlannedTimetable(prev => ({
-                                                        ...prev,
-                                                        [selectedSchedule.name]: [
-                                                            ...(prev[selectedSchedule.name] || []),
-                                                            ...timetableEntries
-                                                        ]
-                                                    }));
-                                                    setCourseNumber('');
-                                                } else {
-                                                    alert('Course not available in selected semester or invalid course code.');
-                                                }
-                                            }}
-                                            style={{ padding: '3px 6px', height: '32px', borderRadius: '0' }}
-                                        >
-                                            Add
-                                        </Button>
-                                    </CardContent>
-                                </Card>
-                            );
-                        })()}
-
-                        <Box sx={{ maxWidth: 345, mr: 1, ml: 2, mt: 2 }}>
-                            <Typography variant="h6" component="div" fontWeight="bold" color="black" fontSize="15px">
-                                Course Delivery Modes
-                            </Typography>
-                            <Typography variant="body2" sx={{ color: "black", fontSize: "13px" }}>
-                                Course delivery modalities can be viewed in SIO in a number of ways.
-                            </Typography>
-                            <Typography component="a" href="#" color="red" fontSize="13px" sx={{ display: 'block', textDecoration: 'underline' }}>
-                                Learn More
-                            </Typography>
-                            <Typography variant="h6" component="div" fontWeight="bold" color="black" fontSize="15px">
-                                Courses With Pre-Requisites
-                            </Typography>
-                            <Typography variant="body2" sx={{ color: "black", fontSize: "13px" }}>
-                                You may plan to take a course with a pre-requisite if you are currently taking the pre-requisite.
-                                If you do not successfully complete the pre-requisite (with the required minimum grade),
-                                you will be removed from the upcoming course by the teaching department after final grades are available.
-                            </Typography>
-                            <Typography variant="h6" component="div" fontWeight="bold" color="black" fontSize="15px">
-                                Planned Schedules
-                            </Typography>
-                            <Typography variant="body2" sx={{ color: "black", fontSize: "13px" }}>
-                                This is a planning tool ONLY and will not register you for courses. You must still meet course
-                                requirements when registering, and are subject to space availability.
-                            </Typography>
-                            <Typography variant="body2" sx={{ color: "black", fontSize: "13px" }}>
-                                You can create several planned schedules to explore multiple possibilities. This can be especially
-                                useful if you are on a waitlist for a course and want to have a backup plan.
-                            </Typography>
-                        </Box>
-                    </Box>
+                    <Button
+                      disabled={
+                        !isCurrentOrLatestSemester ||
+                        !selectedSchedule ||
+                        selectedSchedule.name === selectedSchedule.term
+                      }
+                      onClick={() => {
+                        if (
+                          selectedSchedule &&
+                          selectedSchedule.name !== selectedSchedule.term
+                        ) {
+                          const newSchedules = schedules.filter(
+                            (s) => s.name !== selectedSchedule.name
+                          );
+                          setSchedules(newSchedules);
+                          setSelectedSchedule(newSchedules[0] || null);
+                          setPlannedCourses((prev) => {
+                            const updated = { ...prev };
+                            delete updated[selectedSchedule.name];
+                            return updated;
+                          });
+                          setPlannedTimetable((prev) => {
+                            const updated = { ...prev };
+                            delete updated[selectedSchedule.name];
+                            return updated;
+                          });
+                        }
+                      }}
+                      style={{
+                        color:
+                          !isCurrentOrLatestSemester ||
+                          !selectedSchedule ||
+                          selectedSchedule.name === selectedSchedule.term
+                            ? "#fe3434ff"
+                            : "red",
+                        opacity:
+                          !isCurrentOrLatestSemester ||
+                          !selectedSchedule ||
+                          selectedSchedule.name === selectedSchedule.term
+                            ? 0.5
+                            : 1,
+                        textDecoration: "underline",
+                        border: "none",
+                        backgroundColor: "transparent",
+                      }}
+                    >
+                      Delete this planned schedule
+                    </Button>
+                  </Box>
                 </Box>
+
+                <hr style={{ border: "0.5px solid #1a237e" }} />
+
+                <TableContainer component={Paper}>
+                  <Table className="courses-table">
+                    <TableHead>
+                      <TableRow>
+                        <TableCell
+                          sx={{
+                            border: "1px solid #ccc",
+                            width: "16.67%",
+                            textAlign: "center",
+                            padding: "8px",
+                          }}
+                        >
+                          {" "}
+                        </TableCell>
+                        {uniqueDays.map((day) => (
+                          <TableCell
+                            key={day}
+                            sx={{
+                              border: "1px solid #ccc",
+                              width: "16.67%",
+                              textAlign: "center",
+                              padding: "8px",
+                            }}
+                          >
+                            {day}
+                          </TableCell>
+                        ))}
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {times.map((time) => (
+                        <TableRow key={time}>
+                          <TableCell
+                            sx={{
+                              border: "1px solid #ccc",
+                              textAlign: "center",
+                              padding: "8px",
+                            }}
+                          >
+                            {time}
+                          </TableCell>
+                          {uniqueDays.map((day) => {
+                            const entry = filteredTimetable.find(
+                              (e) => timesOverlap(e.time, time) && e.day === day
+                            );
+                            return (
+                              <TableCell
+                                key={day}
+                                sx={{
+                                  border: "1px solid #ccc",
+                                  textAlign: "center",
+                                  padding: "10px",
+                                }}
+                              >
+                                {entry ? (
+                                  <Box
+                                    sx={{
+                                      backgroundColor: subjectColors[entry.subjectId],
+                                      p: "10px",
+                                      borderRadius: 1,
+                                      color: "white",
+                                      textAlign: "center",
+                                      ...(entry.subjectId === selectedCourseId
+                                        ? { border: "2px dashed black" }
+                                        : {}),
+                                    }}
+                                  >
+                                    {entry.subject}
+                                    <br />({entry.subjectId})
+                                  </Box>
+                                ) : null}
+                              </TableCell>
+                            );
+                          })}
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+              </Box>
+            </div>
+          </Box>
+
+          {/* Right: Course Cards / Add Card */}
+          <Box flex={1} key={selectedSchedule?.term}>
+            {(() => {
+              const showAddCard =
+                isPlanningNew ||
+                (selectedSchedule &&
+                  selectedSchedule.name !== selectedSchedule.term);
+              return selectedSchedule && !showAddCard ? (
+                <Box
+                  sx={{
+                    maxWidth: 400,
+                    mr: 2,
+                    ml: 2,
+                    mb: 2,
+                    maxHeight: "400px",
+                    overflowY: "auto",
+                  }}
+                >
+                  {/* Compulsory Courses Section */}
+                  {compulsoryCourses.length > 0 && (
+                    <>
+                      <Typography
+                        variant="subtitle2"
+                        sx={{ color: "#1a237e", fontWeight: "bold", mb: 1, mt: 1 }}
+                      >
+                        Compulsory Courses
+                      </Typography>
+                      {compulsoryCourses.map((course) => {
+                        const timetable = baseTimetable.filter(
+                          (entry) => entry.subjectId === course.courseId
+                        );
+                        return (
+                          <div key={course.courseId} style={{ marginBottom: "8px" }}>
+                            <CourseCard
+                              course={course}
+                              color={
+                                selectedCourseId === course.courseId
+                                  ? subjectColors[course.courseId]
+                                  : lightenColor(subjectColors[course.courseId], 40)
+                              }
+                              selected={selectedCourseId === course.courseId}
+                              timetable={timetable}
+                              onAdd={null}
+                              isAdded={true}
+                              onSelect={() => setSelectedCourseId(course.courseId)}
+                              department={user.department}
+                            />
+                          </div>
+                        );
+                      })}
+                    </>
+                  )}
+
+                  {/* Non-Compulsory / Elective Courses Section */}
+                  {nonCompulsoryCourses.length > 0 && (
+                    <>
+                      <Typography
+                        variant="subtitle2"
+                        sx={{ color: "#1a237e", fontWeight: "bold", mb: 1, mt: 1 }}
+                      >
+                        Elective Courses
+                      </Typography>
+                      {nonCompulsoryCourses.map((course) => {
+                        const timetable = baseTimetable.filter(
+                          (entry) => entry.subjectId === course.courseId
+                        );
+                        const isAdded = plannedCourses[selectedSchedule.name]?.includes(
+                          course.courseId
+                        );
+
+                        // ✅ NEW: Prerequisites check for this course
+                        const prereqResult = checkPrerequisites(course);
+                        const prereqPassed = prereqResult.passed;
+
+                        return (
+                          <div key={course.courseId} style={{ marginBottom: "8px" }}>
+                            <CourseCard
+                              course={course}
+                              color={
+                                selectedCourseId === course.courseId
+                                  ? subjectColors[course.courseId]
+                                  : lightenColor(subjectColors[course.courseId], 40)
+                              }
+                              selected={selectedCourseId === course.courseId}
+                              timetable={timetable}
+                              // ✅ NEW: Agar prerequisites clear nahi to onAdd null dena
+                              // (null = locked in CourseCard)
+                              onAdd={
+                                isCurrentOrLatestSemester && prereqPassed
+                                  ? () => {
+                                      setPlannedCourses((prev) => ({
+                                        ...prev,
+                                        [selectedSchedule.name]: [
+                                          ...(prev[selectedSchedule.name] || []),
+                                          course.courseId,
+                                        ],
+                                      }));
+                                    }
+                                  : isCurrentOrLatestSemester && !prereqPassed
+                                  ? () => {
+                                      // ✅ Prerequisites fail — alert dikhao
+                                      showPrereqAlert(prereqResult.failedCourses);
+                                    }
+                                  : null
+                              }
+                              isAdded={isAdded}
+                              onSelect={() => setSelectedCourseId(course.courseId)}
+                              department={user.department}
+                            />
+                          </div>
+                        );
+                      })}
+                    </>
+                  )}
+                </Box>
+              ) : (
+                <Card sx={{ maxWidth: 400, mr: 2, ml: 2, mb: 2 }}>
+                  <CardContent sx={{ p: 0 }}>
+                    <Typography
+                      variant="h6"
+                      component="div"
+                      fontWeight="bold"
+                      backgroundColor="#dbd8d8"
+                      color="black"
+                      fontSize="15px"
+                      sx={{ m: 0, p: 1.5 }}
+                    >
+                      Add course to planned schedule
+                    </Typography>
+                    <Box sx={{ p: 1.5, fontSize: "13px" }}>
+                      <Button
+                        onClick={() => setIsSearchDialogOpen(true)}
+                        style={{
+                          color: "red",
+                          textDecoration: "underline",
+                          border: "none",
+                          padding: 0,
+                          backgroundColor: "transparent",
+                          fontSize: "13px",
+                        }}
+                      >
+                        Search for a course to add
+                      </Button>
+                      , or type the course number below and click 'Add'
+                    </Box>
+                    <TextField
+                      value={courseNumber}
+                      onChange={(e) => setCourseNumber(e.target.value)}
+                      sx={{
+                        width: "50%",
+                        "& .MuiInputBase-root": { height: "32px" },
+                        ml: 1,
+                      }}
+                    />
+                    <Button
+                      onClick={() => {
+                        const course = StudentsData.courses.find(
+                          (c) => c.courseId === courseNumber.trim()
+                        );
+                        if (course && course.semester === selectedSemester) {
+                          // ✅ NEW: Prerequisites check
+                          const prereqResult = checkPrerequisites(course);
+                          if (!prereqResult.passed) {
+                            showPrereqAlert(prereqResult.failedCourses);
+                            return;
+                          }
+
+                          setPlannedCourses((prev) => ({
+                            ...prev,
+                            [selectedSchedule.name]: [
+                              ...(prev[selectedSchedule.name] || []),
+                              course.courseId,
+                            ],
+                          }));
+                          const timetableEntries = baseTimetable.filter(
+                            (entry) => entry.subjectId === course.courseId
+                          );
+                          setPlannedTimetable((prev) => ({
+                            ...prev,
+                            [selectedSchedule.name]: [
+                              ...(prev[selectedSchedule.name] || []),
+                              ...timetableEntries,
+                            ],
+                          }));
+                          setCourseNumber("");
+                        } else {
+                          alert(
+                            "Course not available in selected semester or invalid course code."
+                          );
+                        }
+                      }}
+                      style={{ padding: "3px 6px", height: "32px", borderRadius: "0" }}
+                    >
+                      Add
+                    </Button>
+                  </CardContent>
+                </Card>
+              );
+            })()}
+
+            <Box sx={{ maxWidth: 345, mr: 1, ml: 2, mt: 2 }}>
+              <Typography
+                variant="h6"
+                component="div"
+                fontWeight="bold"
+                color="black"
+                fontSize="15px"
+              >
+                Course Delivery Modes
+              </Typography>
+              <Typography variant="body2" sx={{ color: "black", fontSize: "13px" }}>
+                Course delivery modalities can be viewed in SIO in a number of ways.
+              </Typography>
+              <Typography
+                component="a"
+                href="#"
+                color="red"
+                fontSize="13px"
+                sx={{ display: "block", textDecoration: "underline" }}
+              >
+                Learn More
+              </Typography>
+              <Typography
+                variant="h6"
+                component="div"
+                fontWeight="bold"
+                color="black"
+                fontSize="15px"
+              >
+                Courses With Pre-Requisites
+              </Typography>
+              <Typography variant="body2" sx={{ color: "black", fontSize: "13px" }}>
+                You may plan to take a course with a pre-requisite if you are currently
+                taking the pre-requisite. If you do not successfully complete the
+                pre-requisite (with the required minimum grade), you will be removed from
+                the upcoming course by the teaching department after final grades are
+                available.
+              </Typography>
+              <Typography
+                variant="h6"
+                component="div"
+                fontWeight="bold"
+                color="black"
+                fontSize="15px"
+              >
+                Planned Schedules
+              </Typography>
+              <Typography variant="body2" sx={{ color: "black", fontSize: "13px" }}>
+                This is a planning tool ONLY and will not register you for courses. You
+                must still meet course requirements when registering, and are subject to
+                space availability.
+              </Typography>
+              <Typography variant="body2" sx={{ color: "black", fontSize: "13px" }}>
+                You can create several planned schedules to explore multiple possibilities.
+                This can be especially useful if you are on a waitlist for a course and
+                want to have a backup plan.
+              </Typography>
+            </Box>
+          </Box>
+        </Box>
+      </Box>
+
+      {/* New Plan Schedule Modal */}
+      <Dialog open={isModalOpen} onClose={() => setIsModalOpen(false)}>
+        <DialogTitle>New plan schedule</DialogTitle>
+        <DialogContent sx={{ pb: 0 }}>
+          <Box sx={{ display: "flex", alignItems: "center" }}>
+            <Typography>Semester: {modalSemester}</Typography>
+          </Box>
+          <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
+            <Typography>Schedule name:</Typography>
+            <TextField
+              value={scheduleName}
+              onChange={(e) => setScheduleName(e.target.value)}
+              sx={{ ml: 2, height: 30 }}
+              size="small"
+            />
+          </Box>
+          <hr />
+        </DialogContent>
+        <DialogActions sx={{ mt: 0 }}>
+          <Button
+            onClick={() => {
+              if (scheduleName.trim()) {
+                const newSchedule = { name: scheduleName, term: modalSemester };
+                setSchedules((prev) => {
+                  const newSchedules = [...prev];
+                  const schedulesForTerm = newSchedules
+                    .map((s, i) => ({ s, i }))
+                    .filter(({ s }) => s.term === modalSemester);
+                  const lastIndex =
+                    schedulesForTerm.length > 0
+                      ? schedulesForTerm[schedulesForTerm.length - 1].i
+                      : -1;
+                  if (lastIndex === -1) {
+                    newSchedules.push(newSchedule);
+                  } else {
+                    newSchedules.splice(lastIndex + 1, 0, newSchedule);
+                  }
+                  return newSchedules;
+                });
+                setSelectedSchedule(newSchedule);
+                setIsPlanningNew(false);
+              }
+              setIsModalOpen(false);
+              setScheduleName("");
+            }}
+          >
+            Save
+          </Button>
+          <Button
+            onClick={() => {
+              setIsModalOpen(false);
+              setIsPlanningNew(false);
+            }}
+          >
+            Cancel
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Search for Course Dialog */}
+      <Dialog open={isSearchDialogOpen} onClose={() => setIsSearchDialogOpen(false)}>
+        <DialogTitle sx={{ fontWeight: 700 }}>
+          Search for courses in {selectedSchedule?.term}
+        </DialogTitle>
+        <DialogContent sx={{ pb: 0 }}>
+          <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
+            {/* Course Code */}
+            <Box>
+              <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>
+                Course Code# (%)
+              </Typography>
+              <Autocomplete
+                options={filteredCourses}
+                getOptionLabel={(option) => option.courseId || ""}
+                filterOptions={(options, { inputValue }) => {
+                  const input = inputValue.toLowerCase().trim();
+                  if (!input) return [];
+                  return options.filter((option) =>
+                    option.courseId.toLowerCase().includes(input)
+                  );
+                }}
+                renderOption={(props, option) => (
+                  <li {...props}>{option.courseId}</li>
+                )}
+                inputValue={courseCode}
+                onInputChange={(event, newInputValue) => setCourseCode(newInputValue)}
+                onChange={(event, newValue) => {
+                  if (newValue) {
+                    setCourseCode(newValue.courseId);
+                    setCourseName(newValue.name);
+                    setInstructorName(newValue.teacherName);
+                  } else {
+                    setCourseCode("");
+                  }
+                }}
+                renderInput={(params) => (
+                  <TextField {...params} sx={{ height: 30, width: 150 }} size="small" />
+                )}
+                freeSolo
+                ListboxProps={{ style: { maxHeight: 200 } }}
+              />
             </Box>
 
-            {/* New Plan Schedule Modal */}
-            <Dialog open={isModalOpen} onClose={() => setIsModalOpen(false)}>
-                <DialogTitle>New plan schedule</DialogTitle>
-                <DialogContent sx={{ pb: 0 }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center' }}>
-                        <Typography>Semester: {modalSemester}</Typography>
-                    </Box>
-                    <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-                        <Typography>Schedule name:</Typography>
-                        <TextField
-                            value={scheduleName}
-                            onChange={(e) => setScheduleName(e.target.value)}
-                            sx={{ ml: 2, height: 30 }}
-                            size="small"
-                        />
-                    </Box>
-                    <hr />
-                </DialogContent>
-                <DialogActions sx={{ mt: 0 }}>
-                    <Button
-                        onClick={() => {
-                            if (scheduleName.trim()) {
-                                const newSchedule = { name: scheduleName, term: modalSemester };
-                                setSchedules(prev => {
-                                    const newSchedules = [...prev];
-                                    const schedulesForTerm = newSchedules
-                                        .map((s, i) => ({ s, i }))
-                                        .filter(({ s }) => s.term === modalSemester);
-                                    const lastIndex = schedulesForTerm.length > 0
-                                        ? schedulesForTerm[schedulesForTerm.length - 1].i
-                                        : -1;
-                                    if (lastIndex === -1) {
-                                        newSchedules.push(newSchedule);
-                                    } else {
-                                        newSchedules.splice(lastIndex + 1, 0, newSchedule);
-                                    }
-                                    return newSchedules;
-                                });
-                                setSelectedSchedule(newSchedule);
-                                setIsPlanningNew(false);
-                            }
-                            setIsModalOpen(false);
-                            setScheduleName('');
-                        }}
-                    >
-                        Save
-                    </Button>
-                    <Button onClick={() => { setIsModalOpen(false); setIsPlanningNew(false); }}>
-                        Cancel
-                    </Button>
-                </DialogActions>
-            </Dialog>
+            {/* Course Name */}
+            <Box>
+              <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>
+                Course Name (%)
+              </Typography>
+              <Autocomplete
+                options={filteredCourses}
+                getOptionLabel={(option) => option.name || ""}
+                filterOptions={(options, { inputValue }) => {
+                  const input = inputValue.toLowerCase().trim();
+                  if (!input) return [];
+                  return options.filter((option) =>
+                    option.name.toLowerCase().includes(input)
+                  );
+                }}
+                renderOption={(props, option) => (
+                  <li {...props}>{option.name}</li>
+                )}
+                inputValue={courseName}
+                onInputChange={(event, newInputValue) => setCourseName(newInputValue)}
+                onChange={(event, newValue) => {
+                  if (newValue) {
+                    setCourseCode(newValue.courseId);
+                    setCourseName(newValue.name);
+                    setInstructorName(newValue.teacherName);
+                  } else {
+                    setCourseName("");
+                  }
+                }}
+                renderInput={(params) => (
+                  <TextField {...params} sx={{ height: 30, width: 150 }} size="small" />
+                )}
+                freeSolo
+                ListboxProps={{ style: { maxHeight: 200 } }}
+              />
+            </Box>
 
-            {/* Search for Course Dialog */}
-            <Dialog open={isSearchDialogOpen} onClose={() => setIsSearchDialogOpen(false)}>
-                <DialogTitle sx={{ fontWeight: 700 }}>
-                    Search for courses in {selectedSchedule?.term}
-                </DialogTitle>
-                <DialogContent sx={{ pb: 0 }}>
-                    <Box sx={{ display: 'flex', gap: 2, mb: 2 }}>
+            {/* Instructor Name */}
+            <Box>
+              <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>
+                Instructor Name (%)
+              </Typography>
+              <Autocomplete
+                options={filteredCourses}
+                getOptionLabel={(option) => option.teacherName || ""}
+                filterOptions={(options, { inputValue }) => {
+                  const input = inputValue.toLowerCase().trim();
+                  if (!input) return [];
+                  return options.filter((option) =>
+                    option.teacherName.toLowerCase().includes(input)
+                  );
+                }}
+                renderOption={(props, option) => (
+                  <li {...props}>{option.teacherName}</li>
+                )}
+                inputValue={instructorName}
+                onInputChange={(event, newInputValue) =>
+                  setInstructorName(newInputValue)
+                }
+                onChange={(event, newValue) => {
+                  if (newValue) {
+                    setCourseCode(newValue.courseId);
+                    setCourseName(newValue.name);
+                    setInstructorName(newValue.teacherName);
+                  } else {
+                    setInstructorName("");
+                  }
+                }}
+                renderInput={(params) => (
+                  <TextField {...params} sx={{ height: 30, width: 150 }} size="small" />
+                )}
+                freeSolo
+                ListboxProps={{ style: { maxHeight: 200 } }}
+              />
+            </Box>
+          </Box>
 
-                        {/* ───── Course Code ───── */}
-                        <Box>
-                            <Typography sx={{ fontSize: '0.875rem', fontWeight: 600 }}>Course Code# (%)</Typography>
-                            <Autocomplete
-                                options={filteredCourses}
-                                getOptionLabel={(option) => option.courseId || ''}
-                                filterOptions={(options, { inputValue }) => {
-                                    const input = inputValue.toLowerCase().trim();
-                                    if (!input) return [];   // ← خالی ہو تو کچھ نہ دکھائیں
-                                    return options.filter(option =>
-                                        option.courseId.toLowerCase().includes(input)
-                                    );
-                                }}
-                                renderOption={(props, option) => (
-                                    <li {...props}>{option.courseId}</li>
-                                )}
-                                inputValue={courseCode}
-                                onInputChange={(event, newInputValue) => setCourseCode(newInputValue)}
-                                onChange={(event, newValue) => {
-                                    if (newValue) {
-                                        setCourseCode(newValue.courseId);
-                                        setCourseName(newValue.name);
-                                        setInstructorName(newValue.teacherName);
-                                    } else {
-                                        setCourseCode('');
-                                    }
-                                }}
-                                renderInput={(params) => (
-                                    <TextField {...params} sx={{ height: 30, width: 150 }} size="small" />
-                                )}
-                                // openOnFocus ہٹا دیا ← اب focus پر dropdown نہیں کھلے گا
-                                freeSolo
-                                ListboxProps={{ style: { maxHeight: 200 } }}
-                            />
-                        </Box>
+          <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>Day</Typography>
+          <Box
+            sx={{
+              display: "flex",
+              border: "1px solid #ccc",
+              borderRadius: 1,
+              width: "fit-content",
+            }}
+          >
+            {["M", "T", "W", "Th", "Fri"].map((day) => (
+              <FormControlLabel
+                key={day}
+                control={
+                  <Checkbox
+                    checked={selectedDays.includes(day)}
+                    onChange={(e) => {
+                      if (e.target.checked) {
+                        setSelectedDays((prev) => [...prev, day]);
+                      } else {
+                        setSelectedDays((prev) => prev.filter((d) => d !== day));
+                      }
+                    }}
+                  />
+                }
+                label={day}
+              />
+            ))}
+          </Box>
 
-                        {/* ───── Course Name ───── */}
-                        <Box>
-                            <Typography sx={{ fontSize: '0.875rem', fontWeight: 600 }}>Course Name (%)</Typography>
-                            <Autocomplete
-                                options={filteredCourses}
-                                getOptionLabel={(option) => option.name || ''}
-                                filterOptions={(options, { inputValue }) => {
-                                    const input = inputValue.toLowerCase().trim();
-                                    if (!input) return [];   // ← خالی ہو تو کچھ نہ دکھائیں
-                                    return options.filter(option =>
-                                        option.name.toLowerCase().includes(input)
-                                    );
-                                }}
-                                renderOption={(props, option) => (
-                                    <li {...props}>{option.name}</li>
-                                )}
-                                inputValue={courseName}
-                                onInputChange={(event, newInputValue) => setCourseName(newInputValue)}
-                                onChange={(event, newValue) => {
-                                    if (newValue) {
-                                        setCourseCode(newValue.courseId);
-                                        setCourseName(newValue.name);
-                                        setInstructorName(newValue.teacherName);
-                                    } else {
-                                        setCourseName('');
-                                    }
-                                }}
-                                renderInput={(params) => (
-                                    <TextField {...params} sx={{ height: 30, width: 150 }} size="small" />
-                                )}
-                                // openOnFocus ہٹا دیا ← اب focus پر dropdown نہیں کھلے گا
-                                freeSolo
-                                ListboxProps={{ style: { maxHeight: 200 } }}
-                            />
-                        </Box>
+          <Box sx={{ mt: 2 }}>
+            <Typography sx={{ fontSize: "0.875rem", fontWeight: 700 }}>Time</Typography>
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: 1,
+                border: "1px solid #ccc",
+                borderRadius: 1,
+                width: "fit-content",
+                p: 0.5,
+              }}
+            >
+              <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>From:</Typography>
+              <TextField
+                type="number"
+                value={fromHour}
+                onChange={(e) => {
+                  if (e.target.value.length <= 2) setFromHour(e.target.value);
+                }}
+                sx={{
+                  width: 50,
+                  "& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button":
+                    { display: "none" },
+                }}
+                size="small"
+              />{" "}
+              :
+              <TextField
+                type="number"
+                value={fromMin}
+                onChange={(e) => {
+                  if (e.target.value.length <= 2) setFromMin(e.target.value);
+                }}
+                sx={{
+                  width: 50,
+                  "& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button":
+                    { display: "none" },
+                }}
+                size="small"
+              />
+              <FormControl size="small" sx={{ width: 40 }}>
+                <Select
+                  value={fromAmpm}
+                  sx={{ fontSize: 13 }}
+                  onChange={(e) => setFromAmpm(e.target.value)}
+                  IconComponent={() => null}
+                >
+                  <MenuItem value="AM" sx={{ fontSize: 13 }}>
+                    am
+                  </MenuItem>
+                  <MenuItem value="PM" sx={{ fontSize: 13 }}>
+                    pm
+                  </MenuItem>
+                </Select>
+              </FormControl>
+              <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>To</Typography>
+              <TextField
+                type="number"
+                value={toHour}
+                onChange={(e) => {
+                  if (e.target.value.length <= 2) setToHour(e.target.value);
+                }}
+                sx={{
+                  width: 50,
+                  "& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button":
+                    { display: "none" },
+                }}
+                size="small"
+              />{" "}
+              :
+              <TextField
+                type="number"
+                value={toMin}
+                onChange={(e) => {
+                  if (e.target.value.length <= 2) setToMin(e.target.value);
+                }}
+                sx={{
+                  width: 50,
+                  "& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button":
+                    { display: "none" },
+                }}
+                size="small"
+              />
+              <FormControl size="small" sx={{ width: 40 }}>
+                <Select
+                  value={toAmpm}
+                  sx={{ fontSize: 13 }}
+                  onChange={(e) => setToAmpm(e.target.value)}
+                  IconComponent={() => null}
+                >
+                  <MenuItem value="AM" sx={{ fontSize: 13 }}>
+                    am
+                  </MenuItem>
+                  <MenuItem value="PM" sx={{ fontSize: 13 }}>
+                    pm
+                  </MenuItem>
+                </Select>
+              </FormControl>
+            </Box>
+          </Box>
+        </DialogContent>
 
-                        {/* ───── Instructor Name ───── */}
-                        <Box>
-                            <Typography sx={{ fontSize: '0.875rem', fontWeight: 600 }}>Instructor Name (%)</Typography>
-                            <Autocomplete
-                                options={filteredCourses}
-                                getOptionLabel={(option) => option.teacherName || ''}
-                                filterOptions={(options, { inputValue }) => {
-                                    const input = inputValue.toLowerCase().trim();
-                                    if (!input) return [];   // ← خالی ہو تو کچھ نہ دکھائیں
-                                    return options.filter(option =>
-                                        option.teacherName.toLowerCase().includes(input)
-                                    );
-                                }}
-                                renderOption={(props, option) => (
-                                    <li {...props}>{option.teacherName}</li>
-                                )}
-                                inputValue={instructorName}
-                                onInputChange={(event, newInputValue) => setInstructorName(newInputValue)}
-                                onChange={(event, newValue) => {
-                                    if (newValue) {
-                                        setCourseCode(newValue.courseId);
-                                        setCourseName(newValue.name);
-                                        setInstructorName(newValue.teacherName);
-                                    } else {
-                                        setInstructorName('');
-                                    }
-                                }}
-                                renderInput={(params) => (
-                                    <TextField {...params} sx={{ height: 30, width: 150 }} size="small" />
-                                )}
-                                // openOnFocus ہٹا دیا ← اب focus پر dropdown نہیں کھلے گا
-                                freeSolo
-                                ListboxProps={{ style: { maxHeight: 200 } }}
-                            />
-                        </Box>
-                    </Box>
+        <DialogActions>
+          <Button
+            onClick={() => {
+              let course = allCourses.find((c) => c.courseId === courseCode.trim());
+              if (!course && courseCode.trim() && courseName.trim() && instructorName.trim()) {
+                course = {
+                  courseId: courseCode.trim(),
+                  name: courseName.trim(),
+                  teacherName: instructorName.trim(),
+                  semester: currentSemesterNumber,
+                  creditHours: 3,
+                  teacherId: "T00",
+                  prerequisites: [],
+                };
+                setAdditionalCourses((prev) => [...prev, course]);
+              }
+              if (course) {
+                // ✅ NEW: Prerequisites check for search dialog add
+                const prereqResult = checkPrerequisites(course);
+                if (!prereqResult.passed) {
+                  showPrereqAlert(prereqResult.failedCourses);
+                  setIsSearchDialogOpen(false);
+                  return;
+                }
 
-                    <Typography sx={{ fontSize: '0.875rem', fontWeight: 600 }}>Day</Typography>
-                    <Box sx={{ display: 'flex', border: '1px solid #ccc', borderRadius: 1, width: 'fit-content' }}>
-                        {['M', 'T', 'W', 'Th', 'Fri'].map(day => (
-                            <FormControlLabel
-                                key={day}
-                                control={
-                                    <Checkbox
-                                        checked={selectedDays.includes(day)}
-                                        onChange={(e) => {
-                                            if (e.target.checked) {
-                                                setSelectedDays(prev => [...prev, day]);
-                                            } else {
-                                                setSelectedDays(prev => prev.filter(d => d !== day));
-                                            }
-                                        }}
-                                    />
-                                }
-                                label={day}
-                            />
-                        ))}
-                    </Box>
+                const startTime = formatTime(fromHour, fromMin, fromAmpm);
+                const endTime = formatTime(toHour, toMin, toAmpm);
+                const timeString = `${startTime}-${endTime}`;
 
-                    <Box sx={{ mt: 2 }}>
-                        <Typography sx={{ fontSize: '0.875rem', fontWeight: 700 }}>Time</Typography>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, border: '1px solid #ccc', borderRadius: 1, width: 'fit-content', p: 0.5 }}>
-                            <Typography sx={{ fontSize: '0.875rem', fontWeight: 600 }}>From:</Typography>
-                            <TextField
-                                type="number"
-                                value={fromHour}
-                                onChange={(e) => { if (e.target.value.length <= 2) setFromHour(e.target.value); }}
-                                sx={{ width: 50, "& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button": { display: "none" } }}
-                                size="small"
-                            /> :
-                            <TextField
-                                type="number"
-                                value={fromMin}
-                                onChange={(e) => { if (e.target.value.length <= 2) setFromMin(e.target.value); }}
-                                sx={{ width: 50, "& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button": { display: "none" } }}
-                                size="small"
-                            />
-                            <FormControl size="small" sx={{ width: 40 }}>
-                                <Select value={fromAmpm} sx={{ fontSize: 13 }} onChange={(e) => setFromAmpm(e.target.value)} IconComponent={() => null}>
-                                    <MenuItem value="AM" sx={{ fontSize: 13 }}>am</MenuItem>
-                                    <MenuItem value="PM" sx={{ fontSize: 13 }}>pm</MenuItem>
-                                </Select>
-                            </FormControl>
-                            <Typography sx={{ fontSize: '0.875rem', fontWeight: 600 }}>To</Typography>
-                            <TextField
-                                type="number"
-                                value={toHour}
-                                onChange={(e) => { if (e.target.value.length <= 2) setToHour(e.target.value); }}
-                                sx={{ width: 50, "& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button": { display: "none" } }}
-                                size="small"
-                            /> :
-                            <TextField
-                                type="number"
-                                value={toMin}
-                                onChange={(e) => { if (e.target.value.length <= 2) setToMin(e.target.value); }}
-                                sx={{ width: 50, "& input::-webkit-outer-spin-button, & input::-webkit-inner-spin-button": { display: "none" } }}
-                                size="small"
-                            />
-                            <FormControl size="small" sx={{ width: 40 }}>
-                                <Select value={toAmpm} sx={{ fontSize: 13 }} onChange={(e) => setToAmpm(e.target.value)} IconComponent={() => null}>
-                                    <MenuItem value="AM" sx={{ fontSize: 13 }}>am</MenuItem>
-                                    <MenuItem value="PM" sx={{ fontSize: 13 }}>pm</MenuItem>
-                                </Select>
-                            </FormControl>
-                        </Box>
-                    </Box>
-                </DialogContent>
+                setPlannedCourses((prev) => ({
+                  ...prev,
+                  [selectedSchedule.name]: [
+                    ...(prev[selectedSchedule.name] || []),
+                    course.courseId,
+                  ],
+                }));
 
-                <DialogActions>
-                    <Button
-                        onClick={() => {
-                            let course = allCourses.find(c => c.courseId === courseCode.trim());
-                            if (!course && courseCode.trim() && courseName.trim() && instructorName.trim()) {
-                                course = {
-                                    courseId: courseCode.trim(),
-                                    name: courseName.trim(),
-                                    teacherName: instructorName.trim(),
-                                    semester: currentSemesterNumber,
-                                    creditHours: 3,
-                                    teacherId: 'T00'
-                                };
-                                setAdditionalCourses(prev => [...prev, course]);
-                            }
-                            if (course) {
-                                const startTime = formatTime(fromHour, fromMin, fromAmpm);
-                                const endTime = formatTime(toHour, toMin, toAmpm);
-                                const timeString = `${startTime}-${endTime}`;
+                const newEntries = selectedDays.map((day) => ({
+                  subjectId: course.courseId,
+                  subject: course.name,
+                  teacher: course.teacherName,
+                  day: dayMap[day],
+                  time: timeString,
+                }));
 
-                                setPlannedCourses(prev => ({
-                                    ...prev,
-                                    [selectedSchedule.name]: [
-                                        ...(prev[selectedSchedule.name] || []),
-                                        course.courseId
-                                    ]
-                                }));
+                setPlannedTimetable((prev) => ({
+                  ...prev,
+                  [selectedSchedule.name]: [
+                    ...(prev[selectedSchedule.name] || []),
+                    ...newEntries,
+                  ],
+                }));
 
-                                const newEntries = selectedDays.map(day => ({
-                                    subjectId: course.courseId,
-                                    subject: course.name,
-                                    teacher: course.teacherName,
-                                    day: dayMap[day],
-                                    time: timeString
-                                }));
+                resetSearchFields();
+              } else {
+                alert(
+                  "Please provide course code, name, and instructor name to add a new course."
+                );
+              }
+              setIsSearchDialogOpen(false);
+            }}
+          >
+            Add Course
+          </Button>
+          <Button onClick={() => setIsSearchDialogOpen(false)}>Cancel</Button>
+        </DialogActions>
 
-                                setPlannedTimetable(prev => ({
-                                    ...prev,
-                                    [selectedSchedule.name]: [
-                                        ...(prev[selectedSchedule.name] || []),
-                                        ...newEntries
-                                    ]
-                                }));
+        <hr style={{ border: "0.5px solid #1a237e", margin: "3px 0" }} />
+        <Typography sx={{ fontSize: "14px", color: "#555", m: 2 }}>
+          <b>NOTE:</b> % character can be used for wildcard searching on fields labeled
+          with (%).
+        </Typography>
+        <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap", p: 1, mb: 2 }}>
+          {links.map((text, index) => (
+            <Link
+              key={index}
+              href="#"
+              underline="hover"
+              sx={{
+                color: "red",
+                fontSize: "14px",
+                cursor: "pointer",
+                "&:hover": { textDecoration: "underline" },
+              }}
+              onClick={(e) => {
+                e.preventDefault();
+                setSearchType(text === "Search by Course" ? "course" : "instructor");
+                setIsSimpleSearchDialogOpen(true);
+              }}
+            >
+              {text} »
+            </Link>
+          ))}
+        </Box>
+      </Dialog>
 
-                                resetSearchFields();
-                            } else {
-                                alert('Please provide course code, name, and instructor name to add a new course.');
-                            }
-                            setIsSearchDialogOpen(false);
-                        }}
-                    >
-                        Add Course
-                    </Button>
-                    <Button onClick={() => setIsSearchDialogOpen(false)}>Cancel</Button>
-                </DialogActions>
-
-                <hr style={{ border: '0.5px solid #1a237e', margin: '3px 0' }} />
-                <Typography sx={{ fontSize: "14px", color: "#555", m: 2 }}>
-                    <b>NOTE:</b> % character can be used for wildcard searching on fields labeled with (%).
-                </Typography>
-                <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap", p: 1, mb: 2 }}>
-                    {links.map((text, index) => (
-                        <Link
-                            key={index}
-                            href="#"
-                            underline="hover"
-                            sx={{ color: "red", fontSize: "14px", cursor: "pointer", "&:hover": { textDecoration: "underline" } }}
-                            onClick={(e) => {
-                                e.preventDefault();
-                                setSearchType(text === "Search by Course" ? 'course' : 'instructor');
-                                setIsSimpleSearchDialogOpen(true);
-                            }}
-                        >
-                            {text} »
-                        </Link>
-                    ))}
-                </Box>
-            </Dialog>
-
-            {/* Simple Search Dialog */}
-            <Dialog open={isSimpleSearchDialogOpen} onClose={() => setIsSimpleSearchDialogOpen(false)}>
-                <DialogTitle sx={{ fontWeight: 700 }}>
-                    Search by {searchType === 'course' ? 'Course' : 'Instructor'} in {selectedSchedule?.term}
-                </DialogTitle>
-                <DialogContent sx={{ pb: 0 }}>
-                    <Autocomplete
-                        options={searchType === 'course' ? filteredCourses : [...new Set(filteredCourses.map(c => c.teacherName))].map(name => ({ teacherName: name }))}
-                        getOptionLabel={(option) => searchType === 'course' ? (option.name || '') : (option.teacherName || '')}
-                        filterOptions={(options, { inputValue }) => {
-                            const input = inputValue.toLowerCase().trim();
-                            if (!input) return [];   // ← خالی ہو تو کچھ نہ دکھائیں
-                            if (searchType === 'course') {
-                                return options.filter(option =>
-                                    option.name.toLowerCase().includes(input)
-                                );
-                            } else {
-                                return options.filter(option =>
-                                    option.teacherName.toLowerCase().includes(input)
-                                );
-                            }
-                        }}
-                        inputValue={searchTerm}
-                        onInputChange={(event, newInputValue) => setSearchTerm(newInputValue)}
-                        onChange={(event, newValue) => {
-                            setSearchTerm(newValue ? (searchType === 'course' ? newValue.name : newValue.teacherName) : '');
-                        }}
-                        renderInput={(params) => (
-                            <TextField {...params} label={searchType === 'course' ? 'Course Name' : 'Instructor Name'} fullWidth sx={{ mt: 2 }} />
-                        )}
-                        // openOnFocus ہٹا دیا ← اب focus پر dropdown نہیں کھلے گا
-                        freeSolo
-                        ListboxProps={{ style: { maxHeight: 200 } }}
-                    />
-                </DialogContent>
-                <DialogActions>
-                    <Button
-                        onClick={() => {
-                            if (searchTerm.trim()) {
-                                const course = filteredCourses.find(
-                                    c => (searchType === 'course' ? c.name : c.teacherName).toLowerCase() === searchTerm.toLowerCase().trim()
-                                );
-                                if (course) {
-                                    setCourseCode(course.courseId);
-                                    setCourseName(course.name);
-                                    setInstructorName(course.teacherName);
-                                    setSelectedDays([]);
-                                    setFromHour('');
-                                    setFromMin('');
-                                    setFromAmpm('AM');
-                                    setToHour('');
-                                    setToMin('');
-                                    setToAmpm('AM');
-                                    setSearchTerm('');
-                                    setIsSimpleSearchDialogOpen(false);
-                                } else {
-                                    alert(`${searchType === 'course' ? 'Course' : 'Instructor'} not found.`);
-                                }
-                            } else {
-                                alert(`Please enter a ${searchType === 'course' ? 'course name' : 'instructor name'}.`);
-                            }
-                        }}
-                    >
-                        Add
-                    </Button>
-                    <Button onClick={() => { setIsSimpleSearchDialogOpen(false); setSearchTerm(''); }}>
-                        Cancel
-                    </Button>
-                </DialogActions>
-            </Dialog>
-        </>
-    );
+      {/* Simple Search Dialog */}
+      <Dialog
+        open={isSimpleSearchDialogOpen}
+        onClose={() => setIsSimpleSearchDialogOpen(false)}
+      >
+        <DialogTitle sx={{ fontWeight: 700 }}>
+          Search by {searchType === "course" ? "Course" : "Instructor"} in{" "}
+          {selectedSchedule?.term}
+        </DialogTitle>
+        <DialogContent sx={{ pb: 0 }}>
+          <Autocomplete
+            options={
+              searchType === "course"
+                ? filteredCourses
+                : [
+                    ...new Set(filteredCourses.map((c) => c.teacherName)),
+                  ].map((name) => ({ teacherName: name }))
+            }
+            getOptionLabel={(option) =>
+              searchType === "course" ? option.name || "" : option.teacherName || ""
+            }
+            filterOptions={(options, { inputValue }) => {
+              const input = inputValue.toLowerCase().trim();
+              if (!input) return [];
+              if (searchType === "course") {
+                return options.filter((option) =>
+                  option.name.toLowerCase().includes(input)
+                );
+              } else {
+                return options.filter((option) =>
+                  option.teacherName.toLowerCase().includes(input)
+                );
+              }
+            }}
+            inputValue={searchTerm}
+            onInputChange={(event, newInputValue) => setSearchTerm(newInputValue)}
+            onChange={(event, newValue) => {
+              setSearchTerm(
+                newValue
+                  ? searchType === "course"
+                    ? newValue.name
+                    : newValue.teacherName
+                  : ""
+              );
+            }}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label={
+                  searchType === "course" ? "Course Name" : "Instructor Name"
+                }
+                fullWidth
+                sx={{ mt: 2 }}
+              />
+            )}
+            freeSolo
+            ListboxProps={{ style: { maxHeight: 200 } }}
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button
+            onClick={() => {
+              if (searchTerm.trim()) {
+                const course = filteredCourses.find(
+                  (c) =>
+                    (searchType === "course"
+                      ? c.name
+                      : c.teacherName
+                    ).toLowerCase() === searchTerm.toLowerCase().trim()
+                );
+                if (course) {
+                  setCourseCode(course.courseId);
+                  setCourseName(course.name);
+                  setInstructorName(course.teacherName);
+                  setSelectedDays([]);
+                  setFromHour("");
+                  setFromMin("");
+                  setFromAmpm("AM");
+                  setToHour("");
+                  setToMin("");
+                  setToAmpm("AM");
+                  setSearchTerm("");
+                  setIsSimpleSearchDialogOpen(false);
+                } else {
+                  alert(
+                    `${
+                      searchType === "course" ? "Course" : "Instructor"
+                    } not found.`
+                  );
+                }
+              } else {
+                alert(
+                  `Please enter a ${
+                    searchType === "course" ? "course name" : "instructor name"
+                  }.`
+                );
+              }
+            }}
+          >
+            Add
+          </Button>
+          <Button
+            onClick={() => {
+              setIsSimpleSearchDialogOpen(false);
+              setSearchTerm("");
+            }}
+          >
+            Cancel
+          </Button>
+        </DialogActions>
+      </Dialog>
+    </>
+  );
 }
 
 export default TimeTable;
