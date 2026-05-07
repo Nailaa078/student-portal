@@ -8,7 +8,6 @@ import logo from "../assets/universityLogo.jpg";
 import { useTheme } from "../contexts/ThemeContext";
 import Button from "./Button";
 
-
 function Header({ onLogout }) {
   const { darkMode, toggleMode } = useTheme();
 

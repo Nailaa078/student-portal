@@ -20,7 +20,7 @@ body.dark {
 /* ===== SIDEBAR ===== */
 .sidebar {
   width: 90px;
-  background: linear-gradient(200deg, #1a1a3e, #2a5298);
+  background: #1a1a3e;
   color: white;
   min-height: 100vh;
   display: flex;
@@ -121,6 +121,7 @@ body.dark .student-name {
   padding: 5px 0;
   cursor: pointer;
   font-size: 10px;
+  margin-bottom: 10px;
   text-align: center;
   transition: 0.3s;
 }

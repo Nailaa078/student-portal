@@ -48,7 +48,7 @@ const menuItems = [
               className="profile-image"
             />
           ) : (
-            <User size={30}/>
+            <User size={28}/>
           )}
         </div>
         <div className="student-info">
