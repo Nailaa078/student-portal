@@ -918,7 +918,7 @@
         {"subject":"Islamic Studies","marks":68,"creditHours":2}
       ],"gpa":3.18},
       {"semester":2,"subjects":[
-        {"subject":"Object Oriented Programming","marks":90,"creditHours":3},
+        {"subject":"Object Oriented Programming","marks":49,"creditHours":3},
         {"subject":"Computer Organization","marks":88,"creditHours":3},
         {"subject":"Computer Networks","marks":87,"creditHours":3},
         {"subject":"Expository Writing","marks":89,"creditHours":2},
