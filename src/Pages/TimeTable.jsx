@@ -992,7 +992,7 @@ function TimeTable({ user }) {
 
         <DialogContent sx={{ pb: 0 }}>
           {/* ── Three plain text fields (no autocomplete) ── */}
-          <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
+          <Box sx={{ display: "flex", gap: 2 }}>
             {/* Course Code */}
             <Box>
               <Typography sx={{ fontSize: "0.875rem", fontWeight: 600, mb: 0.5 }}>
@@ -1032,7 +1032,11 @@ function TimeTable({ user }) {
               />
             </Box>
           </Box>
-
+           <DialogActions>
+          <Button >
+            Search
+          </Button>
+          </DialogActions>
           {/* Day checkboxes */}
           <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>Day</Typography>
           <Box

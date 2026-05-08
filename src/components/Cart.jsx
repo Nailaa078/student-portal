@@ -179,7 +179,7 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
                 }}
               >
                 <Typography variant="caption" sx={{ color: "#ffeeee" }}>
-                  🔒 Prerequisites پہلے complete کریں (50+ marks درکار ہیں)
+                  Prerequisites not cleared
                 </Typography>
               </Box>
             )}
