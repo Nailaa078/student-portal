@@ -45,7 +45,7 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
   const [open, setOpen] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
 
-  // ✅ NEW: Check if course is locked (prerequisites not met) — onAdd null means locked
+  // Check if course is locked (prerequisites not met) — onAdd null means locked
   const isLocked = !isAdded && onAdd === null && !course.compulsory;
 
   const cardSx = {
@@ -75,7 +75,7 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
         onClick={() => {
-          if (isLocked) return; // ✅ locked ho tu kuch na karo
+          if (isLocked) return;
           if (!isAdded && onAdd) onAdd();
           onSelect();
         }}
@@ -98,7 +98,7 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
                 }}
               />
             )}
-            {/* ✅ NEW: Lock icon agar prerequisites clear nahi */}
+            {/* Lock icon agar prerequisites clear nahi */}
             {isLocked && (
               <Tooltip title="Prerequisites is not cleared (50+ marks required)" arrow>
                 <LockIcon sx={{ color: "#ffcc00", fontSize: 18, ml: "auto" }} />
@@ -167,7 +167,7 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
               </Typography>
             </Collapse>
 
-            {/* ✅ NEW: Prerequisites locked message */}
+            {/* Prerequisites locked message */}
             {isLocked && (
               <Box
                 sx={{

@@ -34,8 +34,7 @@ import {
   Card,
   CardContent,
   Link,
-  Autocomplete,
-  // ✅ NEW: Alert dialog ke liye
+  Chip,
   Snackbar,
   Alert,
 } from "@mui/material";
@@ -112,31 +111,29 @@ function TimeTable({ user }) {
   const [additionalCourses, setAdditionalCourses] = useState([]);
   const [additionalTimetable, setAdditionalTimetable] = useState([]);
 
-  // ✅ NEW: Snackbar / alert state for prerequisite errors
+  // ✅ NEW: Search results state for results dialog
+  const [searchResults, setSearchResults] = useState([]);
+  const [isResultsDialogOpen, setIsResultsDialogOpen] = useState(false);
+
+  // ✅ Snackbar / alert state for prerequisite errors
   const [prereqAlert, setPrereqAlert] = useState({ open: false, message: "" });
 
   // ─────────────────────────────────────────────────────────────
-  // ✅ NEW: Prerequisites check karne ka function
-  // Course ki prerequisites list check karta hai student ke marks se
-  // Return: { passed: true } ya { passed: false, failedCourses: [...] }
+  // Prerequisites check karne ka function
   // ─────────────────────────────────────────────────────────────
   const checkPrerequisites = (course) => {
-    // Agar koi prerequisite nahi to seedha allow karo
     if (!course.prerequisites || course.prerequisites.length === 0) {
       return { passed: true };
     }
 
-    // Current student ka result dhundho (studentId ya name se)
     const studentResult = StudentsData.results.find(
       (r) => r.studentId === user?.studentId || r.name === user?.name
     );
 
-    // Agar student ka data nahi mila to allow karo (graceful fallback)
     if (!studentResult) {
       return { passed: true };
     }
 
-    // Student ke sare completed subjects ek flat list mein
     const allCompletedSubjects = studentResult.semesters.flatMap(
       (sem) => sem.subjects || []
     );
@@ -144,16 +141,13 @@ function TimeTable({ user }) {
     const failedCourses = [];
 
     for (const prereqId of course.prerequisites) {
-      // Prerequisite course ka naam dhundho courses list se
       const prereqCourse = StudentsData.courses.find((c) => c.courseId === prereqId);
-      if (!prereqCourse) continue; // Course nahi mila to skip
+      if (!prereqCourse) continue;
 
-      // Student ke results mein woh subject dhundho
       const subjectResult = allCompletedSubjects.find(
         (s) => s.subject === prereqCourse.name
       );
 
-      // ✅ MAIN CHECK: marks exist karein, '-' na hon, aur 50 se zyada hon
       if (
         !subjectResult ||
         subjectResult.marks === "-" ||
@@ -177,7 +171,7 @@ function TimeTable({ user }) {
     return { passed: true };
   };
 
-  // ✅ NEW: Alert dikhane ka helper
+  // ✅ Alert dikhane ka helper
   const showPrereqAlert = (failedCourses) => {
     const courseList = failedCourses
       .map(
@@ -218,7 +212,6 @@ function TimeTable({ user }) {
 
   const baseTimetable = [...StudentsData.timetable, ...additionalTimetable];
 
-  // For latest/current semester, include compulsory courses' timetable entries
   const compulsoryCourseIds = compulsoryCourses.map((c) => c.courseId);
   const compulsoryTimetableEntries = baseTimetable.filter((entry) =>
     compulsoryCourseIds.includes(entry.subjectId)
@@ -240,8 +233,6 @@ function TimeTable({ user }) {
     user.semesterCredits?.find((sc) => sc.term === selectedSchedule?.term)
       ?.attainedCredits || 0;
 
-  // Use a ref to track if we've already initialized for this schedule
-  // This prevents infinite loops caused by derived values in dependencies
   const initializedSchedulesRef = useRef(new Set());
 
   useEffect(() => {
@@ -249,7 +240,6 @@ function TimeTable({ user }) {
 
     const scheduleKey = selectedSchedule.name;
 
-    // Only initialize if we haven't already for this schedule
     if (initializedSchedulesRef.current.has(scheduleKey)) {
       return;
     }
@@ -354,8 +344,52 @@ function TimeTable({ user }) {
   };
 
   // ─────────────────────────────────────────────────────────────
-  // ✅ NEW: onAdd handler factory — prerequisites check ke saath
+  // ✅ addCourseFromSearch — search results dialog se course add karne ka function
+  // Prerequisites check + timetable update + both dialogs close
   // ─────────────────────────────────────────────────────────────
+  const addCourseFromSearch = (course) => {
+    const prereqResult = checkPrerequisites(course);
+    if (!prereqResult.passed) {
+      showPrereqAlert(prereqResult.failedCourses);
+      setIsSearchDialogOpen(false);
+      setIsResultsDialogOpen(false);
+      return;
+    }
+
+    const startTime = formatTime(fromHour, fromMin, fromAmpm);
+    const endTime = formatTime(toHour, toMin, toAmpm);
+    const timeString = `${startTime}-${endTime}`;
+
+    setPlannedCourses((prev) => ({
+      ...prev,
+      [selectedSchedule.name]: [
+        ...(prev[selectedSchedule.name] || []),
+        course.courseId,
+      ],
+    }));
+
+    const newEntries = selectedDays.map((day) => ({
+      subjectId: course.courseId,
+      subject: course.name,
+      teacher: course.teacherName,
+      day: dayMap[day],
+      time: timeString,
+    }));
+
+    setPlannedTimetable((prev) => ({
+      ...prev,
+      [selectedSchedule.name]: [
+        ...(prev[selectedSchedule.name] || []),
+        ...newEntries,
+      ],
+    }));
+
+    resetSearchFields();
+    setIsSearchDialogOpen(false);
+    setIsResultsDialogOpen(false);
+  };
+
+  // ✅ onAdd handler factory — prerequisites check ke saath
   const makeOnAdd = (course) => {
     if (!isCurrentOrLatestSemester) return null;
 
@@ -363,12 +397,10 @@ function TimeTable({ user }) {
       const result = checkPrerequisites(course);
 
       if (!result.passed) {
-        // ✅ Prerequisites clear nahi — alert dikhao, course mat add karo
         showPrereqAlert(result.failedCourses);
         return;
       }
 
-      // ✅ Prerequisites clear hain — course add karo
       setPlannedCourses((prev) => ({
         ...prev,
         [selectedSchedule.name]: [
@@ -379,16 +411,9 @@ function TimeTable({ user }) {
     };
   };
 
-  // ✅ NEW: isOnAddValid — kya course add ho sakta hai (lock icon ke liye)
-  const canAddCourse = (course) => {
-    if (course.compulsory) return true;
-    const result = checkPrerequisites(course);
-    return result.passed;
-  };
-
   return (
     <>
-      {/* ✅ NEW: Prerequisite Alert Snackbar */}
+      {/* Prerequisite Alert Snackbar */}
       <Snackbar
         open={prereqAlert.open}
         autoHideDuration={6000}
@@ -401,7 +426,7 @@ function TimeTable({ user }) {
           variant="filled"
           sx={{
             width: "100%",
-            whiteSpace: "pre-line", // \n newline support
+            whiteSpace: "pre-line",
             fontFamily: "inherit",
           }}
         >
@@ -709,7 +734,6 @@ function TimeTable({ user }) {
                           course.courseId
                         );
 
-                        // ✅ NEW: Prerequisites check for this course
                         const prereqResult = checkPrerequisites(course);
                         const prereqPassed = prereqResult.passed;
 
@@ -724,8 +748,6 @@ function TimeTable({ user }) {
                               }
                               selected={selectedCourseId === course.courseId}
                               timetable={timetable}
-                              // ✅ NEW: Agar prerequisites clear nahi to onAdd null dena
-                              // (null = locked in CourseCard)
                               onAdd={
                                 isCurrentOrLatestSemester && prereqPassed
                                   ? () => {
@@ -739,7 +761,6 @@ function TimeTable({ user }) {
                                     }
                                   : isCurrentOrLatestSemester && !prereqPassed
                                   ? () => {
-                                      // ✅ Prerequisites fail — alert dikhao
                                       showPrereqAlert(prereqResult.failedCourses);
                                     }
                                   : null
@@ -799,7 +820,6 @@ function TimeTable({ user }) {
                           (c) => c.courseId === courseNumber.trim()
                         );
                         if (course && course.semester === selectedSemester) {
-                          // ✅ NEW: Prerequisites check
                           const prereqResult = checkPrerequisites(course);
                           if (!prereqResult.passed) {
                             showPrereqAlert(prereqResult.failedCourses);
@@ -901,7 +921,7 @@ function TimeTable({ user }) {
         </Box>
       </Box>
 
-      {/* New Plan Schedule Modal */}
+      {/* ── New Plan Schedule Modal ── */}
       <Dialog open={isModalOpen} onClose={() => setIsModalOpen(false)}>
         <DialogTitle>New plan schedule</DialogTitle>
         <DialogContent sx={{ pb: 0 }}>
@@ -960,127 +980,60 @@ function TimeTable({ user }) {
         </DialogActions>
       </Dialog>
 
-      {/* Search for Course Dialog */}
-      <Dialog open={isSearchDialogOpen} onClose={() => setIsSearchDialogOpen(false)}>
+      {/* ── Search for Course Dialog ── */}
+      <Dialog
+        open={isSearchDialogOpen}
+        onClose={() => setIsSearchDialogOpen(false)}
+        maxWidth="md"
+      >
         <DialogTitle sx={{ fontWeight: 700 }}>
           Search for courses in {selectedSchedule?.term}
         </DialogTitle>
+
         <DialogContent sx={{ pb: 0 }}>
+          {/* ── Three plain text fields (no autocomplete) ── */}
           <Box sx={{ display: "flex", gap: 2, mb: 2 }}>
             {/* Course Code */}
             <Box>
-              <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>
+              <Typography sx={{ fontSize: "0.875rem", fontWeight: 600, mb: 0.5 }}>
                 Course Code# (%)
               </Typography>
-              <Autocomplete
-                options={filteredCourses}
-                getOptionLabel={(option) => option.courseId || ""}
-                filterOptions={(options, { inputValue }) => {
-                  const input = inputValue.toLowerCase().trim();
-                  if (!input) return [];
-                  return options.filter((option) =>
-                    option.courseId.toLowerCase().includes(input)
-                  );
-                }}
-                renderOption={(props, option) => (
-                  <li {...props}>{option.courseId}</li>
-                )}
-                inputValue={courseCode}
-                onInputChange={(event, newInputValue) => setCourseCode(newInputValue)}
-                onChange={(event, newValue) => {
-                  if (newValue) {
-                    setCourseCode(newValue.courseId);
-                    setCourseName(newValue.name);
-                    setInstructorName(newValue.teacherName);
-                  } else {
-                    setCourseCode("");
-                  }
-                }}
-                renderInput={(params) => (
-                  <TextField {...params} sx={{ height: 30, width: 150 }} size="small" />
-                )}
-                freeSolo
-                ListboxProps={{ style: { maxHeight: 200 } }}
+              <TextField
+                value={courseCode}
+                onChange={(e) => setCourseCode(e.target.value)}
+                size="small"
+                sx={{ width: 150 }}
               />
             </Box>
 
             {/* Course Name */}
             <Box>
-              <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>
+              <Typography sx={{ fontSize: "0.875rem", fontWeight: 600, mb: 0.5 }}>
                 Course Name (%)
               </Typography>
-              <Autocomplete
-                options={filteredCourses}
-                getOptionLabel={(option) => option.name || ""}
-                filterOptions={(options, { inputValue }) => {
-                  const input = inputValue.toLowerCase().trim();
-                  if (!input) return [];
-                  return options.filter((option) =>
-                    option.name.toLowerCase().includes(input)
-                  );
-                }}
-                renderOption={(props, option) => (
-                  <li {...props}>{option.name}</li>
-                )}
-                inputValue={courseName}
-                onInputChange={(event, newInputValue) => setCourseName(newInputValue)}
-                onChange={(event, newValue) => {
-                  if (newValue) {
-                    setCourseCode(newValue.courseId);
-                    setCourseName(newValue.name);
-                    setInstructorName(newValue.teacherName);
-                  } else {
-                    setCourseName("");
-                  }
-                }}
-                renderInput={(params) => (
-                  <TextField {...params} sx={{ height: 30, width: 150 }} size="small" />
-                )}
-                freeSolo
-                ListboxProps={{ style: { maxHeight: 200 } }}
+              <TextField
+                value={courseName}
+                onChange={(e) => setCourseName(e.target.value)}
+                size="small"
+                sx={{ width: 150 }}
               />
             </Box>
 
             {/* Instructor Name */}
             <Box>
-              <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>
+              <Typography sx={{ fontSize: "0.875rem", fontWeight: 600, mb: 0.5 }}>
                 Instructor Name (%)
               </Typography>
-              <Autocomplete
-                options={filteredCourses}
-                getOptionLabel={(option) => option.teacherName || ""}
-                filterOptions={(options, { inputValue }) => {
-                  const input = inputValue.toLowerCase().trim();
-                  if (!input) return [];
-                  return options.filter((option) =>
-                    option.teacherName.toLowerCase().includes(input)
-                  );
-                }}
-                renderOption={(props, option) => (
-                  <li {...props}>{option.teacherName}</li>
-                )}
-                inputValue={instructorName}
-                onInputChange={(event, newInputValue) =>
-                  setInstructorName(newInputValue)
-                }
-                onChange={(event, newValue) => {
-                  if (newValue) {
-                    setCourseCode(newValue.courseId);
-                    setCourseName(newValue.name);
-                    setInstructorName(newValue.teacherName);
-                  } else {
-                    setInstructorName("");
-                  }
-                }}
-                renderInput={(params) => (
-                  <TextField {...params} sx={{ height: 30, width: 150 }} size="small" />
-                )}
-                freeSolo
-                ListboxProps={{ style: { maxHeight: 200 } }}
+              <TextField
+                value={instructorName}
+                onChange={(e) => setInstructorName(e.target.value)}
+                size="small"
+                sx={{ width: 150 }}
               />
             </Box>
           </Box>
 
+          {/* Day checkboxes */}
           <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>Day</Typography>
           <Box
             sx={{
@@ -1110,6 +1063,7 @@ function TimeTable({ user }) {
             ))}
           </Box>
 
+          {/* Time range */}
           <Box sx={{ mt: 2 }}>
             <Typography sx={{ fontSize: "0.875rem", fontWeight: 700 }}>Time</Typography>
             <Box
@@ -1158,12 +1112,8 @@ function TimeTable({ user }) {
                   onChange={(e) => setFromAmpm(e.target.value)}
                   IconComponent={() => null}
                 >
-                  <MenuItem value="AM" sx={{ fontSize: 13 }}>
-                    am
-                  </MenuItem>
-                  <MenuItem value="PM" sx={{ fontSize: 13 }}>
-                    pm
-                  </MenuItem>
+                  <MenuItem value="AM" sx={{ fontSize: 13 }}>am</MenuItem>
+                  <MenuItem value="PM" sx={{ fontSize: 13 }}>pm</MenuItem>
                 </Select>
               </FormControl>
               <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>To</Typography>
@@ -1201,12 +1151,8 @@ function TimeTable({ user }) {
                   onChange={(e) => setToAmpm(e.target.value)}
                   IconComponent={() => null}
                 >
-                  <MenuItem value="AM" sx={{ fontSize: 13 }}>
-                    am
-                  </MenuItem>
-                  <MenuItem value="PM" sx={{ fontSize: 13 }}>
-                    pm
-                  </MenuItem>
+                  <MenuItem value="AM" sx={{ fontSize: 13 }}>am</MenuItem>
+                  <MenuItem value="PM" sx={{ fontSize: 13 }}>pm</MenuItem>
                 </Select>
               </FormControl>
             </Box>
@@ -1216,63 +1162,47 @@ function TimeTable({ user }) {
         <DialogActions>
           <Button
             onClick={() => {
-              let course = allCourses.find((c) => c.courseId === courseCode.trim());
-              if (!course && courseCode.trim() && courseName.trim() && instructorName.trim()) {
-                course = {
-                  courseId: courseCode.trim(),
-                  name: courseName.trim(),
-                  teacherName: instructorName.trim(),
-                  semester: currentSemesterNumber,
-                  creditHours: 3,
-                  teacherId: "T00",
-                  prerequisites: [],
-                };
-                setAdditionalCourses((prev) => [...prev, course]);
-              }
-              if (course) {
-                // ✅ NEW: Prerequisites check for search dialog add
-                const prereqResult = checkPrerequisites(course);
-                if (!prereqResult.passed) {
-                  showPrereqAlert(prereqResult.failedCourses);
-                  setIsSearchDialogOpen(false);
+              const codeFilter = courseCode.trim().toLowerCase();
+              const nameFilter = courseName.trim().toLowerCase();
+              const instructorFilter = instructorName.trim().toLowerCase();
+
+              // If all three fields are fully filled (user selected from results dialog),
+              // find the exact course and add it directly
+              if (codeFilter && nameFilter && instructorFilter) {
+                const exactMatch = allCourses.find(
+                  (c) =>
+                    c.semester === selectedSemester &&
+                    c.courseId.toLowerCase() === codeFilter &&
+                    c.name.toLowerCase() === nameFilter &&
+                    c.teacherName.toLowerCase() === instructorFilter
+                );
+                if (exactMatch) {
+                  addCourseFromSearch(exactMatch);
                   return;
                 }
-
-                const startTime = formatTime(fromHour, fromMin, fromAmpm);
-                const endTime = formatTime(toHour, toMin, toAmpm);
-                const timeString = `${startTime}-${endTime}`;
-
-                setPlannedCourses((prev) => ({
-                  ...prev,
-                  [selectedSchedule.name]: [
-                    ...(prev[selectedSchedule.name] || []),
-                    course.courseId,
-                  ],
-                }));
-
-                const newEntries = selectedDays.map((day) => ({
-                  subjectId: course.courseId,
-                  subject: course.name,
-                  teacher: course.teacherName,
-                  day: dayMap[day],
-                  time: timeString,
-                }));
-
-                setPlannedTimetable((prev) => ({
-                  ...prev,
-                  [selectedSchedule.name]: [
-                    ...(prev[selectedSchedule.name] || []),
-                    ...newEntries,
-                  ],
-                }));
-
-                resetSearchFields();
-              } else {
-                alert(
-                  "Please provide course code, name, and instructor name to add a new course."
-                );
               }
-              setIsSearchDialogOpen(false);
+
+              // Otherwise: search and show results dialog
+              const results = allCourses.filter((c) => {
+                if (c.semester !== selectedSemester) return false;
+                const matchCode =
+                  !codeFilter || c.courseId.toLowerCase().includes(codeFilter);
+                const matchName =
+                  !nameFilter || c.name.toLowerCase().includes(nameFilter);
+                const matchInstructor =
+                  !instructorFilter ||
+                  c.teacherName.toLowerCase().includes(instructorFilter);
+                return matchCode && matchName && matchInstructor;
+              });
+
+              if (results.length === 0) {
+                alert("No courses found matching your search. Please refine your filters.");
+                return;
+              }
+
+              // Show results dialog for user to select from
+              setSearchResults(results);
+              setIsResultsDialogOpen(true);
             }}
           >
             Add Course
@@ -1309,7 +1239,171 @@ function TimeTable({ user }) {
         </Box>
       </Dialog>
 
-      {/* Simple Search Dialog */}
+      {/* ── ✅ NEW: Search Results Dialog ── */}
+      <Dialog
+        open={isResultsDialogOpen}
+        onClose={() => setIsResultsDialogOpen(false)}
+        maxWidth="md"
+        fullWidth
+      >
+        <DialogTitle sx={{ fontWeight: 700, borderBottom: "1px solid #e0e0e0", pb: 1.5 }}>
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+            <Typography variant="h6" fontWeight={700}>
+              Search Results
+            </Typography>
+            <Chip
+              label={`${searchResults.length} course${searchResults.length !== 1 ? "s" : ""} found`}
+              size="small"
+              sx={{ backgroundColor: "#1a237e", color: "white", fontWeight: 600 }}
+            />
+          </Box>
+          <Typography variant="body2" sx={{ color: "black", mt: 0.5, fontSize: "13px" }}>
+            Select a course to populate the search fields, then click "Add Course" to confirm
+          </Typography>
+        </DialogTitle>
+
+        <DialogContent sx={{ p: 0 }}>
+          <TableContainer component={Paper} elevation={0}>
+            <Table size="small">
+              <TableHead>
+                <TableRow
+                  sx={{ backgroundColor: "#f0f2f8" }}
+                >
+                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
+                    Course ID
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
+                    Course Name
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
+                    Instructor
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
+                    Credits
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
+                    Type
+                  </TableCell>
+                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
+                    Action
+                  </TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {searchResults.map((course, idx) => {
+                  const prereqResult = checkPrerequisites(course);
+                  const prereqOk = prereqResult.passed;
+                  return (
+                    <TableRow
+                      key={course.courseId}
+                      hover
+                      sx={{
+                        backgroundColor: idx % 2 === 0 ? "#fff" : "#fafafa",
+                        "&:hover": { backgroundColor: "#e8eaf6" },
+                        color: "black"
+                      }}
+                    >
+                      <TableCell sx={{ fontSize: "13px", fontWeight: 600, color: "#1a237e" }}>
+                        {course.courseId}
+                      </TableCell>
+                      <TableCell sx={{ fontSize: "13px" }}>
+                        {course.name}
+                      </TableCell>
+                      <TableCell sx={{ fontSize: "13px" }}>
+                        {course.teacherName}
+                      </TableCell>
+                      <TableCell sx={{ fontSize: "13px", textAlign: "center" }}>
+                        {course.creditHours}
+                      </TableCell>
+                      <TableCell>
+                        {course.compulsory ? (
+                          <Chip
+                            label="Compulsory"
+                            size="small"
+                            sx={{
+                              backgroundColor: "white",
+                              color: "black",
+                              fontSize: "11px",
+                              height: "20px",
+                              border: "1px solid black",
+                            }}
+                          />
+                        ) : (
+                          <Chip
+                            label="Elective"
+                            size="small"
+                            variant="outlined"
+                            sx={{
+                              borderColor: "white",
+                              color: "black",
+                              fontSize: "11px",
+                              height: "20px",
+                              border: "1px solid black",
+                            }}
+                          />
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        <Button
+                          onClick={() => {
+                            if (!prereqOk) {
+                              showPrereqAlert(prereqResult.failedCourses);
+                              return;
+                            }
+                            // Populate the search fields in the main dialog
+                            setCourseCode(course.courseId);
+                            setCourseName(course.name);
+                            setInstructorName(course.teacherName);
+                            // Close only the results dialog; main search dialog stays open
+                            setIsResultsDialogOpen(false);
+                          }}
+                          title={
+                            !prereqOk
+                              ? `Prerequisites not cleared: ${prereqResult.failedCourses
+                                  .map((f) => f.courseName)
+                                  .join(", ")}`
+                              : "Select to fill search fields"
+                          }
+                          style={{
+                            color: "white",
+                            backgroundColor: prereqOk ? "#1a237e" : "#b81313ff",
+                            padding: "3px 12px",
+                            fontSize: "12px",
+                            borderRadius: "4px",
+                            border: "none",
+                            cursor: prereqOk ? "pointer" : "not-allowed",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {prereqOk ? "Select" : " Locked"}
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        </DialogContent>
+
+        <DialogActions sx={{ borderTop: "1px solid #e0e0e0", px: 2, py: 1.5 }}>
+          <Button
+            onClick={() => setIsResultsDialogOpen(false)}
+            style={{
+              color: "#1a237e",
+              border: "1px solid #1a237e",
+              padding: "4px 16px",
+              borderRadius: "4px",
+              backgroundColor: "transparent",
+              fontSize: "13px",
+            }}
+          >
+            Close
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* ── Simple Search Dialog (Search by Instructor) ── */}
       <Dialog
         open={isSimpleSearchDialogOpen}
         onClose={() => setIsSimpleSearchDialogOpen(false)}
@@ -1319,53 +1413,12 @@ function TimeTable({ user }) {
           {selectedSchedule?.term}
         </DialogTitle>
         <DialogContent sx={{ pb: 0 }}>
-          <Autocomplete
-            options={
-              searchType === "course"
-                ? filteredCourses
-                : [
-                    ...new Set(filteredCourses.map((c) => c.teacherName)),
-                  ].map((name) => ({ teacherName: name }))
-            }
-            getOptionLabel={(option) =>
-              searchType === "course" ? option.name || "" : option.teacherName || ""
-            }
-            filterOptions={(options, { inputValue }) => {
-              const input = inputValue.toLowerCase().trim();
-              if (!input) return [];
-              if (searchType === "course") {
-                return options.filter((option) =>
-                  option.name.toLowerCase().includes(input)
-                );
-              } else {
-                return options.filter((option) =>
-                  option.teacherName.toLowerCase().includes(input)
-                );
-              }
-            }}
-            inputValue={searchTerm}
-            onInputChange={(event, newInputValue) => setSearchTerm(newInputValue)}
-            onChange={(event, newValue) => {
-              setSearchTerm(
-                newValue
-                  ? searchType === "course"
-                    ? newValue.name
-                    : newValue.teacherName
-                  : ""
-              );
-            }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label={
-                  searchType === "course" ? "Course Name" : "Instructor Name"
-                }
-                fullWidth
-                sx={{ mt: 2 }}
-              />
-            )}
-            freeSolo
-            ListboxProps={{ style: { maxHeight: 200 } }}
+          <TextField
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            label={searchType === "course" ? "Course Name" : "Instructor Name"}
+            fullWidth
+            sx={{ mt: 2 }}
           />
         </DialogContent>
         <DialogActions>
@@ -1374,29 +1427,18 @@ function TimeTable({ user }) {
               if (searchTerm.trim()) {
                 const course = filteredCourses.find(
                   (c) =>
-                    (searchType === "course"
-                      ? c.name
-                      : c.teacherName
-                    ).toLowerCase() === searchTerm.toLowerCase().trim()
+                    (searchType === "course" ? c.name : c.teacherName)
+                      .toLowerCase() === searchTerm.toLowerCase().trim()
                 );
                 if (course) {
                   setCourseCode(course.courseId);
                   setCourseName(course.name);
                   setInstructorName(course.teacherName);
-                  setSelectedDays([]);
-                  setFromHour("");
-                  setFromMin("");
-                  setFromAmpm("AM");
-                  setToHour("");
-                  setToMin("");
-                  setToAmpm("AM");
                   setSearchTerm("");
                   setIsSimpleSearchDialogOpen(false);
                 } else {
                   alert(
-                    `${
-                      searchType === "course" ? "Course" : "Instructor"
-                    } not found.`
+                    `${searchType === "course" ? "Course" : "Instructor"} not found.`
                   );
                 }
               } else {
