@@ -1,5 +1,5 @@
 // React
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useEffect, useRef } from "react";
 
 // Custom Hooks & Components
 import { useTheme } from "../contexts/ThemeContext";
@@ -42,7 +42,6 @@ import {
 // Styles
 import "../components/extra.css";
 
-// lightenColor defined at module level so it's accessible everywhere
 const lightenColor = (color, percent) => {
   if (!color) return "#cccccc";
   const num = parseInt(color.replace("#", ""), 16);
@@ -66,7 +65,6 @@ const lightenColor = (color, percent) => {
 function TimeTable({ user }) {
   const { darkMode } = useTheme();
 
-  // Sort semesterTerms with latest on top (descending by date)
   const sortedSemesterTerms = [...(user?.semesterTerms || [])].sort((a, b) => {
     const [termA, yearA] = a.split(" ");
     const [termB, yearB] = b.split(" ");
@@ -76,7 +74,6 @@ function TimeTable({ user }) {
     return 0;
   });
 
-  // Create options with term and corresponding semester number
   const semesterOptions = sortedSemesterTerms.map((term) => ({
     term,
     semesterNumber: user.semesterTerms.indexOf(term) + 1,
@@ -105,49 +102,44 @@ function TimeTable({ user }) {
   const [plannedTimetable, setPlannedTimetable] = useState({});
   const [selectedCourseId, setSelectedCourseId] = useState(null);
   const [isPlanningNew, setIsPlanningNew] = useState(false);
-  const [isSimpleSearchDialogOpen, setIsSimpleSearchDialogOpen] = useState(false);
-  const [searchType, setSearchType] = useState("course");
-  const [searchTerm, setSearchTerm] = useState("");
   const [additionalCourses, setAdditionalCourses] = useState([]);
   const [additionalTimetable, setAdditionalTimetable] = useState([]);
 
-  // Search results state for results dialog
+  // Main search results dialog
   const [searchResults, setSearchResults] = useState([]);
   const [isResultsDialogOpen, setIsResultsDialogOpen] = useState(false);
+
+  // ✅ Instructor search dialog states
+  const [isInstructorSearchDialogOpen, setIsInstructorSearchDialogOpen] = useState(false);
+  const [instructorSearchTerm, setInstructorSearchTerm] = useState("");
+  const [instructorSearchResults, setInstructorSearchResults] = useState([]);
 
   // Snackbar / alert state for prerequisite errors
   const [prereqAlert, setPrereqAlert] = useState({ open: false, message: "" });
 
   // ─────────────────────────────────────────────────────────────
-  // Prerequisites check karne ka function
+  // Prerequisites check
   // ─────────────────────────────────────────────────────────────
   const checkPrerequisites = (course) => {
     if (!course.prerequisites || course.prerequisites.length === 0) {
       return { passed: true };
     }
-
     const studentResult = StudentsData.results.find(
       (r) => r.studentId === user?.studentId || r.name === user?.name
     );
-
-    if (!studentResult) {
-      return { passed: true };
-    }
+    if (!studentResult) return { passed: true };
 
     const allCompletedSubjects = studentResult.semesters.flatMap(
       (sem) => sem.subjects || []
     );
-
     const failedCourses = [];
 
     for (const prereqId of course.prerequisites) {
       const prereqCourse = StudentsData.courses.find((c) => c.courseId === prereqId);
       if (!prereqCourse) continue;
-
       const subjectResult = allCompletedSubjects.find(
         (s) => s.subject === prereqCourse.name
       );
-
       if (
         !subjectResult ||
         subjectResult.marks === "-" ||
@@ -164,22 +156,14 @@ function TimeTable({ user }) {
       }
     }
 
-    if (failedCourses.length > 0) {
-      return { passed: false, failedCourses };
-    }
-
+    if (failedCourses.length > 0) return { passed: false, failedCourses };
     return { passed: true };
   };
 
-  // Alert dikhane ka helper
   const showPrereqAlert = (failedCourses) => {
     const courseList = failedCourses
-      .map(
-        (fc) =>
-          `• ${fc.courseName} (${fc.courseId}) — Marks: ${fc.marks}`
-      )
+      .map((fc) => `• ${fc.courseName} (${fc.courseId}) — Marks: ${fc.marks}`)
       .join("\n");
-
     setPrereqAlert({
       open: true,
       message: `Prerequisites are not cleared (50+ marks required)\n${courseList}`,
@@ -202,13 +186,8 @@ function TimeTable({ user }) {
     (course) => course.semester === selectedSemester
   );
 
-  // Separate compulsory and non-compulsory courses
-  const compulsoryCourses = filteredCourses.filter(
-    (course) => course.compulsory === true
-  );
-  const nonCompulsoryCourses = filteredCourses.filter(
-    (course) => course.compulsory === false
-  );
+  const compulsoryCourses = filteredCourses.filter((c) => c.compulsory === true);
+  const nonCompulsoryCourses = filteredCourses.filter((c) => c.compulsory === false);
 
   const baseTimetable = [...StudentsData.timetable, ...additionalTimetable];
 
@@ -229,43 +208,26 @@ function TimeTable({ user }) {
           )
       : plannedTimetable[selectedSchedule?.name] || [];
 
-  const attainedCredits =
-    user.semesterCredits?.find((sc) => sc.term === selectedSchedule?.term)
-      ?.attainedCredits || 0;
-
   const initializedSchedulesRef = useRef(new Set());
 
   useEffect(() => {
     if (!selectedSchedule) return;
-
     const scheduleKey = selectedSchedule.name;
-
-    if (initializedSchedulesRef.current.has(scheduleKey)) {
-      return;
-    }
-
+    if (initializedSchedulesRef.current.has(scheduleKey)) return;
     initializedSchedulesRef.current.add(scheduleKey);
 
     if (isCurrentOrLatestSemester) {
-      const compulsoryCourseIds = compulsoryCourses.map((c) => c.courseId);
-      const compulsoryTimetableEntries = baseTimetable.filter((entry) =>
-        compulsoryCourseIds.includes(entry.subjectId)
+      const cIds = compulsoryCourses.map((c) => c.courseId);
+      const cEntries = baseTimetable.filter((entry) =>
+        cIds.includes(entry.subjectId)
       );
-
       setPlannedCourses((prev) => ({
         ...prev,
-        [scheduleKey]: [
-          ...(prev[scheduleKey] || []),
-          ...compulsoryCourseIds,
-        ],
+        [scheduleKey]: [...(prev[scheduleKey] || []), ...cIds],
       }));
-
       setPlannedTimetable((prev) => ({
         ...prev,
-        [scheduleKey]: [
-          ...(prev[scheduleKey] || []),
-          ...compulsoryTimetableEntries,
-        ],
+        [scheduleKey]: [...(prev[scheduleKey] || []), ...cEntries],
       }));
     } else {
       setPlannedCourses((prev) => ({
@@ -273,7 +235,13 @@ function TimeTable({ user }) {
         [scheduleKey]: filteredCourses.map((c) => c.courseId),
       }));
     }
-  }, [selectedSchedule, isCurrentOrLatestSemester, compulsoryCourses, baseTimetable, filteredCourses]);
+  }, [
+    selectedSchedule,
+    isCurrentOrLatestSemester,
+    compulsoryCourses,
+    baseTimetable,
+    filteredCourses,
+  ]);
 
   const times = [
     "08:00-09:00",
@@ -292,29 +260,21 @@ function TimeTable({ user }) {
   };
 
   const timesOverlap = (time1, time2) => {
-    const parseTime = (time) => {
-      const [start, end] = time.split("-");
-      const [startH, startM] = start.split(":").map(Number);
-      const [endH, endM] = end.split(":").map(Number);
-      return { start: startH * 60 + startM, end: endH * 60 + endM };
+    const parseTime = (t) => {
+      const [start, end] = t.split("-");
+      const [sH, sM] = start.split(":").map(Number);
+      const [eH, eM] = end.split(":").map(Number);
+      return { start: sH * 60 + sM, end: eH * 60 + eM };
     };
     const t1 = parseTime(time1);
     const t2 = parseTime(time2);
     return t1.start < t2.end && t2.start < t1.end;
   };
 
-  const links = ["Search by Instructor"];
-
   const subjectColors = {};
   const colorPalette = [
-    "#FF5733",
-    "#33FF57",
-    "#3357FF",
-    "#F033FF",
-    "#FF8C33",
-    "#33FFF8",
-    "#8C33FF",
-    "#FF338C",
+    "#FF5733", "#33FF57", "#3357FF", "#F033FF",
+    "#FF8C33", "#33FFF8", "#8C33FF", "#FF338C",
   ];
   filteredCourses.forEach((course, index) => {
     if (!subjectColors[course.courseId]) {
@@ -322,7 +282,6 @@ function TimeTable({ user }) {
     }
   });
 
-  // helper to reset search dialog fields
   const resetSearchFields = () => {
     setCourseCode("");
     setCourseName("");
@@ -343,10 +302,6 @@ function TimeTable({ user }) {
     return `${h.toString().padStart(2, "0")}:${(min || "00").padStart(2, "0")}`;
   };
 
-  // ─────────────────────────────────────────────────────────────
-  // addCourseFromSearch — search results dialog se course add karne ka function
-  // Prerequisites check + timetable update + both dialogs close
-  // ─────────────────────────────────────────────────────────────
   const addCourseFromSearch = (course) => {
     const prereqResult = checkPrerequisites(course);
     if (!prereqResult.passed) {
@@ -389,6 +344,32 @@ function TimeTable({ user }) {
     setIsResultsDialogOpen(false);
   };
 
+  // ✅ Instructor search — partial match
+  const handleInstructorSearch = () => {
+    const term = instructorSearchTerm.trim().toLowerCase();
+    if (!term) {
+      alert("Please enter an instructor name to search.");
+      return;
+    }
+    const results = filteredCourses.filter((c) =>
+      c.teacherName.toLowerCase().includes(term)
+    );
+    setInstructorSearchResults(results);
+    if (results.length === 0) {
+      alert("No courses found for this instructor. Please refine your search.");
+    }
+  };
+
+  // ✅ Instructor result select — fill main search fields
+  const handleInstructorResultSelect = (course) => {
+    setCourseCode(course.courseId);
+    setCourseName(course.name);
+    setInstructorName(course.teacherName);
+    setInstructorSearchResults([]);
+    setInstructorSearchTerm("");
+    setIsInstructorSearchDialogOpen(false);
+  };
+
   return (
     <>
       {/* Prerequisite Alert Snackbar */}
@@ -402,11 +383,7 @@ function TimeTable({ user }) {
           onClose={() => setPrereqAlert({ open: false, message: "" })}
           severity="error"
           variant="filled"
-          sx={{
-            width: "100%",
-            whiteSpace: "pre-line",
-            fontFamily: "inherit",
-          }}
+          sx={{ width: "100%", whiteSpace: "pre-line", fontFamily: "inherit" }}
         >
           {prereqAlert.message}
         </Alert>
@@ -424,11 +401,7 @@ function TimeTable({ user }) {
         <Typography
           variant="h5"
           mb={3}
-          sx={{
-            color: darkMode ? "#fff" : "#1a237e",
-            fontWeight: "bold",
-            fontSize: "22px",
-          }}
+          sx={{ color: darkMode ? "#fff" : "#1a237e", fontWeight: "bold", fontSize: "22px" }}
         >
           Plan Course Schedule
         </Typography>
@@ -660,7 +633,7 @@ function TimeTable({ user }) {
                     overflowY: "auto",
                   }}
                 >
-                  {/* Compulsory Courses Section */}
+                  {/* Compulsory Courses */}
                   {compulsoryCourses.length > 0 && (
                     <>
                       <Typography
@@ -695,7 +668,7 @@ function TimeTable({ user }) {
                     </>
                   )}
 
-                  {/* Non-Compulsory / Elective Courses Section */}
+                  {/* Elective Courses */}
                   {nonCompulsoryCourses.length > 0 && (
                     <>
                       <Typography
@@ -711,7 +684,6 @@ function TimeTable({ user }) {
                         const isAdded = plannedCourses[selectedSchedule.name]?.includes(
                           course.courseId
                         );
-
                         const prereqResult = checkPrerequisites(course);
                         const prereqPassed = prereqResult.passed;
 
@@ -729,7 +701,7 @@ function TimeTable({ user }) {
                               onAdd={
                                 isCurrentOrLatestSemester && prereqPassed
                                   ? () => {
-                                      // ✅ FIX: plannedCourses + plannedTimetable dono update karo
+                                      // ✅ FIX: plannedCourses + plannedTimetable dono update
                                       setPlannedCourses((prev) => ({
                                         ...prev,
                                         [selectedSchedule.name]: [
@@ -737,7 +709,6 @@ function TimeTable({ user }) {
                                           course.courseId,
                                         ],
                                       }));
-
                                       const timetableEntries = baseTimetable.filter(
                                         (entry) => entry.subjectId === course.courseId
                                       );
@@ -815,7 +786,6 @@ function TimeTable({ user }) {
                             showPrereqAlert(prereqResult.failedCourses);
                             return;
                           }
-
                           setPlannedCourses((prev) => ({
                             ...prev,
                             [selectedSchedule.name]: [
@@ -981,9 +951,7 @@ function TimeTable({ user }) {
         </DialogTitle>
 
         <DialogContent sx={{ pb: 0 }}>
-          {/* Three plain text fields */}
           <Box sx={{ display: "flex", gap: 2 }}>
-            {/* Course Code */}
             <Box>
               <Typography sx={{ fontSize: "0.875rem", fontWeight: 600, mb: 0.5 }}>
                 Course Code# (%)
@@ -995,8 +963,6 @@ function TimeTable({ user }) {
                 sx={{ width: 150 }}
               />
             </Box>
-
-            {/* Course Name */}
             <Box>
               <Typography sx={{ fontSize: "0.875rem", fontWeight: 600, mb: 0.5 }}>
                 Course Name (%)
@@ -1008,8 +974,6 @@ function TimeTable({ user }) {
                 sx={{ width: 150 }}
               />
             </Box>
-
-            {/* Instructor Name */}
             <Box>
               <Typography sx={{ fontSize: "0.875rem", fontWeight: 600, mb: 0.5 }}>
                 Instructor Name (%)
@@ -1023,7 +987,7 @@ function TimeTable({ user }) {
             </Box>
           </Box>
 
-          {/* ✅ Search button — sirf search karta hai, results dialog kholta hai */}
+          {/* Search button — sirf results dialog kholta hai */}
           <DialogActions>
             <Button
               onClick={() => {
@@ -1033,15 +997,20 @@ function TimeTable({ user }) {
 
                 const results = allCourses.filter((c) => {
                   if (c.semester !== selectedSemester) return false;
-                  const matchCode = !codeFilter || c.courseId.toLowerCase().includes(codeFilter);
-                  const matchName = !nameFilter || c.name.toLowerCase().includes(nameFilter);
+                  const matchCode =
+                    !codeFilter || c.courseId.toLowerCase().includes(codeFilter);
+                  const matchName =
+                    !nameFilter || c.name.toLowerCase().includes(nameFilter);
                   const matchInstructor =
-                    !instructorFilter || c.teacherName.toLowerCase().includes(instructorFilter);
+                    !instructorFilter ||
+                    c.teacherName.toLowerCase().includes(instructorFilter);
                   return matchCode && matchName && matchInstructor;
                 });
 
                 if (results.length === 0) {
-                  alert("No courses found matching your search. Please refine your filters.");
+                  alert(
+                    "No courses found matching your search. Please refine your filters."
+                  );
                   return;
                 }
 
@@ -1179,7 +1148,7 @@ function TimeTable({ user }) {
           </Box>
         </DialogContent>
 
-        {/* ✅ Add Course button — sirf timetable mein add karta hai */}
+        {/* Add Course button — sirf timetable mein add karta hai */}
         <DialogActions>
           <Button
             onClick={() => {
@@ -1187,7 +1156,6 @@ function TimeTable({ user }) {
                 alert("Pehle Search karein aur course select karein.");
                 return;
               }
-
               const exactMatch = allCourses.find(
                 (c) =>
                   c.semester === selectedSemester &&
@@ -1195,12 +1163,10 @@ function TimeTable({ user }) {
                   c.name.toLowerCase() === courseName.trim().toLowerCase() &&
                   c.teacherName.toLowerCase() === instructorName.trim().toLowerCase()
               );
-
               if (!exactMatch) {
                 alert("Course not found. Please search and select a course first.");
                 return;
               }
-
               addCourseFromSearch(exactMatch);
             }}
           >
@@ -1214,38 +1180,40 @@ function TimeTable({ user }) {
           <b>NOTE:</b> % character can be used for wildcard searching on fields labeled
           with (%).
         </Typography>
+
+        {/* ✅ Search by Instructor link */}
         <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap", p: 1, mb: 2 }}>
-          {links.map((text, index) => (
-            <Link
-              key={index}
-              href="#"
-              underline="hover"
-              sx={{
-                color: "red",
-                fontSize: "14px",
-                cursor: "pointer",
-                "&:hover": { textDecoration: "underline" },
-              }}
-              onClick={(e) => {
-                e.preventDefault();
-                setSearchType(text === "Search by Course" ? "course" : "instructor");
-                setIsSimpleSearchDialogOpen(true);
-              }}
-            >
-              {text} »
-            </Link>
-          ))}
+          <Link
+            href="#"
+            underline="hover"
+            sx={{
+              color: "red",
+              fontSize: "14px",
+              cursor: "pointer",
+              "&:hover": { textDecoration: "underline" },
+            }}
+            onClick={(e) => {
+              e.preventDefault();
+              setInstructorSearchTerm("");
+              setInstructorSearchResults([]);
+              setIsInstructorSearchDialogOpen(true);
+            }}
+          >
+            Search by Instructor »
+          </Link>
         </Box>
       </Dialog>
 
-      {/* ── Search Results Dialog ── */}
+      {/* ── Search Results Dialog (main search se) ── */}
       <Dialog
         open={isResultsDialogOpen}
         onClose={() => setIsResultsDialogOpen(false)}
         maxWidth="md"
         fullWidth
       >
-        <DialogTitle sx={{ fontWeight: 700, borderBottom: "1px solid #e0e0e0", pb: 1.5 }}>
+        <DialogTitle
+          sx={{ fontWeight: 700, borderBottom: "1px solid #e0e0e0", pb: 1.5 }}
+        >
           <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
             <Typography variant="h6" fontWeight={700}>
               Search Results
@@ -1266,22 +1234,34 @@ function TimeTable({ user }) {
             <Table size="small">
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#f0f2f8" }}>
-                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
+                  <TableCell
+                    sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}
+                  >
                     Course ID
                   </TableCell>
-                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
+                  <TableCell
+                    sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}
+                  >
                     Course Name
                   </TableCell>
-                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
+                  <TableCell
+                    sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}
+                  >
                     Instructor
                   </TableCell>
-                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
+                  <TableCell
+                    sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}
+                  >
                     Credits
                   </TableCell>
-                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
+                  <TableCell
+                    sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}
+                  >
                     Type
                   </TableCell>
-                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
+                  <TableCell
+                    sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}
+                  >
                     Action
                   </TableCell>
                 </TableRow>
@@ -1297,10 +1277,11 @@ function TimeTable({ user }) {
                       sx={{
                         backgroundColor: idx % 2 === 0 ? "#fff" : "#fafafa",
                         "&:hover": { backgroundColor: "#e8eaf6" },
-                        color: "black",
                       }}
                     >
-                      <TableCell sx={{ fontSize: "13px", fontWeight: 600, color: "#1a237e" }}>
+                      <TableCell
+                        sx={{ fontSize: "13px", fontWeight: 600, color: "#1a237e" }}
+                      >
                         {course.courseId}
                       </TableCell>
                       <TableCell sx={{ fontSize: "13px" }}>{course.name}</TableCell>
@@ -1309,32 +1290,17 @@ function TimeTable({ user }) {
                         {course.creditHours}
                       </TableCell>
                       <TableCell>
-                        {course.compulsory ? (
-                          <Chip
-                            label="Compulsory"
-                            size="small"
-                            sx={{
-                              backgroundColor: "white",
-                              color: "black",
-                              fontSize: "11px",
-                              height: "20px",
-                              border: "1px solid black",
-                            }}
-                          />
-                        ) : (
-                          <Chip
-                            label="Elective"
-                            size="small"
-                            variant="outlined"
-                            sx={{
-                              borderColor: "white",
-                              color: "black",
-                              fontSize: "11px",
-                              height: "20px",
-                              border: "1px solid black",
-                            }}
-                          />
-                        )}
+                        <Chip
+                          label={course.compulsory ? "Compulsory" : "Elective"}
+                          size="small"
+                          sx={{
+                            backgroundColor: "white",
+                            color: "black",
+                            fontSize: "11px",
+                            height: "20px",
+                            border: "1px solid black",
+                          }}
+                        />
                       </TableCell>
                       <TableCell>
                         <Button
@@ -1343,7 +1309,6 @@ function TimeTable({ user }) {
                               showPrereqAlert(prereqResult.failedCourses);
                               return;
                             }
-                            // Fields fill karo, results dialog band karo
                             setCourseCode(course.courseId);
                             setCourseName(course.name);
                             setInstructorName(course.teacherName);
@@ -1395,62 +1360,237 @@ function TimeTable({ user }) {
         </DialogActions>
       </Dialog>
 
-      {/* ── Simple Search Dialog (Search by Instructor) ── */}
+      {/* ── ✅ Search by Instructor Dialog — partial match + live results list ── */}
       <Dialog
-        open={isSimpleSearchDialogOpen}
-        onClose={() => setIsSimpleSearchDialogOpen(false)}
+        open={isInstructorSearchDialogOpen}
+        onClose={() => {
+          setIsInstructorSearchDialogOpen(false);
+          setInstructorSearchTerm("");
+          setInstructorSearchResults([]);
+        }}
+        maxWidth="sm"
+        fullWidth
       >
         <DialogTitle sx={{ fontWeight: 700 }}>
-          Search by {searchType === "course" ? "Course" : "Instructor"} in{" "}
-          {selectedSchedule?.term}
+          Search by Instructor in {selectedSchedule?.term}
         </DialogTitle>
+
         <DialogContent sx={{ pb: 0 }}>
-          <TextField
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            label={searchType === "course" ? "Course Name" : "Instructor Name"}
-            fullWidth
-            sx={{ mt: 2 }}
-          />
-        </DialogContent>
-        <DialogActions>
-          <Button
-            onClick={() => {
-              if (searchTerm.trim()) {
-                const course = filteredCourses.find(
-                  (c) =>
-                    (searchType === "course" ? c.name : c.teacherName)
-                      .toLowerCase() === searchTerm.toLowerCase().trim()
-                );
-                if (course) {
-                  setCourseCode(course.courseId);
-                  setCourseName(course.name);
-                  setInstructorName(course.teacherName);
-                  setSearchTerm("");
-                  setIsSimpleSearchDialogOpen(false);
-                } else {
-                  alert(
-                    `${searchType === "course" ? "Course" : "Instructor"} not found.`
+
+          <Box sx={{ display: "flex", gap: 1, alignItems: "flex-end" }}>
+            <TextField
+              value={instructorSearchTerm}
+              onChange={(e) => {
+                const val = e.target.value;
+                setInstructorSearchTerm(val);
+                // ✅ Live search as user types
+                const term = val.trim().toLowerCase();
+                if (term) {
+                  setInstructorSearchResults(
+                    filteredCourses.filter((c) =>
+                      c.teacherName.toLowerCase().includes(term)
+                    )
                   );
+                } else {
+                  setInstructorSearchResults([]);
                 }
-              } else {
-                alert(
-                  `Please enter a ${
-                    searchType === "course" ? "course name" : "instructor name"
-                  }.`
-                );
-              }
-            }}
-          >
-            Add
-          </Button>
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") handleInstructorSearch();
+              }}
+              label="Instructor Name"
+              size="small"
+              fullWidth
+              sx={{ mt: 1 }}
+            />
+            
+          </Box>
+
+          {instructorSearchResults.length > 0 && (
+            <Box sx={{ mt: 2 }}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1, mb: 1 }}>
+                <Typography sx={{ fontSize: "13px", fontWeight: 700, color: "#1a237e" }}>
+                  Matching Courses
+                </Typography>
+                <Chip
+                  label={`${instructorSearchResults.length} found`}
+                  size="small"
+                  sx={{ backgroundColor: "#1a237e", color: "white", fontSize: "11px" }}
+                />
+              </Box>
+
+              <TableContainer
+                component={Paper}
+                elevation={1}
+                sx={{ maxHeight: 300, overflowY: "auto" }}
+              >
+                <Table size="small" stickyHeader>
+                  <TableHead>
+                    <TableRow sx={{ backgroundColor: "#f0f2f8" }}>
+                      <TableCell
+                        sx={{
+                          fontWeight: 700,
+                          color: "#1a237e",
+                          fontSize: "12px",
+                          py: 1,
+                          backgroundColor: "#f0f2f8",
+                        }}
+                      >
+                        Course ID
+                      </TableCell>
+                      <TableCell
+                        sx={{
+                          fontWeight: 700,
+                          color: "#1a237e",
+                          fontSize: "12px",
+                          py: 1,
+                          backgroundColor: "#f0f2f8",
+                        }}
+                      >
+                        Course Name
+                      </TableCell>
+                      <TableCell
+                        sx={{
+                          fontWeight: 700,
+                          color: "#1a237e",
+                          fontSize: "12px",
+                          py: 1,
+                          backgroundColor: "#f0f2f8",
+                        }}
+                      >
+                        Instructor
+                      </TableCell>
+                      <TableCell
+                        sx={{
+                          fontWeight: 700,
+                          color: "#1a237e",
+                          fontSize: "12px",
+                          py: 1,
+                          backgroundColor: "#f0f2f8",
+                        }}
+                      >
+                        Type
+                      </TableCell>
+                      <TableCell
+                        sx={{
+                          fontWeight: 700,
+                          color: "#1a237e",
+                          fontSize: "12px",
+                          py: 1,
+                          backgroundColor: "#f0f2f8",
+                        }}
+                      >
+                        Action
+                      </TableCell>
+                    </TableRow>
+                  </TableHead>
+                  <TableBody>
+                    {instructorSearchResults.map((course, idx) => {
+                      const prereqResult = checkPrerequisites(course);
+                      const prereqOk = prereqResult.passed;
+                      return (
+                        <TableRow
+                          key={course.courseId}
+                          hover
+                          sx={{
+                            backgroundColor: idx % 2 === 0 ? "#fff" : "#fafafa",
+                            "&:hover": { backgroundColor: "#e8eaf6" },
+                          }}
+                        >
+                          <TableCell
+                            sx={{ fontSize: "12px", fontWeight: 600, color: "#1a237e" }}
+                          >
+                            {course.courseId}
+                          </TableCell>
+                          <TableCell sx={{ fontSize: "12px" }}>{course.name}</TableCell>
+                          <TableCell sx={{ fontSize: "12px" }}>
+                            {course.teacherName}
+                          </TableCell>
+                          <TableCell>
+                            <Chip
+                              label={course.compulsory ? "Compulsory" : "Elective"}
+                              size="small"
+                              sx={{
+                                backgroundColor: "white",
+                                color: "black",
+                                fontSize: "10px",
+                                height: "18px",
+                                border: "1px solid black",
+                              }}
+                            />
+                          </TableCell>
+                          <TableCell>
+                            <Button
+                              onClick={() => {
+                                if (!prereqOk) {
+                                  showPrereqAlert(prereqResult.failedCourses);
+                                  return;
+                                }
+                                handleInstructorResultSelect(course);
+                              }}
+                              title={
+                                !prereqOk
+                                  ? `Prerequisites not cleared: ${prereqResult.failedCourses
+                                      .map((f) => f.courseName)
+                                      .join(", ")}`
+                                  : "Select this course"
+                              }
+                              style={{
+                                color: "white",
+                                backgroundColor: prereqOk ? "#1a237e" : "#b81313ff",
+                                padding: "2px 10px",
+                                fontSize: "11px",
+                                borderRadius: "4px",
+                                border: "none",
+                                cursor: prereqOk ? "pointer" : "not-allowed",
+                                whiteSpace: "nowrap",
+                              }}
+                            >
+                              {prereqOk ? "Select" : "Locked"}
+                            </Button>
+                          </TableCell>
+                        </TableRow>
+                      );
+                    })}
+                  </TableBody>
+                </Table>
+              </TableContainer>
+            </Box>
+          )}
+
+          {/* No results message */}
+          {instructorSearchTerm.trim() !== "" &&
+            instructorSearchResults.length === 0 && (
+              <Typography
+                sx={{
+                  fontSize: "13px",
+                  color: "#888",
+                  mt: 2,
+                  textAlign: "center",
+                }}
+              >
+                No courses found for "{instructorSearchTerm}". Please try a different name.
+              </Typography>
+            )}
+        </DialogContent>
+
+        <DialogActions sx={{ mt: 1 }}>
           <Button
             onClick={() => {
-              setIsSimpleSearchDialogOpen(false);
-              setSearchTerm("");
+              setIsInstructorSearchDialogOpen(false);
+              setInstructorSearchTerm("");
+              setInstructorSearchResults([]);
+            }}
+            style={{
+              color: "#1a237e",
+              border: "1px solid #1a237e",
+              padding: "4px 16px",
+              borderRadius: "4px",
+              backgroundColor: "transparent",
+              fontSize: "13px",
             }}
           >
-            Cancel
+            Close
           </Button>
         </DialogActions>
       </Dialog>
