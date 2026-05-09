@@ -111,11 +111,11 @@ function TimeTable({ user }) {
   const [additionalCourses, setAdditionalCourses] = useState([]);
   const [additionalTimetable, setAdditionalTimetable] = useState([]);
 
-  // ✅ NEW: Search results state for results dialog
+  // Search results state for results dialog
   const [searchResults, setSearchResults] = useState([]);
   const [isResultsDialogOpen, setIsResultsDialogOpen] = useState(false);
 
-  // ✅ Snackbar / alert state for prerequisite errors
+  // Snackbar / alert state for prerequisite errors
   const [prereqAlert, setPrereqAlert] = useState({ open: false, message: "" });
 
   // ─────────────────────────────────────────────────────────────
@@ -171,7 +171,7 @@ function TimeTable({ user }) {
     return { passed: true };
   };
 
-  // ✅ Alert dikhane ka helper
+  // Alert dikhane ka helper
   const showPrereqAlert = (failedCourses) => {
     const courseList = failedCourses
       .map(
@@ -344,7 +344,7 @@ function TimeTable({ user }) {
   };
 
   // ─────────────────────────────────────────────────────────────
-  // ✅ addCourseFromSearch — search results dialog se course add karne ka function
+  // addCourseFromSearch — search results dialog se course add karne ka function
   // Prerequisites check + timetable update + both dialogs close
   // ─────────────────────────────────────────────────────────────
   const addCourseFromSearch = (course) => {
@@ -387,28 +387,6 @@ function TimeTable({ user }) {
     resetSearchFields();
     setIsSearchDialogOpen(false);
     setIsResultsDialogOpen(false);
-  };
-
-  // ✅ onAdd handler factory — prerequisites check ke saath
-  const makeOnAdd = (course) => {
-    if (!isCurrentOrLatestSemester) return null;
-
-    return () => {
-      const result = checkPrerequisites(course);
-
-      if (!result.passed) {
-        showPrereqAlert(result.failedCourses);
-        return;
-      }
-
-      setPlannedCourses((prev) => ({
-        ...prev,
-        [selectedSchedule.name]: [
-          ...(prev[selectedSchedule.name] || []),
-          course.courseId,
-        ],
-      }));
-    };
   };
 
   return (
@@ -751,11 +729,23 @@ function TimeTable({ user }) {
                               onAdd={
                                 isCurrentOrLatestSemester && prereqPassed
                                   ? () => {
+                                      // ✅ FIX: plannedCourses + plannedTimetable dono update karo
                                       setPlannedCourses((prev) => ({
                                         ...prev,
                                         [selectedSchedule.name]: [
                                           ...(prev[selectedSchedule.name] || []),
                                           course.courseId,
+                                        ],
+                                      }));
+
+                                      const timetableEntries = baseTimetable.filter(
+                                        (entry) => entry.subjectId === course.courseId
+                                      );
+                                      setPlannedTimetable((prev) => ({
+                                        ...prev,
+                                        [selectedSchedule.name]: [
+                                          ...(prev[selectedSchedule.name] || []),
+                                          ...timetableEntries,
                                         ],
                                       }));
                                     }
@@ -991,7 +981,7 @@ function TimeTable({ user }) {
         </DialogTitle>
 
         <DialogContent sx={{ pb: 0 }}>
-          {/* ── Three plain text fields (no autocomplete) ── */}
+          {/* Three plain text fields */}
           <Box sx={{ display: "flex", gap: 2 }}>
             {/* Course Code */}
             <Box>
@@ -1032,11 +1022,37 @@ function TimeTable({ user }) {
               />
             </Box>
           </Box>
-           <DialogActions>
-          <Button >
-            Search
-          </Button>
+
+          {/* ✅ Search button — sirf search karta hai, results dialog kholta hai */}
+          <DialogActions>
+            <Button
+              onClick={() => {
+                const codeFilter = courseCode.trim().toLowerCase();
+                const nameFilter = courseName.trim().toLowerCase();
+                const instructorFilter = instructorName.trim().toLowerCase();
+
+                const results = allCourses.filter((c) => {
+                  if (c.semester !== selectedSemester) return false;
+                  const matchCode = !codeFilter || c.courseId.toLowerCase().includes(codeFilter);
+                  const matchName = !nameFilter || c.name.toLowerCase().includes(nameFilter);
+                  const matchInstructor =
+                    !instructorFilter || c.teacherName.toLowerCase().includes(instructorFilter);
+                  return matchCode && matchName && matchInstructor;
+                });
+
+                if (results.length === 0) {
+                  alert("No courses found matching your search. Please refine your filters.");
+                  return;
+                }
+
+                setSearchResults(results);
+                setIsResultsDialogOpen(true);
+              }}
+            >
+              Search
+            </Button>
           </DialogActions>
+
           {/* Day checkboxes */}
           <Typography sx={{ fontSize: "0.875rem", fontWeight: 600 }}>Day</Typography>
           <Box
@@ -1163,50 +1179,29 @@ function TimeTable({ user }) {
           </Box>
         </DialogContent>
 
+        {/* ✅ Add Course button — sirf timetable mein add karta hai */}
         <DialogActions>
           <Button
             onClick={() => {
-              const codeFilter = courseCode.trim().toLowerCase();
-              const nameFilter = courseName.trim().toLowerCase();
-              const instructorFilter = instructorName.trim().toLowerCase();
-
-              // If all three fields are fully filled (user selected from results dialog),
-              // find the exact course and add it directly
-              if (codeFilter && nameFilter && instructorFilter) {
-                const exactMatch = allCourses.find(
-                  (c) =>
-                    c.semester === selectedSemester &&
-                    c.courseId.toLowerCase() === codeFilter &&
-                    c.name.toLowerCase() === nameFilter &&
-                    c.teacherName.toLowerCase() === instructorFilter
-                );
-                if (exactMatch) {
-                  addCourseFromSearch(exactMatch);
-                  return;
-                }
-              }
-
-              // Otherwise: search and show results dialog
-              const results = allCourses.filter((c) => {
-                if (c.semester !== selectedSemester) return false;
-                const matchCode =
-                  !codeFilter || c.courseId.toLowerCase().includes(codeFilter);
-                const matchName =
-                  !nameFilter || c.name.toLowerCase().includes(nameFilter);
-                const matchInstructor =
-                  !instructorFilter ||
-                  c.teacherName.toLowerCase().includes(instructorFilter);
-                return matchCode && matchName && matchInstructor;
-              });
-
-              if (results.length === 0) {
-                alert("No courses found matching your search. Please refine your filters.");
+              if (!courseCode.trim() || !courseName.trim() || !instructorName.trim()) {
+                alert("Pehle Search karein aur course select karein.");
                 return;
               }
 
-              // Show results dialog for user to select from
-              setSearchResults(results);
-              setIsResultsDialogOpen(true);
+              const exactMatch = allCourses.find(
+                (c) =>
+                  c.semester === selectedSemester &&
+                  c.courseId.toLowerCase() === courseCode.trim().toLowerCase() &&
+                  c.name.toLowerCase() === courseName.trim().toLowerCase() &&
+                  c.teacherName.toLowerCase() === instructorName.trim().toLowerCase()
+              );
+
+              if (!exactMatch) {
+                alert("Course not found. Please search and select a course first.");
+                return;
+              }
+
+              addCourseFromSearch(exactMatch);
             }}
           >
             Add Course
@@ -1243,7 +1238,7 @@ function TimeTable({ user }) {
         </Box>
       </Dialog>
 
-      {/* ── ✅ NEW: Search Results Dialog ── */}
+      {/* ── Search Results Dialog ── */}
       <Dialog
         open={isResultsDialogOpen}
         onClose={() => setIsResultsDialogOpen(false)}
@@ -1270,9 +1265,7 @@ function TimeTable({ user }) {
           <TableContainer component={Paper} elevation={0}>
             <Table size="small">
               <TableHead>
-                <TableRow
-                  sx={{ backgroundColor: "#f0f2f8" }}
-                >
+                <TableRow sx={{ backgroundColor: "#f0f2f8" }}>
                   <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
                     Course ID
                   </TableCell>
@@ -1304,18 +1297,14 @@ function TimeTable({ user }) {
                       sx={{
                         backgroundColor: idx % 2 === 0 ? "#fff" : "#fafafa",
                         "&:hover": { backgroundColor: "#e8eaf6" },
-                        color: "black"
+                        color: "black",
                       }}
                     >
                       <TableCell sx={{ fontSize: "13px", fontWeight: 600, color: "#1a237e" }}>
                         {course.courseId}
                       </TableCell>
-                      <TableCell sx={{ fontSize: "13px" }}>
-                        {course.name}
-                      </TableCell>
-                      <TableCell sx={{ fontSize: "13px" }}>
-                        {course.teacherName}
-                      </TableCell>
+                      <TableCell sx={{ fontSize: "13px" }}>{course.name}</TableCell>
+                      <TableCell sx={{ fontSize: "13px" }}>{course.teacherName}</TableCell>
                       <TableCell sx={{ fontSize: "13px", textAlign: "center" }}>
                         {course.creditHours}
                       </TableCell>
@@ -1354,11 +1343,10 @@ function TimeTable({ user }) {
                               showPrereqAlert(prereqResult.failedCourses);
                               return;
                             }
-                            // Populate the search fields in the main dialog
+                            // Fields fill karo, results dialog band karo
                             setCourseCode(course.courseId);
                             setCourseName(course.name);
                             setInstructorName(course.teacherName);
-                            // Close only the results dialog; main search dialog stays open
                             setIsResultsDialogOpen(false);
                           }}
                           title={
@@ -1379,7 +1367,7 @@ function TimeTable({ user }) {
                             whiteSpace: "nowrap",
                           }}
                         >
-                          {prereqOk ? "Select" : " Locked"}
+                          {prereqOk ? "Select" : "Locked"}
                         </Button>
                       </TableCell>
                     </TableRow>
