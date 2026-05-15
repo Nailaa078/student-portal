@@ -37,7 +37,15 @@ import {
   Chip,
   Snackbar,
   Alert,
+  IconButton,
+  Divider,
+  Tooltip,
 } from "@mui/material";
+
+// MUI Icons
+import CloseIcon from "@mui/icons-material/Close";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import InfoIcon from "@mui/icons-material/Info";
 
 // Styles
 import "../components/extra.css";
@@ -109,13 +117,17 @@ function TimeTable({ user }) {
   const [searchResults, setSearchResults] = useState([]);
   const [isResultsDialogOpen, setIsResultsDialogOpen] = useState(false);
 
-  // ✅ Instructor search dialog states
+  // Instructor search dialog states
   const [isInstructorSearchDialogOpen, setIsInstructorSearchDialogOpen] = useState(false);
   const [instructorSearchTerm, setInstructorSearchTerm] = useState("");
   const [instructorSearchResults, setInstructorSearchResults] = useState([]);
 
   // Snackbar / alert state for prerequisite errors
   const [prereqAlert, setPrereqAlert] = useState({ open: false, message: "" });
+
+  // ── NEW: Course Details dialog (opened by clicking a result row) ──
+  const [selectedResultCourse, setSelectedResultCourse] = useState(null);
+  const [selectedResultTimetable, setSelectedResultTimetable] = useState([]);
 
   // ─────────────────────────────────────────────────────────────
   // Prerequisites check
@@ -344,7 +356,7 @@ function TimeTable({ user }) {
     setIsResultsDialogOpen(false);
   };
 
-  // ✅ Instructor search — partial match
+  // Instructor search — partial match
   const handleInstructorSearch = () => {
     const term = instructorSearchTerm.trim().toLowerCase();
     if (!term) {
@@ -360,7 +372,7 @@ function TimeTable({ user }) {
     }
   };
 
-  // ✅ Instructor result select — fill main search fields
+  // Instructor result select — fill main search fields
   const handleInstructorResultSelect = (course) => {
     setCourseCode(course.courseId);
     setCourseName(course.name);
@@ -368,6 +380,13 @@ function TimeTable({ user }) {
     setInstructorSearchResults([]);
     setInstructorSearchTerm("");
     setIsInstructorSearchDialogOpen(false);
+  };
+
+  // ── Helper: open course details dialog from a result row ──
+  const openCourseDetails = (course) => {
+    const tt = baseTimetable.filter((e) => e.subjectId === course.courseId);
+    setSelectedResultCourse(course);
+    setSelectedResultTimetable(tt);
   };
 
   return (
@@ -701,7 +720,6 @@ function TimeTable({ user }) {
                               onAdd={
                                 isCurrentOrLatestSemester && prereqPassed
                                   ? () => {
-                                      // ✅ FIX: plannedCourses + plannedTimetable dono update
                                       setPlannedCourses((prev) => ({
                                         ...prev,
                                         [selectedSchedule.name]: [
@@ -987,7 +1005,7 @@ function TimeTable({ user }) {
             </Box>
           </Box>
 
-          {/* Search button — sirf results dialog kholta hai */}
+          {/* Search button */}
           <DialogActions>
             <Button
               onClick={() => {
@@ -1148,12 +1166,12 @@ function TimeTable({ user }) {
           </Box>
         </DialogContent>
 
-        {/* Add Course button — sirf timetable mein add karta hai */}
+        {/* Add Course button */}
         <DialogActions>
           <Button
             onClick={() => {
               if (!courseCode.trim() || !courseName.trim() || !instructorName.trim()) {
-                alert("Pehle Search karein aur course select karein.");
+                alert("Please fill in all fields.");
                 return;
               }
               const exactMatch = allCourses.find(
@@ -1181,7 +1199,7 @@ function TimeTable({ user }) {
           with (%).
         </Typography>
 
-        {/* ✅ Search by Instructor link */}
+        {/* Search by Instructor link */}
         <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap", p: 1, mb: 2 }}>
           <Link
             href="#"
@@ -1204,7 +1222,7 @@ function TimeTable({ user }) {
         </Box>
       </Dialog>
 
-      {/* ── Search Results Dialog (main search se) ── */}
+      {/* ── Search Results Dialog ── */}
       <Dialog
         open={isResultsDialogOpen}
         onClose={() => setIsResultsDialogOpen(false)}
@@ -1225,7 +1243,7 @@ function TimeTable({ user }) {
             />
           </Box>
           <Typography variant="body2" sx={{ color: "black", mt: 0.5, fontSize: "13px" }}>
-            Select a course to populate the search fields, then click "Add Course" to confirm
+            Click a row to view course details, or use the Select button to add
           </Typography>
         </DialogTitle>
 
@@ -1234,34 +1252,22 @@ function TimeTable({ user }) {
             <Table size="small">
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#f0f2f8" }}>
-                  <TableCell
-                    sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}
-                  >
+                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
                     Course ID
                   </TableCell>
-                  <TableCell
-                    sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}
-                  >
+                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
                     Course Name
                   </TableCell>
-                  <TableCell
-                    sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}
-                  >
+                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
                     Instructor
                   </TableCell>
-                  <TableCell
-                    sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}
-                  >
+                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
                     Credits
                   </TableCell>
-                  <TableCell
-                    sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}
-                  >
+                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
                     Type
                   </TableCell>
-                  <TableCell
-                    sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}
-                  >
+                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>
                     Action
                   </TableCell>
                 </TableRow>
@@ -1274,14 +1280,14 @@ function TimeTable({ user }) {
                     <TableRow
                       key={course.courseId}
                       hover
+                      onClick={() => openCourseDetails(course)}
                       sx={{
                         backgroundColor: idx % 2 === 0 ? "#fff" : "#fafafa",
                         "&:hover": { backgroundColor: "#e8eaf6" },
+                        cursor: "pointer",
                       }}
                     >
-                      <TableCell
-                        sx={{ fontSize: "13px", fontWeight: 600, color: "#1a237e" }}
-                      >
+                      <TableCell sx={{ fontSize: "13px", fontWeight: 600, color: "#1a237e" }}>
                         {course.courseId}
                       </TableCell>
                       <TableCell sx={{ fontSize: "13px" }}>{course.name}</TableCell>
@@ -1304,7 +1310,8 @@ function TimeTable({ user }) {
                       </TableCell>
                       <TableCell>
                         <Button
-                          onClick={() => {
+                          onClick={(e) => {
+                            e.stopPropagation(); // prevent row click from firing
                             if (!prereqOk) {
                               showPrereqAlert(prereqResult.failedCourses);
                               return;
@@ -1360,7 +1367,7 @@ function TimeTable({ user }) {
         </DialogActions>
       </Dialog>
 
-      {/* ── ✅ Search by Instructor Dialog — partial match + live results list ── */}
+      {/* ── Search by Instructor Dialog ── */}
       <Dialog
         open={isInstructorSearchDialogOpen}
         onClose={() => {
@@ -1376,14 +1383,12 @@ function TimeTable({ user }) {
         </DialogTitle>
 
         <DialogContent sx={{ pb: 0 }}>
-
           <Box sx={{ display: "flex", gap: 1, alignItems: "flex-end" }}>
             <TextField
               value={instructorSearchTerm}
               onChange={(e) => {
                 const val = e.target.value;
                 setInstructorSearchTerm(val);
-                // ✅ Live search as user types
                 const term = val.trim().toLowerCase();
                 if (term) {
                   setInstructorSearchResults(
@@ -1403,7 +1408,6 @@ function TimeTable({ user }) {
               fullWidth
               sx={{ mt: 1 }}
             />
-            
           </Box>
 
           {instructorSearchResults.length > 0 && (
@@ -1427,59 +1431,19 @@ function TimeTable({ user }) {
                 <Table size="small" stickyHeader>
                   <TableHead>
                     <TableRow sx={{ backgroundColor: "#f0f2f8" }}>
-                      <TableCell
-                        sx={{
-                          fontWeight: 700,
-                          color: "#1a237e",
-                          fontSize: "12px",
-                          py: 1,
-                          backgroundColor: "#f0f2f8",
-                        }}
-                      >
+                      <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "12px", py: 1, backgroundColor: "#f0f2f8" }}>
                         Course ID
                       </TableCell>
-                      <TableCell
-                        sx={{
-                          fontWeight: 700,
-                          color: "#1a237e",
-                          fontSize: "12px",
-                          py: 1,
-                          backgroundColor: "#f0f2f8",
-                        }}
-                      >
+                      <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "12px", py: 1, backgroundColor: "#f0f2f8" }}>
                         Course Name
                       </TableCell>
-                      <TableCell
-                        sx={{
-                          fontWeight: 700,
-                          color: "#1a237e",
-                          fontSize: "12px",
-                          py: 1,
-                          backgroundColor: "#f0f2f8",
-                        }}
-                      >
+                      <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "12px", py: 1, backgroundColor: "#f0f2f8" }}>
                         Instructor
                       </TableCell>
-                      <TableCell
-                        sx={{
-                          fontWeight: 700,
-                          color: "#1a237e",
-                          fontSize: "12px",
-                          py: 1,
-                          backgroundColor: "#f0f2f8",
-                        }}
-                      >
+                      <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "12px", py: 1, backgroundColor: "#f0f2f8" }}>
                         Type
                       </TableCell>
-                      <TableCell
-                        sx={{
-                          fontWeight: 700,
-                          color: "#1a237e",
-                          fontSize: "12px",
-                          py: 1,
-                          backgroundColor: "#f0f2f8",
-                        }}
-                      >
+                      <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "12px", py: 1, backgroundColor: "#f0f2f8" }}>
                         Action
                       </TableCell>
                     </TableRow>
@@ -1492,20 +1456,18 @@ function TimeTable({ user }) {
                         <TableRow
                           key={course.courseId}
                           hover
+                          onClick={() => openCourseDetails(course)}
                           sx={{
                             backgroundColor: idx % 2 === 0 ? "#fff" : "#fafafa",
                             "&:hover": { backgroundColor: "#e8eaf6" },
+                            cursor: "pointer",
                           }}
                         >
-                          <TableCell
-                            sx={{ fontSize: "12px", fontWeight: 600, color: "#1a237e" }}
-                          >
+                          <TableCell sx={{ fontSize: "12px", fontWeight: 600, color: "#1a237e" }}>
                             {course.courseId}
                           </TableCell>
                           <TableCell sx={{ fontSize: "12px" }}>{course.name}</TableCell>
-                          <TableCell sx={{ fontSize: "12px" }}>
-                            {course.teacherName}
-                          </TableCell>
+                          <TableCell sx={{ fontSize: "12px" }}>{course.teacherName}</TableCell>
                           <TableCell>
                             <Chip
                               label={course.compulsory ? "Compulsory" : "Elective"}
@@ -1521,7 +1483,8 @@ function TimeTable({ user }) {
                           </TableCell>
                           <TableCell>
                             <Button
-                              onClick={() => {
+                              onClick={(e) => {
+                                e.stopPropagation(); // prevent row click from firing
                                 if (!prereqOk) {
                                   showPrereqAlert(prereqResult.failedCourses);
                                   return;
@@ -1558,16 +1521,10 @@ function TimeTable({ user }) {
             </Box>
           )}
 
-          {/* No results message */}
           {instructorSearchTerm.trim() !== "" &&
             instructorSearchResults.length === 0 && (
               <Typography
-                sx={{
-                  fontSize: "13px",
-                  color: "#888",
-                  mt: 2,
-                  textAlign: "center",
-                }}
+                sx={{ fontSize: "13px", color: "#888", mt: 2, textAlign: "center" }}
               >
                 No courses found for "{instructorSearchTerm}". Please try a different name.
               </Typography>
@@ -1593,6 +1550,188 @@ function TimeTable({ user }) {
             Close
           </Button>
         </DialogActions>
+      </Dialog>
+
+      {/* ── Course Details Dialog (opens when any result row is clicked) ── */}
+      <Dialog
+        open={!!selectedResultCourse}
+        onClose={() => setSelectedResultCourse(null)}
+        maxWidth="md"
+        fullWidth
+      >
+        <DialogTitle sx={{ pb: 0 }}>
+          <Box display="flex" justifyContent="space-between" alignItems="center">
+            <Typography>
+              Course Details — {selectedResultCourse?.courseId} {selectedResultCourse?.name}
+            </Typography>
+            <IconButton onClick={() => setSelectedResultCourse(null)}>
+              <CloseIcon />
+            </IconButton>
+          </Box>
+        </DialogTitle>
+
+        <DialogContent>
+          {/* Match banner */}
+          <Box
+            sx={{
+              bgcolor: "rgba(0,255,0,0.1)",
+              p: 1,
+              mb: 1,
+              borderRadius: 1,
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            <CheckCircleIcon sx={{ color: "green", mr: 1 }} />
+            <Typography sx={{ fontSize: "0.85rem" }}>1 match found</Typography>
+          </Box>
+
+          {/* Details table */}
+          <TableContainer component={Paper}>
+            <Table>
+              <TableHead>
+                <TableRow>
+                  <TableCell sx={{ p: 1 }}>Department</TableCell>
+                  <TableCell sx={{ p: 1 }}>Instructor</TableCell>
+                  <TableCell sx={{ p: 1 }}>Delivery Mode</TableCell>
+                  <TableCell sx={{ p: 1 }}>Special Permission</TableCell>
+                  <TableCell sx={{ p: 1 }}>Max-Enroll</TableCell>
+                  <TableCell sx={{ p: 1 }}>Wait List</TableCell>
+                  <TableCell sx={{ p: 1 }}>Credit Hours</TableCell>
+                  <TableCell sx={{ p: 1 }}>A.D.W</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                <TableRow>
+                  <TableCell sx={{ p: 1 }}>{user.department}</TableCell>
+                  <TableCell sx={{ p: 1 }}>{selectedResultCourse?.teacherName}</TableCell>
+
+                 
+                  <TableCell sx={{ p: 1 }}>IRP</TableCell>
+                  <TableCell sx={{ p: 1 }}>
+                    {selectedResultCourse?.specialPermission ? "Yes" : "No"}
+                  </TableCell>
+                  <TableCell sx={{ p: 1 }}>{selectedResultCourse?.maxEnrollment}</TableCell>
+                  <TableCell sx={{ p: 1 }}>{selectedResultCourse?.waitList?.length ?? 0}</TableCell>
+                  <TableCell sx={{ p: 1 }}>{selectedResultCourse?.creditHours}</TableCell>
+                  <TableCell sx={{ p: 1 }}>
+                    <Tooltip
+                      arrow
+                      placement="bottom-start"
+                      componentsProps={{
+                        tooltip: {
+                          sx: {
+                            bgcolor: "background.paper",
+                            color: "text.primary",
+                            border: "1px solid",
+                            borderColor: "divider",
+                            borderRadius: 2,
+                            p: 1.5,
+                            boxShadow: 3,
+                            minWidth: 320,
+                          },
+                        },
+                        arrow: {
+                          sx: {
+                            color: "background.paper",
+                            "&::before": { border: "1px solid", borderColor: "divider" },
+                          },
+                        },
+                      }}
+                      title={
+                        <Box>
+                          <Typography
+                            variant="subtitle2"
+                            sx={{ fontWeight: 600, color: "text.primary", mb: 0.5 }}
+                          >
+                            Registration Period
+                          </Typography>
+                          <Divider sx={{ mb: 1 }} />
+                          <Box sx={{ display: "flex", flexDirection: "column", gap: 0.75 }}>
+                            <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
+                              <Typography variant="body2" sx={{ color: "text.secondary", whiteSpace: "nowrap" }}>
+                                Course Add Period:
+                              </Typography>
+                              <Typography variant="body2" sx={{ color: "text.primary" }}>
+                                {selectedResultCourse?.courseAddPeriod}
+                              </Typography>
+                            </Box>
+                            <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
+                              <Typography variant="body2" sx={{ color: "text.secondary", whiteSpace: "nowrap" }}>
+                                Course Drop Period:
+                              </Typography>
+                              <Typography variant="body2" sx={{ color: "text.primary" }}>
+                                {selectedResultCourse?.courseDropPeriod}
+                              </Typography>
+                            </Box>
+                            <Divider sx={{ my: 0.5 }} />
+                            <Box sx={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
+                              <Typography variant="body2" sx={{ color: "text.secondary", whiteSpace: "nowrap" }}>
+                                Course Withdrawal Deadline:
+                              </Typography>
+                              <Typography variant="body2" sx={{ color: "text.primary" }}>
+                                {selectedResultCourse?.courseWithdrawalDeadline}
+                              </Typography>
+                            </Box>
+                          </Box>
+                        </Box>
+                      }
+                    >
+                      <InfoIcon sx={{ color: "action.active", cursor: "pointer" }} />
+                    </Tooltip>
+                  </TableCell>
+                </TableRow>
+              </TableBody>
+            </Table>
+          </TableContainer>
+
+          {/* Prerequisites banner */}
+          <Box
+            sx={{
+              bgcolor: "rgba(0,255,0,0.1)",
+              p: 1,
+              mb: 1,
+              borderRadius: 1,
+              display: "flex",
+              alignItems: "center",
+              mt: 2,
+            }}
+          >
+            <CheckCircleIcon sx={{ color: "green", mr: 1 }} />
+            <Typography sx={{ fontSize: "0.85rem" }}>
+              You have completed the necessary prerequisites.
+            </Typography>
+          </Box>
+
+          {/* Description */}
+          <Box display="flex" flexDirection="row" sx={{ mb: 2 }}>
+            <Typography variant="h6" sx={{ mb: 1, mr: 2 }}>
+              Description
+            </Typography>
+            <Typography variant="body1" sx={{ ml: 1, mb: 1, fontSize: "0.875rem" }}>
+              {selectedResultCourse?.description}
+            </Typography>
+          </Box>
+
+          {/* Course profile */}
+          <Box sx={{ m: 1 }}>
+            <Typography variant="body2">Course Level: Undergraduate</Typography>
+            <Typography variant="body2" sx={{ fontWeight: "bold" }}>
+              Course Profile:
+            </Typography>
+            <Typography variant="body2">Key Topic: _ _ _</Typography>
+            <Typography variant="body2">Prerequest: _ _ _</Typography>
+            <Typography variant="body2">Knowledge: _ _ _</Typography>
+            <Typography variant="body2">Course Relevance: _ _ _</Typography>
+            <Typography variant="body2">Course Goal: _ _ _</Typography>
+            <Typography variant="body2">Assessment: _ _ _</Typography>
+            <Typography variant="body2">Structure: _ _ _</Typography>
+            <Typography variant="body2">Learning: _ _ _</Typography>
+            <Typography variant="body2">Resource: _ _ _</Typography>
+            <Typography variant="body2">Extra Time: _ _ _</Typography>
+            <Typography variant="body2">Commitment: _ _ _</Typography>
+          </Box>
+        </DialogContent>
       </Dialog>
     </>
   );

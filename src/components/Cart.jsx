@@ -338,10 +338,10 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
             </Typography>
           </Box>
           <Box display={"flex"} flexDirection={"row"} sx={{ mb: 2 }}>
-            <Typography variant="h6" sx={{ mb: 1, mr: 5 }}>
+            <Typography variant="h6" sx={{ mb: 1, mr: 2 }}>
               Description
             </Typography>
-            <Typography variant="body1" sx={{ ml: 3, fontSize: "0.875rem" }}>
+            <Typography variant="body1" sx={{ ml: 1, mb: 1, fontSize: "0.875rem" }}>
               {course.description}
             </Typography>
           </Box>
