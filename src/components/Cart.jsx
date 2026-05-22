@@ -33,6 +33,7 @@ import PersonIcon from "@mui/icons-material/Person";
 import InfoIcon from "@mui/icons-material/Info";
 import CloseIcon from "@mui/icons-material/Close";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import CancelIcon from "@mui/icons-material/Cancel";
 import LockIcon from "@mui/icons-material/Lock";
 
 // Assets
@@ -42,8 +43,58 @@ import teacherFemale from "../assets/teacher.avif";
 // ─────────────────────────────────────────────────────────────
 // Shared exported component — used in CourseCard & TimeTable
 // ─────────────────────────────────────────────────────────────
-export function CourseDetailsDialog({ course, timetable = [], department, open, onClose }) {
+export function CourseDetailsDialog({ course, timetable = [], department, open, onClose, user, StudentsData }) {
   if (!course) return null;
+
+  // Check prerequisites dynamically
+  const checkPrerequisites = () => {
+    if (!course.prerequisites || course.prerequisites.length === 0) {
+      return { passed: true };
+    }
+    
+    if (!user || !StudentsData?.results) {
+      return { passed: true };
+    }
+
+    const studentResult = StudentsData.results.find(
+      (r) => r.studentId === user?.studentIdNumber || r.name === user?.name
+    );
+    
+    if (!studentResult) return { passed: true };
+
+    const allCompletedSubjects = studentResult.semesters.flatMap(
+      (sem) => sem.subjects || []
+    );
+    const failedCourses = [];
+
+    for (const prereqId of course.prerequisites) {
+      const prereqCourse = StudentsData.courses.find((c) => c.courseId === prereqId);
+      if (!prereqCourse) continue;
+      const subjectResult = allCompletedSubjects.find(
+        (s) => s.subject === prereqCourse.name
+      );
+      if (
+        !subjectResult ||
+        subjectResult.marks === "-" ||
+        Number(subjectResult.marks) < 50
+      ) {
+        failedCourses.push({
+          courseId: prereqId,
+          courseName: prereqCourse.name,
+          marks:
+            subjectResult && subjectResult.marks !== "-"
+              ? subjectResult.marks
+              : "N/A",
+        });
+      }
+    }
+
+    if (failedCourses.length > 0) return { passed: false, failedCourses };
+    return { passed: true };
+  };
+
+  const prereqResult = checkPrerequisites();
+  const hasPrerequisites = course.prerequisites && course.prerequisites.length > 0;
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
@@ -81,8 +132,6 @@ export function CourseDetailsDialog({ course, timetable = [], department, open, 
               <TableRow>
                 <TableCell sx={{ p: 1 }}>Department</TableCell>
                 <TableCell sx={{ p: 1 }}>Instructor</TableCell>
-                <TableCell sx={{ p: 1 }}>Day</TableCell>
-                <TableCell sx={{ p: 1 }}>Time</TableCell>
                 <TableCell sx={{ p: 1 }}>Delivery Mode</TableCell>
                 <TableCell sx={{ p: 1 }}>Special Permission</TableCell>
                 <TableCell sx={{ p: 1 }}>Max-Enroll</TableCell>
@@ -95,12 +144,6 @@ export function CourseDetailsDialog({ course, timetable = [], department, open, 
               <TableRow>
                 <TableCell sx={{ p: 1 }}>{department}</TableCell>
                 <TableCell sx={{ p: 1 }}>{course.teacherName}</TableCell>
-                <TableCell sx={{ p: 1 }}>
-                  {timetable.map((e) => e.day).join(", ") || "N/A"}
-                </TableCell>
-                <TableCell sx={{ p: 1 }}>
-                  {timetable.map((e) => e.time).join(", ") || "N/A"}
-                </TableCell>
                 <TableCell sx={{ p: 1 }}>IRP</TableCell>
                 <TableCell sx={{ p: 1 }}>{course.specialPermission ? "Yes" : "No"}</TableCell>
                 <TableCell sx={{ p: 1 }}>{course.maxEnrollment}</TableCell>
@@ -189,23 +232,48 @@ export function CourseDetailsDialog({ course, timetable = [], department, open, 
           </Table>
         </TableContainer>
 
-        {/* Prerequisites banner */}
-        <Box
-          sx={{
-            bgcolor: "rgba(0,255,0,0.1)",
-            p: 1,
-            mb: 1,
-            borderRadius: 1,
-            display: "flex",
-            alignItems: "center",
-            mt: 2,
-          }}
-        >
-          <CheckCircleIcon sx={{ color: "green", mr: 1 }} />
-          <Typography sx={{ fontSize: "0.85rem" }}>
-            You have completed the necessary prerequisites.
-          </Typography>
-        </Box>
+        {/* Prerequisites banner - Dynamic based on check */}
+        {hasPrerequisites ? (
+          <Box
+            sx={{
+              bgcolor: prereqResult.passed ? "rgba(0,255,0,0.1)" : "rgba(255,0,0,0.1)",
+              p: 1,
+              mb: 1,
+              borderRadius: 1,
+              display: "flex",
+              alignItems: "center",
+              mt: 2,
+            }}
+          >
+            {prereqResult.passed ? (
+              <CheckCircleIcon sx={{ color: "green", mr: 1 }} />
+            ) : (
+              <CancelIcon sx={{ color: "red", mr: 1 }} />
+            )}
+            <Typography sx={{ fontSize: "0.85rem" }}>
+              {prereqResult.passed
+                ? "You have completed the necessary prerequisites."
+                : `Prerequisites not cleared: ${prereqResult.failedCourses?.map(fc => `${fc.courseName} (${fc.marks})`).join(", ")}`}
+            </Typography>
+          </Box>
+        ) : (
+          <Box
+            sx={{
+              bgcolor: "rgba(0,255,0,0.1)",
+              p: 1,
+              mb: 1,
+              borderRadius: 1,
+              display: "flex",
+              alignItems: "center",
+              mt: 2,
+            }}
+          >
+            <CheckCircleIcon sx={{ color: "green", mr: 1 }} />
+            <Typography sx={{ fontSize: "0.85rem" }}>
+              No prerequisites required for this course.
+            </Typography>
+          </Box>
+        )}
 
         {/* Description */}
         <Box display="flex" flexDirection="row" sx={{ mb: 2 }}>
@@ -243,13 +311,13 @@ export function CourseDetailsDialog({ course, timetable = [], department, open, 
 // ─────────────────────────────────────────────────────────────
 // CourseCard
 // ─────────────────────────────────────────────────────────────
-function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSelect, department }) {
-  const { darkMode } = useTheme();
-  const [expanded, setExpanded] = useState(false);
-  const [open, setOpen] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
+function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSelect, department, user, StudentsData, isLockedOverride = false }) {
+   const { darkMode } = useTheme();
+   const [expanded, setExpanded] = useState(false);
+   const [open, setOpen] = useState(false);
+   const [isHovered, setIsHovered] = useState(false);
 
-  const isLocked = !isAdded && onAdd === null && !course.compulsory;
+   const isLocked = isLockedOverride || (!isAdded && onAdd === null && !course.compulsory);
 
   const cardSx = {
     borderRadius: 3,
@@ -395,6 +463,8 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
         course={course}
         timetable={timetable}
         department={department}
+        user={user}
+        StudentsData={StudentsData}
       />
     </>
   );

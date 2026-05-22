@@ -223,9 +223,7 @@
       "teacherName": "Dr. Ahmed",
       "creditHours": 3,
       "compulsory": true,
-      "prerequisites": [
-        "C201"
-      ],
+      "prerequisites": [],
       "description": "Data Structures teaches efficient data organization and algorithm design.",
       "specialPermission": false,
       "maxEnrollment": 25,

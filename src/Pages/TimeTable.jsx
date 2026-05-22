@@ -190,15 +190,27 @@ function TimeTable({ user }) {
     (course) => course.semester === selectedSemester
   );
 
-  const compulsoryCourses = filteredCourses.filter((c) => c.compulsory === true);
-  const nonCompulsoryCourses = filteredCourses.filter((c) => c.compulsory === false);
+   const compulsoryCourses = filteredCourses.filter((c) => c.compulsory === true);
+   const nonCompulsoryCourses = filteredCourses.filter((c) => c.compulsory === false);
 
-  const baseTimetable = [...StudentsData.timetable, ...additionalTimetable];
+   // Split compulsory courses into those with met and unmet prerequisites
+   const compulsoryCoursesMet = [];
+   const compulsoryCoursesUnmet = []; // each element will be { course, failedCourses }
+   compulsoryCourses.forEach((course) => {
+     const prereqResult = checkPrerequisites(course);
+     if (prereqResult.passed) {
+       compulsoryCoursesMet.push(course);
+     } else {
+       compulsoryCoursesUnmet.push({ course, failedCourses: prereqResult.failedCourses });
+     }
+   });
 
-  const compulsoryCourseIds = compulsoryCourses.map((c) => c.courseId);
-  const compulsoryTimetableEntries = baseTimetable.filter((entry) =>
-    compulsoryCourseIds.includes(entry.subjectId)
-  );
+   const baseTimetable = [...StudentsData.timetable, ...additionalTimetable];
+
+   const compulsoryCourseIdsMet = compulsoryCoursesMet.map((c) => c.courseId);
+   const compulsoryTimetableEntries = baseTimetable.filter((entry) =>
+     compulsoryCourseIdsMet.includes(entry.subjectId)
+   );
 
   const filteredTimetable =
     selectedSchedule?.name === selectedSchedule?.term
@@ -214,38 +226,38 @@ function TimeTable({ user }) {
 
   const initializedSchedulesRef = useRef(new Set());
 
-  useEffect(() => {
-    if (!selectedSchedule) return;
-    const scheduleKey = selectedSchedule.name;
-    if (initializedSchedulesRef.current.has(scheduleKey)) return;
-    initializedSchedulesRef.current.add(scheduleKey);
-
-    if (isCurrentOrLatestSemester) {
-      const cIds = compulsoryCourses.map((c) => c.courseId);
-      const cEntries = baseTimetable.filter((entry) =>
-        cIds.includes(entry.subjectId)
-      );
-      setPlannedCourses((prev) => ({
-        ...prev,
-        [scheduleKey]: [...(prev[scheduleKey] || []), ...cIds],
-      }));
-      setPlannedTimetable((prev) => ({
-        ...prev,
-        [scheduleKey]: [...(prev[scheduleKey] || []), ...cEntries],
-      }));
-    } else {
-      setPlannedCourses((prev) => ({
-        ...prev,
-        [scheduleKey]: filteredCourses.map((c) => c.courseId),
-      }));
-    }
-  }, [
-    selectedSchedule,
-    isCurrentOrLatestSemester,
-    compulsoryCourses,
-    baseTimetable,
-    filteredCourses,
-  ]);
+   useEffect(() => {
+     if (!selectedSchedule) return;
+     const scheduleKey = selectedSchedule.name;
+     if (initializedSchedulesRef.current.has(scheduleKey)) return;
+     initializedSchedulesRef.current.add(scheduleKey);
+ 
+     if (isCurrentOrLatestSemester) {
+       const cIds = compulsoryCoursesMet.map((c) => c.courseId);
+       const cEntries = baseTimetable.filter((entry) =>
+         cIds.includes(entry.subjectId)
+       );
+       setPlannedCourses((prev) => ({
+         ...prev,
+         [scheduleKey]: [...(prev[scheduleKey] || []), ...cIds],
+       }));
+       setPlannedTimetable((prev) => ({
+         ...prev,
+         [scheduleKey]: [...(prev[scheduleKey] || []), ...cEntries],
+       }));
+     } else {
+       setPlannedCourses((prev) => ({
+         ...prev,
+         [scheduleKey]: filteredCourses.map((c) => c.courseId),
+       }));
+     }
+   }, [
+     selectedSchedule,
+     isCurrentOrLatestSemester,
+     compulsoryCoursesMet,
+     baseTimetable,
+     filteredCourses,
+   ]);
 
   const times = [
     "08:00-09:00",
@@ -642,39 +654,77 @@ function TimeTable({ user }) {
                     overflowY: "auto",
                   }}
                 >
-                  {compulsoryCourses.length > 0 && (
-                    <>
-                      <Typography
-                        variant="subtitle2"
-                        sx={{ color: "#1a237e", fontWeight: "bold", mb: 1, mt: 1 }}
-                      >
-                        Compulsory Courses
-                      </Typography>
-                      {compulsoryCourses.map((course) => {
-                        const timetable = baseTimetable.filter(
-                          (entry) => entry.subjectId === course.courseId
-                        );
-                        return (
-                          <div key={course.courseId} style={{ marginBottom: "8px" }}>
-                            <CourseCard
-                              course={course}
-                              color={
-                                selectedCourseId === course.courseId
-                                  ? subjectColors[course.courseId]
-                                  : lightenColor(subjectColors[course.courseId], 40)
-                              }
-                              selected={selectedCourseId === course.courseId}
-                              timetable={timetable}
-                              onAdd={null}
-                              isAdded={true}
-                              onSelect={() => setSelectedCourseId(course.courseId)}
-                              department={user.department}
-                            />
-                          </div>
-                        );
-                      })}
-                    </>
-                  )}
+                   {compulsoryCoursesMet.length > 0 && (
+                     <>
+                       <Typography
+                         variant="subtitle2"
+                         sx={{ color: "#1a237e", fontWeight: "bold", mb: 1, mt: 1 }}
+                       >
+                         Compulsory Courses
+                       </Typography>
+                       {compulsoryCoursesMet.map((course) => {
+                         const timetable = baseTimetable.filter(
+                           (entry) => entry.subjectId === course.courseId
+                         );
+                         return (
+                           <div key={course.courseId} style={{ marginBottom: "8px" }}>
+                             <CourseCard
+                               course={course}
+                               color={
+                                 selectedCourseId === course.courseId
+                                   ? subjectColors[course.courseId]
+                                   : lightenColor(subjectColors[course.courseId], 40)
+                               }
+                               selected={selectedCourseId === course.courseId}
+                               timetable={timetable}
+                               onAdd={null}
+                               isAdded={true}
+                               onSelect={() => setSelectedCourseId(course.courseId)}
+                               department={user.department}
+                               user={user}
+                               StudentsData={StudentsData}
+                             />
+                           </div>
+                         );
+                       })}
+                     </>
+                   )}
+                   {compulsoryCoursesUnmet.length > 0 && (
+                     <>
+                       <Typography
+                         variant="subtitle2"
+                         sx={{ color: "#1a237e", fontWeight: "bold", mb: 1, mt: 1 }}
+                       >
+                         Compulsory Courses (Prerequisites Not Met)
+                       </Typography>
+                       {compulsoryCoursesUnmet.map(({ course, failedCourses }) => {
+                         const timetable = baseTimetable.filter(
+                           (entry) => entry.subjectId === course.courseId
+                         );
+                         return (
+                           <div key={course.courseId} style={{ marginBottom: "8px" }}>
+                             <CourseCard
+                               course={course}
+                               color={
+                                 selectedCourseId === course.courseId
+                                   ? subjectColors[course.courseId]
+                                   : lightenColor(subjectColors[course.courseId], 40)
+                               }
+                               selected={selectedCourseId === course.courseId}
+                               timetable={timetable}
+                               onAdd={null}
+                               isAdded={true}
+                               onSelect={() => setSelectedCourseId(course.courseId)}
+                               department={user.department}
+                               user={user}
+                               StudentsData={StudentsData}
+                               isLockedOverride={true}
+                             />
+                           </div>
+                         );
+                       })}
+                     </>
+                   )}
 
                   {nonCompulsoryCourses.length > 0 && (
                     <>
@@ -735,6 +785,8 @@ function TimeTable({ user }) {
                               isAdded={isAdded}
                               onSelect={() => setSelectedCourseId(course.courseId)}
                               department={user.department}
+                              user={user}
+                              StudentsData={StudentsData}
                             />
                           </div>
                         );
@@ -1387,6 +1439,8 @@ function TimeTable({ user }) {
         course={selectedResultCourse}
         timetable={selectedResultTimetable}
         department={user.department}
+        user={user}
+        StudentsData={StudentsData}
       />
     </>
   );
