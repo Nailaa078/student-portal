@@ -292,7 +292,19 @@ export function CourseDetailsDialog({ course, timetable = [], department, open, 
             Course Profile:
           </Typography>
           <Typography variant="body2">Key Topic: _ _ _</Typography>
-          <Typography variant="body2">Prerequest: _ _ _</Typography>
+          <Typography variant="body2">
+            Prerequest:{" "}
+            {hasPrerequisites
+              ? course.prerequisites
+                  .map((prereqId) => {
+                    const prereqCourse = StudentsData?.courses?.find(
+                      (c) => c.courseId === prereqId
+                    );
+                    return prereqCourse ? prereqCourse.name : prereqId;
+                  })
+                  .join(", ")
+              : "None"}
+          </Typography>
           <Typography variant="body2">Knowledge: _ _ _</Typography>
           <Typography variant="body2">Course Relevance: _ _ _</Typography>
           <Typography variant="body2">Course Goal: _ _ _</Typography>

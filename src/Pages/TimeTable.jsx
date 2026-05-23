@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 
 // Custom Hooks & Components
 import { useTheme } from "../contexts/ThemeContext";
-import CourseCard, { CourseDetailsDialog } from "../components/Cart"; // ✅ imported
+import CourseCard, { CourseDetailsDialog } from "../components/Cart"; 
 import Button from "../components/Button";
 
 // Data
@@ -718,7 +718,6 @@ function TimeTable({ user }) {
                                department={user.department}
                                user={user}
                                StudentsData={StudentsData}
-                               isLockedOverride={true}
                              />
                            </div>
                          );
@@ -1053,6 +1052,15 @@ function TimeTable({ user }) {
               }}
             >
               Search
+            </Button>
+            <Button
+              onClick={() => {
+                setCourseCode("");
+                setCourseName("");
+                setInstructorName("");
+              }}
+            >
+              Clear
             </Button>
           </DialogActions>
 
