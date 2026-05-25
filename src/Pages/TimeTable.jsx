@@ -656,12 +656,7 @@ function TimeTable({ user }) {
                 >
                    {compulsoryCoursesMet.length > 0 && (
                      <>
-                       <Typography
-                         variant="subtitle2"
-                         sx={{ color: "#1a237e", fontWeight: "bold", mb: 1, mt: 1 }}
-                       >
-                         Compulsory Courses
-                       </Typography>
+                       
                        {compulsoryCoursesMet.map((course) => {
                          const timetable = baseTimetable.filter(
                            (entry) => entry.subjectId === course.courseId
@@ -691,12 +686,7 @@ function TimeTable({ user }) {
                    )}
                    {compulsoryCoursesUnmet.length > 0 && (
                      <>
-                       <Typography
-                         variant="subtitle2"
-                         sx={{ color: "#1a237e", fontWeight: "bold", mb: 1, mt: 1 }}
-                       >
-                         Compulsory Courses (Prerequisites Not Met)
-                       </Typography>
+                       
                        {compulsoryCoursesUnmet.map(({ course, failedCourses }) => {
                          const timetable = baseTimetable.filter(
                            (entry) => entry.subjectId === course.courseId
@@ -727,12 +717,7 @@ function TimeTable({ user }) {
 
                   {nonCompulsoryCourses.length > 0 && (
                     <>
-                      <Typography
-                        variant="subtitle2"
-                        sx={{ color: "#1a237e", fontWeight: "bold", mb: 1, mt: 1 }}
-                      >
-                        Elective Courses
-                      </Typography>
+                      
                       {nonCompulsoryCourses.map((course) => {
                         const timetable = baseTimetable.filter(
                           (entry) => entry.subjectId === course.courseId

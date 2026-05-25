@@ -51,7 +51,7 @@ export function CourseDetailsDialog({ course, timetable = [], department, open, 
     if (!course.prerequisites || course.prerequisites.length === 0) {
       return { passed: true };
     }
-    
+
     if (!user || !StudentsData?.results) {
       return { passed: true };
     }
@@ -59,7 +59,7 @@ export function CourseDetailsDialog({ course, timetable = [], department, open, 
     const studentResult = StudentsData.results.find(
       (r) => r.studentId === user?.studentIdNumber || r.name === user?.name
     );
-    
+
     if (!studentResult) return { passed: true };
 
     const allCompletedSubjects = studentResult.semesters.flatMap(
@@ -296,13 +296,13 @@ export function CourseDetailsDialog({ course, timetable = [], department, open, 
             Prerequest:{" "}
             {hasPrerequisites
               ? course.prerequisites
-                  .map((prereqId) => {
-                    const prereqCourse = StudentsData?.courses?.find(
-                      (c) => c.courseId === prereqId
-                    );
-                    return prereqCourse ? prereqCourse.name : prereqId;
-                  })
-                  .join(", ")
+                .map((prereqId) => {
+                  const prereqCourse = StudentsData?.courses?.find(
+                    (c) => c.courseId === prereqId
+                  );
+                  return prereqCourse ? prereqCourse.name : prereqId;
+                })
+                .join(", ")
               : "None"}
           </Typography>
           <Typography variant="body2">Knowledge: _ _ _</Typography>
@@ -324,12 +324,12 @@ export function CourseDetailsDialog({ course, timetable = [], department, open, 
 // CourseCard
 // ─────────────────────────────────────────────────────────────
 function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSelect, department, user, StudentsData, isLockedOverride = false }) {
-   const { darkMode } = useTheme();
-   const [expanded, setExpanded] = useState(false);
-   const [open, setOpen] = useState(false);
-   const [isHovered, setIsHovered] = useState(false);
+  const { darkMode } = useTheme();
+  const [expanded, setExpanded] = useState(false);
+  const [open, setOpen] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
-   const isLocked = isLockedOverride || (!isAdded && onAdd === null && !course.compulsory);
+  const isLocked = isLockedOverride || (!isAdded && onAdd === null && !course.compulsory);
 
   const cardSx = {
     borderRadius: 3,
@@ -340,8 +340,8 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
     background: color
       ? color
       : darkMode
-      ? "rgba(255,255,255,0.9)"
-      : "linear-gradient(135deg, #1a237e 0%, rgba(255,255,255,0.3) 100%)",
+        ? "rgba(255,255,255,0.9)"
+        : "linear-gradient(135deg, #1a237e 0%, rgba(255,255,255,0.3) 100%)",
     color: color ? "#fff" : darkMode ? "#000" : "#fff",
   };
 
@@ -437,18 +437,18 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
                 <strong style={{ color: strongColor }}>
                   {timetable.length > 0 ? timetable.map((e) => e.time).join(", ") : "N/A"}
                 </strong>
+
+                <Collapse in={expanded}>
+                  <Typography variant="body2" sx={{ color: textColor, mt: 0.5 }}>
+                    Days:{" "}
+                    <strong style={{ color: strongColor }}>
+                      {timetable.map((e) => `${e.day} ${e.time}`).join(", ")}
+                    </strong>
+                  </Typography>
+                </Collapse>
               </Typography>
             </Box>
-
-            <Collapse in={expanded}>
-              <Typography variant="body2" sx={{ color: textColor, mt: 0.5 }}>
-                Days:{" "}
-                <strong style={{ color: strongColor }}>
-                  {timetable.map((e) => `${e.day} ${e.time}`).join(", ")}
-                </strong>
-              </Typography>
-            </Collapse>
-
+    
             {isLocked && (
               <Box
                 sx={{
