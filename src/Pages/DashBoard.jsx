@@ -16,6 +16,7 @@ import Transcript from "./Transcript";
 import TimeTable from "./TimeTable";
 import Instructors from "./Instructors";
 import Help from "./Help";
+import Register from "./Register";
 import Fees from "./Fees";
 
 // Assets
@@ -68,6 +69,8 @@ function Dashboard({ user, setUserData, setAuth }) {
               return <Transcript user={user} />;
             } else if (active === "Finance") {
               return <Fees user={user} />;
+            } else if (active === "Register") {
+              return <Register />;
             } else if (active === "Help") {
               return <Help user={user} />;
             } else {

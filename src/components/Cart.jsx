@@ -13,6 +13,7 @@ import {
   Collapse,
   Dialog,
   DialogContent,
+  DialogActions,
   DialogTitle,
   Table,
   TableBody,
@@ -39,6 +40,7 @@ import LockIcon from "@mui/icons-material/Lock";
 // Assets
 import teacherMale from "../assets/teacherMale.jpg";
 import teacherFemale from "../assets/teacher.avif";
+import Button from "./Button.jsx";
 
 // ─────────────────────────────────────────────────────────────
 // Shared exported component — used in CourseCard & TimeTable
@@ -316,6 +318,13 @@ export function CourseDetailsDialog({ course, timetable = [], department, open, 
           <Typography variant="body2">Commitment: _ _ _</Typography>
         </Box>
       </DialogContent>
+      <DialogActions sx={{ borderTop: "1px solid #e0e0e0", px: 2, py: 1.5 }}>
+        <Button
+          style={{ color: "white", padding: "4px 16px", borderRadius: "4px", fontSize: "13px" }}
+        >
+          Add
+        </Button>
+      </DialogActions>
     </Dialog>
   );
 }
@@ -448,7 +457,7 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
                 </Collapse>
               </Typography>
             </Box>
-    
+
             {isLocked && (
               <Box
                 sx={{
