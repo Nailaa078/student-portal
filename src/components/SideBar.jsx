@@ -28,7 +28,7 @@ const menuItems = [
     {name: "Teachers", icon: UserCog},
     {name: "Transcript", icon: BarChart3},
     {name: "Finance", icon: DollarSign},
-    {name: "Register", icon: User},
+    {name: "CourseRegister", icon: User},
     {name: "Help", icon: HelpCircle},
 ];
 
