@@ -1,5 +1,5 @@
 // React
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 // Components (Layout)
 import Sidebar from "../components/SideBar";
@@ -32,6 +32,7 @@ import "../components/extra.css";
 import { Award, Calendar, BookOpen, Users } from "lucide-react";
 
 import coursesData from "../Data/StudentsData.json";
+import StudentsData from "../Data/StudentsData.json";
 
 function Dashboard({ user, setUserData, setAuth }) {
   const [active, setActive] = useState("Dashboard");
@@ -45,6 +46,39 @@ function Dashboard({ user, setUserData, setAuth }) {
   const filteredCourses = coursesData.courses.filter(
     (course) => course.semester === Number(studentSemester)
   );
+
+  // ─────────────────────────────────────────────────────────────
+  // Shared schedule state (lifted from TimeTable)
+  // ─────────────────────────────────────────────────────────────
+  const sortedSemesterTerms = [...(user?.semesterTerms || [])].sort((a, b) => {
+    const [termA, yearA] = a.split(" ");
+    const [termB, yearB] = b.split(" ");
+    if (yearA !== yearB) return parseInt(yearB) - parseInt(yearA);
+    if (termA === "Fall" && termB === "Spring") return -1;
+    if (termA === "Spring" && termB === "Fall") return 1;
+    return 0;
+  });
+
+  const semesterOptions = sortedSemesterTerms.map((term) => ({
+    term,
+    semesterNumber: user.semesterTerms.indexOf(term) + 1,
+  }));
+
+  const [schedules, setSchedules] = useState(
+    semesterOptions.map((option) => ({ name: option.term, term: option.term }))
+  );
+  const [selectedSchedule, setSelectedSchedule] = useState(null);
+  const [plannedCourses, setPlannedCourses] = useState({});
+  const [plannedTimetable, setPlannedTimetable] = useState({});
+
+  const initializedSchedulesRef = useRef(new Set());
+
+  // Initialize first schedule as selected
+  useEffect(() => {
+    if (!selectedSchedule && schedules.length > 0) {
+      setSelectedSchedule(schedules[0]);
+    }
+  }, [selectedSchedule, schedules]);
 
   return (
     <div className="dashboard-container">
@@ -60,7 +94,21 @@ function Dashboard({ user, setUserData, setAuth }) {
             if (active === "Courses") {
               return <Courses user={user} />;
             } else if (active === "Time Table") {
-              return <TimeTable user={user} />;
+              return (
+                <TimeTable
+                  user={user}
+                  schedules={schedules}
+                  setSchedules={setSchedules}
+                  selectedSchedule={selectedSchedule}
+                  setSelectedSchedule={setSelectedSchedule}
+                  plannedCourses={plannedCourses}
+                  setPlannedCourses={setPlannedCourses}
+                  plannedTimetable={plannedTimetable}
+                  setPlannedTimetable={setPlannedTimetable}
+                  initializedSchedulesRef={initializedSchedulesRef}
+                  semesterOptions={semesterOptions}
+                />
+              );
             } else if (active === "Teachers") {
               return <Instructors user={user} />;
             } else if (active === "My Profile") {
@@ -70,7 +118,17 @@ function Dashboard({ user, setUserData, setAuth }) {
             } else if (active === "Finance") {
               return <Fees user={user} />;
             } else if (active === "CourseRegister") {
-              return <CourseRegister user={user} />;
+              return (
+                <CourseRegister
+                  user={user}
+                  schedules={schedules}
+                  selectedSchedule={selectedSchedule}
+                  setSelectedSchedule={setSelectedSchedule}
+                  plannedCourses={plannedCourses}
+                  plannedTimetable={plannedTimetable}
+                  StudentsData={StudentsData}
+                />
+              );
             } else if (active === "Help") {
               return <Help user={user} />;
             } else {

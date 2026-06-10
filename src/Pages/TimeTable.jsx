@@ -62,30 +62,24 @@ const lightenColor = (color, percent) => {
   );
 };
 
-function TimeTable({ user }) {
+function TimeTable({
+  user,
+  schedules,
+  setSchedules,
+  selectedSchedule,
+  setSelectedSchedule,
+  plannedCourses,
+  setPlannedCourses,
+  plannedTimetable,
+  setPlannedTimetable,
+  initializedSchedulesRef,
+  semesterOptions,
+}) {
   const { darkMode } = useTheme();
 
-  const sortedSemesterTerms = [...(user?.semesterTerms || [])].sort((a, b) => {
-    const [termA, yearA] = a.split(" ");
-    const [termB, yearB] = b.split(" ");
-    if (yearA !== yearB) return parseInt(yearB) - parseInt(yearA);
-    if (termA === "Fall" && termB === "Spring") return -1;
-    if (termA === "Spring" && termB === "Fall") return 1;
-    return 0;
-  });
-
-  const semesterOptions = sortedSemesterTerms.map((term) => ({
-    term,
-    semesterNumber: user.semesterTerms.indexOf(term) + 1,
-  }));
-
-  const [schedules, setSchedules] = useState(
-    semesterOptions.map((option) => ({ name: option.term, term: option.term }))
-  );
-  const [selectedSchedule, setSelectedSchedule] = useState(null);
   const [courseNumber, setCourseNumber] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalSemester, setModalSemester] = useState(semesterOptions[0]?.term || "");
+  const [modalSemester, setModalSemester] = useState(semesterOptions?.[0]?.term || "");
   const [scheduleName, setScheduleName] = useState("");
   const [isSearchDialogOpen, setIsSearchDialogOpen] = useState(false);
   const [courseCode, setCourseCode] = useState("");
@@ -98,8 +92,6 @@ function TimeTable({ user }) {
   const [toHour, setToHour] = useState("");
   const [toMin, setToMin] = useState("");
   const [toAmpm, setToAmpm] = useState("AM");
-  const [plannedCourses, setPlannedCourses] = useState({});
-  const [plannedTimetable, setPlannedTimetable] = useState({});
   const [selectedCourseId, setSelectedCourseId] = useState(null);
   const [isPlanningNew, setIsPlanningNew] = useState(false);
   const [additionalCourses, setAdditionalCourses] = useState([]);
@@ -117,7 +109,7 @@ function TimeTable({ user }) {
   // Snackbar / alert state for prerequisite errors
   const [prereqAlert, setPrereqAlert] = useState({ open: false, message: "" });
 
-  // ✅ Course Details dialog state (row click se open hoga)
+  // Course Details dialog state (row click se open hoga)
   const [selectedResultCourse, setSelectedResultCourse] = useState(null);
   const [selectedResultTimetable, setSelectedResultTimetable] = useState([]);
 
@@ -224,15 +216,13 @@ function TimeTable({ user }) {
           )
       : plannedTimetable[selectedSchedule?.name] || [];
 
-  const initializedSchedulesRef = useRef(new Set());
-
    useEffect(() => {
-     if (!selectedSchedule) return;
-     const scheduleKey = selectedSchedule.name;
-     if (initializedSchedulesRef.current.has(scheduleKey)) return;
-     initializedSchedulesRef.current.add(scheduleKey);
- 
-     if (isCurrentOrLatestSemester) {
+      if (!selectedSchedule) return;
+      const scheduleKey = selectedSchedule.name;
+      if (initializedSchedulesRef?.current?.has(scheduleKey)) return;
+      initializedSchedulesRef?.current?.add(scheduleKey);
+  
+      if (isCurrentOrLatestSemester) {
        const cIds = compulsoryCoursesMet.map((c) => c.courseId);
        const cEntries = baseTimetable.filter((entry) =>
          cIds.includes(entry.subjectId)

@@ -441,7 +441,7 @@ function CourseCard({ course, color, selected, timetable, onAdd, isAdded, onSele
               onMouseLeave={() => setExpanded(false)}
             >
               <AccessTimeIcon sx={{ fontSize: 18, color: iconColor }} />
-              <Typography variant="body2" sx={{ color: textColor }}>
+              <Typography component="div" variant="body2" sx={{ color: textColor }}>
                 Time:{" "}
                 <strong style={{ color: strongColor }}>
                   {timetable.length > 0 ? timetable.map((e) => e.time).join(", ") : "N/A"}
