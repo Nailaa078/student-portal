@@ -51,8 +51,11 @@
       "description": "Programming Fundamentals introduces students to the core concepts of computer programming.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S001", "S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025"],
+      "waitList": [
+        {"studentId": "S026", "studentName": "Usman Ali", "date": "2024-01-15"},
+        {"studentId": "S027", "studentName": "Hina Shah", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -69,8 +72,10 @@
       "description": "Digital Logic Design explores the principles of digital systems and circuit design.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S001", "S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025"],
+      "waitList": [
+        {"studentId": "S026", "studentName": "Usman Ali", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -87,8 +92,12 @@
       "description": "Functional English focuses on enhancing English language proficiency.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S001", "S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025"],
+      "waitList": [
+        {"studentId": "S026", "studentName": "Usman Ali", "date": "2024-01-15"},
+        {"studentId": "S027", "studentName": "Hina Shah", "date": "2024-01-16"},
+        {"studentId": "S028", "studentName": "Ali Raza", "date": "2024-01-17"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -105,7 +114,10 @@
       "description": "ICT Applications provides an introduction to information and communication technologies.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S001", "S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025"],
+      "waitList": [
+        {"studentId": "S026", "studentName": "Usman Ali", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -122,7 +134,11 @@
       "description": "Islamic Studies explores the fundamental principles, history, and ethical teachings of Islam.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S001", "S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025"],
+      "waitList": [
+        {"studentId": "S026", "studentName": "Usman Ali", "date": "2024-01-15"},
+        {"studentId": "S027", "studentName": "Hina Shah", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -141,7 +157,10 @@
       "description": "Object Oriented Programming teaches the principles and practices of object-oriented design.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026"],
+      "waitList": [
+        {"studentId": "S027", "studentName": "Hina Shah", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -160,7 +179,11 @@
       "description": "Computer Organization examines the structure and function of computer systems.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026"],
+      "waitList": [
+        {"studentId": "S027", "studentName": "Hina Shah", "date": "2024-01-15"},
+        {"studentId": "S028", "studentName": "Ali Raza", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -177,7 +200,12 @@
       "description": "Computer Networks covers the principles of networking and data communication.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026"],
+      "waitList": [
+        {"studentId": "S027", "studentName": "Hina Shah", "date": "2024-01-15"},
+        {"studentId": "S028", "studentName": "Ali Raza", "date": "2024-01-16"},
+        {"studentId": "S029", "studentName": "Usman Ali", "date": "2024-01-17"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -196,7 +224,10 @@
       "description": "Expository Writing develops advanced writing skills for academic and professional contexts.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026"],
+      "waitList": [
+        {"studentId": "S027", "studentName": "Hina Shah", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -213,7 +244,11 @@
       "description": "Discrete Structures provides mathematical foundations essential for computer science.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S002", "S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026"],
+      "waitList": [
+        {"studentId": "S027", "studentName": "Hina Shah", "date": "2024-01-15"},
+        {"studentId": "S028", "studentName": "Ali Raza", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -230,7 +265,11 @@
       "description": "Data Structures teaches efficient data organization and algorithm design.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027"],
+      "waitList": [
+        {"studentId": "S028", "studentName": "Ali Raza", "date": "2024-01-15"},
+        {"studentId": "S029", "studentName": "Usman Ali", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -249,7 +288,10 @@
       "description": "Artificial Intelligence introduces core concepts and techniques in AI.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027"],
+      "waitList": [
+        {"studentId": "S028", "studentName": "Ali Raza", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -268,7 +310,11 @@
       "description": "Software Engineering covers systematic software development processes.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027"],
+      "waitList": [
+        {"studentId": "S028", "studentName": "Ali Raza", "date": "2024-01-15"},
+        {"studentId": "S029", "studentName": "Usman Ali", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -278,7 +324,6 @@
       "name": "Applied Physics",
       "semester": 3,
       "teacherId": "T07",
-      "registeredStudents": [],
       "teacherName": "Dr. Ayesha",
       "creditHours": 2,
       "compulsory": false,
@@ -286,7 +331,10 @@
       "description": "Applied Physics applies physics principles to computing and engineering problems.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027"],
+      "waitList": [
+        {"studentId": "S028", "studentName": "Ali Raza", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -303,7 +351,12 @@
       "description": "Calculus covers fundamental concepts of mathematical analysis.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S003", "S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027"],
+      "waitList": [
+        {"studentId": "S028", "studentName": "Ali Raza", "date": "2024-01-15"},
+        {"studentId": "S029", "studentName": "Usman Ali", "date": "2024-01-16"},
+        {"studentId": "S030", "studentName": "Hina Shah", "date": "2024-01-17"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -322,7 +375,10 @@
       "description": "Analysis of Algorithms examines advanced algorithmic techniques and complexity analysis.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028"],
+      "waitList": [
+        {"studentId": "S029", "studentName": "Usman Ali", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -341,7 +397,11 @@
       "description": "Database Systems teaches design and implementation of database management systems.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028"],
+      "waitList": [
+        {"studentId": "S029", "studentName": "Usman Ali", "date": "2024-01-15"},
+        {"studentId": "S030", "studentName": "Hina Shah", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -361,7 +421,12 @@
       "description": "Operating Systems explores concepts, design, and implementation of OS software.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028"],
+      "waitList": [
+        {"studentId": "S029", "studentName": "Usman Ali", "date": "2024-01-15"},
+        {"studentId": "S030", "studentName": "Hina Shah", "date": "2024-01-16"},
+        {"studentId": "S031", "studentName": "Ali Raza", "date": "2024-01-17"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -378,7 +443,10 @@
       "description": "Entrepreneurship covers principles of business development and innovation.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028"],
+      "waitList": [
+        {"studentId": "S029", "studentName": "Usman Ali", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -395,7 +463,11 @@
       "description": "Arts & Humanities examines cultural and societal aspects of arts and literature.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S004", "S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028"],
+      "waitList": [
+        {"studentId": "S029", "studentName": "Usman Ali", "date": "2024-01-15"},
+        {"studentId": "S030", "studentName": "Hina Shah", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -415,7 +487,10 @@
       "description": "Computer Architecture covers advanced system design and organization.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029"],
+      "waitList": [
+        {"studentId": "S030", "studentName": "Hina Shah", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -434,7 +509,11 @@
       "description": "Advanced DBMS explores complex database systems and optimization.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029"],
+      "waitList": [
+        {"studentId": "S030", "studentName": "Usman Ali", "date": "2024-01-15"},
+        {"studentId": "S031", "studentName": "Hina Shah", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -453,7 +532,10 @@
       "description": "Computer Graphics teaches principles of visual computing and rendering.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029"],
+      "waitList": [
+        {"studentId": "S030", "studentName": "Usman Ali", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -473,7 +555,11 @@
       "description": "Information Security covers principles of protecting digital assets.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029"],
+      "waitList": [
+        {"studentId": "S030", "studentName": "Usman Ali", "date": "2024-01-15"},
+        {"studentId": "S031", "studentName": "Hina Shah", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -492,7 +578,10 @@
       "description": "Multivariable Calculus extends single-variable calculus to multiple dimensions.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S005", "S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029"],
+      "waitList": [
+        {"studentId": "S030", "studentName": "Usman Ali", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -512,7 +601,11 @@
       "description": "Theory of Automata explores computational models and formal languages.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030"],
+      "waitList": [
+        {"studentId": "S031", "studentName": "Hina Shah", "date": "2024-01-15"},
+        {"studentId": "S032", "studentName": "Usman Ali", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -531,7 +624,10 @@
       "description": "Object Oriented Analysis teaches systematic software design methodologies.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030"],
+      "waitList": [
+        {"studentId": "S031", "studentName": "Hina Shah", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -550,7 +646,11 @@
       "description": "Digital Image Processing covers techniques for image manipulation and analysis.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030"],
+      "waitList": [
+        {"studentId": "S031", "studentName": "Usman Ali", "date": "2024-01-15"},
+        {"studentId": "S032", "studentName": "Hina Shah", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -569,7 +669,10 @@
       "description": "Web Technologies explores modern web development frameworks and tools.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "waitList": [],
+      "registeredStudents": ["S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030"],
+      "waitList": [
+        {"studentId": "S031", "studentName": "Hina Shah", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -588,8 +691,11 @@
       "description": "Probability & Statistics teaches mathematical foundations for data analysis.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S006", "S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030"],
+      "waitList": [
+        {"studentId": "S031", "studentName": "Usman Ali", "date": "2024-01-15"},
+        {"studentId": "S032", "studentName": "Hina Shah", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -608,8 +714,10 @@
       "description": "Compiler Construction covers the design and implementation of programming language translators.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030", "S031"],
+      "waitList": [
+        {"studentId": "S032", "studentName": "Hina Shah", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -629,8 +737,11 @@
       "description": "Parallel Computing explores architectures and programming for high-performance computing.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030", "S031"],
+      "waitList": [
+        {"studentId": "S032", "studentName": "Usman Ali", "date": "2024-01-15"},
+        {"studentId": "S033", "studentName": "Hina Shah", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -649,8 +760,10 @@
       "description": "Mobile App Development teaches cross-platform mobile application creation.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030", "S031"],
+      "waitList": [
+        {"studentId": "S032", "studentName": "Usman Ali", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -669,8 +782,11 @@
       "description": "Linear Algebra covers vector spaces, matrices, and linear transformations.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030", "S031"],
+      "waitList": [
+        {"studentId": "S032", "studentName": "Hina Shah", "date": "2024-01-15"},
+        {"studentId": "S033", "studentName": "Usman Ali", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -687,8 +803,10 @@
       "description": "Internship provides practical work experience in software development.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S007", "S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030", "S031"],
+      "waitList": [
+        {"studentId": "S032", "studentName": "Usman Ali", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -707,8 +825,10 @@
       "description": "Software Testing covers methodologies for ensuring software quality.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030", "S031", "S032"],
+      "waitList": [
+        {"studentId": "S033", "studentName": "Hina Shah", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -727,8 +847,11 @@
       "description": "Visual Programming teaches graphical programming environments and tools.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030", "S031", "S032"],
+      "waitList": [
+        {"studentId": "S033", "studentName": "Usman Ali", "date": "2024-01-15"},
+        {"studentId": "S034", "studentName": "Hina Shah", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -745,8 +868,10 @@
       "description": "Introduction to Marketing covers fundamental marketing principles.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030", "S031", "S032"],
+      "waitList": [
+        {"studentId": "S033", "studentName": "Usman Ali", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -766,8 +891,11 @@
       "description": "Final Year Project I involves the initial phase of capstone project development.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030", "S031", "S032"],
+      "waitList": [
+        {"studentId": "S033", "studentName": "Hina Shah", "date": "2024-01-15"},
+        {"studentId": "S034", "studentName": "Usman Ali", "date": "2024-01-16"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"
@@ -786,8 +914,10 @@
       "description": "Final Year Project II completes the capstone project development.",
       "specialPermission": false,
       "maxEnrollment": 25,
-      "registeredStudents": [],
-      "waitList": [],
+      "registeredStudents": ["S008", "S009", "S010", "S011", "S012", "S013", "S014", "S015", "S016", "S017", "S018", "S019", "S020", "S021", "S022", "S023", "S024", "S025", "S026", "S027", "S028", "S029", "S030", "S031", "S032"],
+      "waitList": [
+        {"studentId": "S033", "studentName": "Usman Ali", "date": "2024-01-15"}
+      ],
       "courseAddPeriod": "20 Apr 2020-04 Sep 2020",
       "courseDropPeriod": "20 Apr 2020-02 Oct 2020",
       "courseWithdrawalDeadline": "15 Nov 2020"

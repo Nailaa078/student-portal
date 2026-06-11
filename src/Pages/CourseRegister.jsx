@@ -152,6 +152,30 @@ function CourseRegister({
     setSnackbar({ open: true, message, severity });
   };
 
+  // Get semester-specific waitlist for a course
+  const getSemesterWaitList = (course) => {
+    const term = selectedSchedule?.term;
+    if (!term) return [];
+    
+    // Handle both old format (flat array) and new format (object with term keys)
+    if (!course.waitList) return [];
+    if (Array.isArray(course.waitList)) {
+      // Old format - return all entries (backward compatibility)
+      return course.waitList;
+    }
+    // New format - return entries for the specific term
+    return course.waitList[term] || [];
+  };
+
+  // Get waitlist position for current user
+  const getWaitListPosition = (course) => {
+    const waitList = getSemesterWaitList(course);
+    const index = waitList.findIndex(
+      (entry) => entry.studentId === user?.studentIdNumber
+    );
+    return index === -1 ? null : index + 1;
+  };
+
   const handleRegisterCourse = (course) => {
     if (!isCurrentOrLatestSemester) {
       showSnackbar("Registration is only allowed for current/latest semester.", "error");
@@ -174,17 +198,151 @@ function CourseRegister({
       return;
     }
 
+    // Check enrollment limit
+    const currentEnrollment = course.registeredStudents?.length || 0;
+    const maxEnrollment = course.maxEnrollment || 25;
+    const term = selectedSchedule?.term;
+    
+    if (currentEnrollment >= maxEnrollment) {
+      // Add to waitlist
+      const waitListEntry = {
+        studentId: user?.studentIdNumber,
+        studentName: user?.name,
+        date: new Date().toISOString().split('T')[0]
+      };
+      
+      // Check if already in waitlist for this semester
+      const semesterWaitList = getSemesterWaitList(course);
+      const alreadyInWaitList = semesterWaitList.some(
+        (entry) => entry.studentId === user?.studentIdNumber
+      );
+      
+      if (alreadyInWaitList) {
+        showSnackbar("You are already in the waitlist for this course.", "info");
+        return;
+      }
+      
+      // Add to semester-specific waitlist in the course data
+      const courseIndex = StudentsData.courses.findIndex(c => c.courseId === course.courseId);
+      if (courseIndex !== -1) {
+        const currentWaitList = StudentsData.courses[courseIndex].waitList;
+        if (Array.isArray(currentWaitList)) {
+          // Convert old flat array to new semester-specific format
+          StudentsData.courses[courseIndex].waitList = {
+            [term]: [...currentWaitList, waitListEntry]
+          };
+        } else {
+          // Add to existing semester-specific waitlist
+          StudentsData.courses[courseIndex].waitList = {
+            ...currentWaitList,
+            [term]: [...(currentWaitList[term] || []), waitListEntry]
+          };
+        }
+      }
+      
+      setRegisteredCourses((prev) => [...prev, course.courseId]);
+      const position = getWaitListPosition(course) + 1;
+      showSnackbar(
+        `Course is full! You have been added to the waitlist for ${course.name} (${course.courseId}). Your position: #${position}`,
+        "warning"
+      );
+      return;
+    }
+
+    // Register for the course
+    const courseIndex = StudentsData.courses.findIndex(c => c.courseId === course.courseId);
+    if (courseIndex !== -1) {
+      StudentsData.courses[courseIndex].registeredStudents = [
+        ...(StudentsData.courses[courseIndex].registeredStudents || []),
+        user?.studentIdNumber
+      ];
+    }
+    
     setRegisteredCourses((prev) => [...prev, course.courseId]);
     showSnackbar(`Successfully registered for ${course.name} (${course.courseId})!`, "success");
   };
 
   const handleUnregisterCourse = (courseId) => {
-    setRegisteredCourses((prev) => prev.filter((id) => id !== courseId));
+    const courseIndex = StudentsData.courses.findIndex(c => c.courseId === courseId);
     const course = allCourses.find((c) => c.courseId === courseId);
-    showSnackbar(
-      `Unregistered from ${course?.name || courseId}.`,
-      "info"
-    );
+    const term = selectedSchedule?.term;
+    
+    if (courseIndex !== -1) {
+      // Check if user is in waitlist for this semester
+      const semesterWaitList = getSemesterWaitList(StudentsData.courses[courseIndex]);
+      const isOnWaitList = semesterWaitList.some(
+        (entry) => entry.studentId === user?.studentIdNumber
+      );
+      
+      if (isOnWaitList) {
+        // Remove from semester-specific waitlist
+        const currentWaitList = StudentsData.courses[courseIndex].waitList;
+        if (Array.isArray(currentWaitList)) {
+          // Old format
+          StudentsData.courses[courseIndex].waitList =
+            currentWaitList.filter(
+              (entry) => entry.studentId !== user?.studentIdNumber
+            );
+        } else {
+          // New format - remove from specific term
+          StudentsData.courses[courseIndex].waitList = {
+            ...currentWaitList,
+            [term]: (currentWaitList[term] || []).filter(
+              (entry) => entry.studentId !== user?.studentIdNumber
+            )
+          };
+        }
+        showSnackbar(
+          `Removed from waitlist for ${course?.name || courseId}.`,
+          "info"
+        );
+      } else {
+        // Remove from registered students
+        StudentsData.courses[courseIndex].registeredStudents =
+          StudentsData.courses[courseIndex].registeredStudents?.filter(
+            (id) => id !== user?.studentIdNumber
+          ) || [];
+        
+        // Auto-enroll first person from waitlist for this semester
+        const semesterWaitList = getSemesterWaitList(StudentsData.courses[courseIndex]);
+        if (semesterWaitList.length > 0) {
+          const nextStudent = semesterWaitList[0];
+          StudentsData.courses[courseIndex].registeredStudents = [
+            ...(StudentsData.courses[courseIndex].registeredStudents || []),
+            nextStudent.studentId
+          ];
+          
+          // Remove from waitlist
+          const currentWaitList = StudentsData.courses[courseIndex].waitList;
+          if (Array.isArray(currentWaitList)) {
+            StudentsData.courses[courseIndex].waitList =
+              currentWaitList.filter(
+                (entry) => entry.studentId !== nextStudent.studentId
+              );
+          } else {
+            StudentsData.courses[courseIndex].waitList = {
+              ...currentWaitList,
+              [term]: (currentWaitList[term] || []).filter(
+                (entry) => entry.studentId !== nextStudent.studentId
+              )
+            };
+          }
+          
+          showSnackbar(
+            `Unregistered from ${course?.name || courseId}. ${nextStudent.studentName} has been auto-enrolled from waitlist.`,
+            "success"
+          );
+        } else {
+          showSnackbar(
+            `Unregistered from ${course?.name || courseId}.`,
+            "info"
+          );
+        }
+      }
+    }
+    
+    // Remove from registered courses state
+    setRegisteredCourses((prev) => prev.filter((id) => id !== courseId));
   };
 
   const openCourseDetails = (course) => {
@@ -237,6 +395,7 @@ function CourseRegister({
         department={user.department}
         user={user}
         StudentsData={StudentsData}
+        selectedSchedule={selectedSchedule}
       />
 
       <Box
@@ -365,32 +524,42 @@ function CourseRegister({
                 </Typography>
 
                 <Box sx={{ display: "flex", flexDirection: "column", gap: 1.5 }}>
-                  {plannedFullCourses.map((course) => {
-                    const prereqResult = checkPrerequisites(course);
-                    const prereqOk = prereqResult.passed;
-                    const isRegistered = registeredCourses.includes(course.courseId);
-                    const timetable = plannedTimetableEntries.filter(
-                      (e) => e.subjectId === course.courseId
-                    );
+                   {plannedFullCourses.map((course) => {
+                      const prereqResult = checkPrerequisites(course);
+                      const prereqOk = prereqResult.passed;
+                      const isRegistered = registeredCourses.includes(course.courseId);
+                      const currentEnrollment = course.registeredStudents?.length || 0;
+                      const maxEnrollment = course.maxEnrollment || 25;
+                      const isFull = currentEnrollment >= maxEnrollment;
+                      const semesterWaitList = getSemesterWaitList(course);
+                      const isOnWaitList = semesterWaitList.some(
+                        (entry) => entry.studentId === user?.studentIdNumber
+                      );
+                      const waitListPosition = getWaitListPosition(course);
+                      const timetable = plannedTimetableEntries.filter(
+                        (e) => e.subjectId === course.courseId
+                      );
 
-                    return (
-                      <Card
-                        key={course.courseId}
-                        sx={{
-                          display: "flex",
-                          flexDirection: "row",
-                          alignItems: "center",
-                          borderRadius: 2,
-                          boxShadow: 2,
-                          border: isRegistered
-                            ? "2px solid #4caf50"
-                            : "1px solid #e0e0e0",
-                          transition: "all 0.2s",
-                          "&:hover": {
-                            boxShadow: 4,
-                          },
-                        }}
-                      >
+                     return (
+                       <Card
+                         key={course.courseId}
+                         sx={{
+                           display: "flex",
+                           flexDirection: "row",
+                           alignItems: "center",
+                           borderRadius: 2,
+                           boxShadow: 2,
+                           border: isRegistered
+                             ? "2px solid #4caf50"
+                             : isOnWaitList
+                             ? "2px solid #ff9800"
+                             : "1px solid #e0e0e0",
+                           transition: "all 0.2s",
+                           "&:hover": {
+                             boxShadow: 4,
+                           },
+                         }}
+                       >
                         {/* Color indicator */}
                         <Box
                           sx={{
@@ -439,19 +608,31 @@ function CourseRegister({
                                 }}
                               />
                             )}
-                            {isRegistered && (
-                              <Chip
-                                icon={<CheckCircleIcon sx={{ fontSize: 14 }} />}
-                                label="Registered"
-                                size="small"
-                                sx={{
-                                  backgroundColor: "#e8f5e9",
-                                  color: "#2e7d32",
-                                  fontSize: "10px",
-                                  height: "18px",
-                                }}
-                              />
-                            )}
+                            {isRegistered && !isOnWaitList && (
+                               <Chip
+                                 icon={<CheckCircleIcon sx={{ fontSize: 14 }} />}
+                                 label="Registered"
+                                 size="small"
+                                 sx={{
+                                   backgroundColor: "#e8f5e9",
+                                   color: "#2e7d32",
+                                   fontSize: "10px",
+                                   height: "18px",
+                                 }}
+                               />
+                             )}
+                             {isOnWaitList && (
+                                <Chip
+                                  label={`Waitlisted #${waitListPosition}`}
+                                  size="small"
+                                  sx={{
+                                    backgroundColor: "#fff3e0",
+                                    color: "#ff9800",
+                                    fontSize: "10px",
+                                    height: "18px",
+                                  }}
+                                />
+                              )}
                             {!prereqOk && !isRegistered && (
                               <Tooltip
                                 title={`Prerequisites not cleared: ${prereqResult.failedCourses
@@ -467,28 +648,41 @@ function CourseRegister({
                           </Box>
 
                           <Box
-                            display="flex"
-                            alignItems="center"
-                            gap={3}
-                            sx={{ fontSize: "13px", color: "#555" }}
-                          >
-                            <Box display="flex" alignItems="center" gap={0.5}>
-                              <Typography sx={{ fontSize: "13px" }}>
-                                <strong>Instructor:</strong> {course.teacherName}
-                              </Typography>
-                            </Box>
-                            <Box display="flex" alignItems="center" gap={0.5}>
-                              <Typography sx={{ fontSize: "13px" }}>
-                                <strong>Credits:</strong> {course.creditHours}
-                              </Typography>
-                            </Box>
-                            <Box display="flex" alignItems="center" gap={0.5}>
-                              <Typography sx={{ fontSize: "13px" }}>
-                                <strong>Type:</strong>{" "}
-                                {course.compulsory ? "Compulsory" : "Elective"}
-                              </Typography>
-                            </Box>
-                          </Box>
+                             display="flex"
+                             alignItems="center"
+                             gap={3}
+                             sx={{ fontSize: "13px", color: "#555" }}
+                           >
+                             <Box display="flex" alignItems="center" gap={0.5}>
+                               <Typography sx={{ fontSize: "13px" }}>
+                                 <strong>Instructor:</strong> {course.teacherName}
+                               </Typography>
+                             </Box>
+                             <Box display="flex" alignItems="center" gap={0.5}>
+                               <Typography sx={{ fontSize: "13px" }}>
+                                 <strong>Credits:</strong> {course.creditHours}
+                               </Typography>
+                             </Box>
+                             <Box display="flex" alignItems="center" gap={0.5}>
+                               <Typography sx={{ fontSize: "13px" }}>
+                                 <strong>Type:</strong>{" "}
+                                 {course.compulsory ? "Compulsory" : "Elective"}
+                               </Typography>
+                             </Box>
+                             <Box display="flex" alignItems="center" gap={0.5}>
+                               <Typography sx={{ fontSize: "13px" }}>
+                                 <strong>Enrollment:</strong>{" "}
+                                 <span style={{ color: isFull ? "#f44336" : "#333" }}>
+                                   {currentEnrollment}/{maxEnrollment}
+                                 </span>
+                                 {isFull && (
+                                   <span style={{ color: "#ff9800", marginLeft: "4px" }}>
+                                     ({semesterWaitList.length} waitlisted)
+                                   </span>
+                                 )}
+                               </Typography>
+                             </Box>
+                           </Box>
 
                           {timetable.length > 0 && (
                             <Box
@@ -529,50 +723,69 @@ function CourseRegister({
                             </IconButton>
                           </Tooltip>
 
-                          {isRegistered ? (
-                            <Button
-                              onClick={() => handleUnregisterCourse(course.courseId)}
-                              style={{
-                                color: "white",
-                                backgroundColor: "#b71313ff",
-                                padding: "4px 12px",
-                                fontSize: "11px",
-                                borderRadius: "4px",
-                                border: "none",
-                                cursor: "pointer",
-                                whiteSpace: "nowrap",
-                              }}
-                            >
-                              Unregister
-                            </Button>
-                          ) : (
-                            <Button
-                              onClick={() => handleRegisterCourse(course)}
-                              disabled={!prereqOk || !isCurrentOrLatestSemester}
-                              style={{
-                                color: "white",
-                                backgroundColor: prereqOk && isCurrentOrLatestSemester
-                                  ? "#1a237e"
-                                  : "#bdbdbd",
-                                padding: "4px 12px",
-                                fontSize: "11px",
-                                borderRadius: "4px",
-                                border: "none",
-                                cursor:
-                                  prereqOk && isCurrentOrLatestSemester
-                                    ? "pointer"
-                                    : "not-allowed",
-                                whiteSpace: "nowrap",
-                              }}
-                            >
-                              {!isCurrentOrLatestSemester
-                                ? "Not Available"
-                                : !prereqOk
-                                ? "Locked"
-                                : "Register"}
-                            </Button>
-                          )}
-                        </Box>
+                          {isRegistered && !isOnWaitList ? (
+                             <Button
+                               onClick={() => handleUnregisterCourse(course.courseId)}
+                               style={{
+                                 color: "white",
+                                 backgroundColor: "#b71313ff",
+                                 padding: "4px 12px",
+                                 fontSize: "11px",
+                                 borderRadius: "4px",
+                                 border: "none",
+                                 cursor: "pointer",
+                                 whiteSpace: "nowrap",
+                               }}
+                             >
+                               Unregister
+                             </Button>
+                           ) : isOnWaitList ? (
+                             <Button
+                               onClick={() => handleUnregisterCourse(course.courseId)}
+                               style={{
+                                 color: "white",
+                                 backgroundColor: "#ff9800",
+                                 padding: "4px 12px",
+                                 fontSize: "11px",
+                                 borderRadius: "4px",
+                                 border: "none",
+                                 cursor: "pointer",
+                                 whiteSpace: "nowrap",
+                               }}
+                             >
+                               Leave Waitlist
+                             </Button>
+                           ) : (
+                             <Button
+                               onClick={() => handleRegisterCourse(course)}
+                               disabled={!prereqOk || !isCurrentOrLatestSemester}
+                               style={{
+                                 color: "white",
+                                 backgroundColor: prereqOk && isCurrentOrLatestSemester
+                                   ? "#1a237e"
+                                   : "#bdbdbd",
+                                 padding: "4px 12px",
+                                 fontSize: "11px",
+                                 borderRadius: "4px",
+                                 border: "none",
+                                 cursor:
+                                   prereqOk && isCurrentOrLatestSemester
+                                     ? "pointer"
+                                     : "not-allowed",
+                                 whiteSpace: "nowrap",
+                                }}
+                             >
+                               {!isCurrentOrLatestSemester
+                                 ? "Not Available"
+                                 : !prereqOk
+                                 ? "Locked"
+                                 : isFull
+                                 ? "Join Waitlist"
+                                 : "Register"}
+                             </Button>
+                           )
+                           }
+                         </Box>
                       </Card>
                     );
                   })}
@@ -650,42 +863,52 @@ function CourseRegister({
                   </Typography>
 
                   {registeredCourses.length === 0 ? (
-                    <Typography sx={{ fontSize: "12px", color: "#888", fontStyle: "italic" }}>
-                      No courses registered yet.
-                    </Typography>
-                  ) : (
-                    <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
-                      {registeredCourses.map((courseId) => {
-                        const course = allCourses.find((c) => c.courseId === courseId);
-                        if (!course) return null;
-                        return (
-                          <Box
-                            key={courseId}
-                            sx={{
-                              display: "flex",
-                              alignItems: "center",
-                              gap: 1,
-                              p: 0.75,
-                              backgroundColor: "#e8f5e9",
-                              borderRadius: 1,
-                            }}
-                          >
-                            <CheckCircleIcon
-                              sx={{ color: "#4caf50", fontSize: 16 }}
-                            />
-                            <Box sx={{ flex: 1 }}>
-                              <Typography sx={{ fontSize: "12px", fontWeight: 600, color: "#1a237e" }}>
-                                {course.name}
-                              </Typography>
-                              <Typography sx={{ fontSize: "11px", color: "#555" }}>
-                                {courseId} | {course.creditHours} CR
-                              </Typography>
-                            </Box>
-                          </Box>
-                        );
-                      })}
-                    </Box>
-                  )}
+                     <Typography sx={{ fontSize: "12px", color: "#888", fontStyle: "italic" }}>
+                       No courses registered yet.
+                     </Typography>
+                   ) : (
+                     <Box sx={{ display: "flex", flexDirection: "column", gap: 0.5 }}>
+                       {registeredCourses.map((courseId) => {
+                           const course = allCourses.find((c) => c.courseId === courseId);
+                           if (!course) return null;
+                           const semesterWaitList = getSemesterWaitList(course);
+                           const isOnWaitList = semesterWaitList.some(
+                             (entry) => entry.studentId === user?.studentIdNumber
+                           );
+                           const waitListPosition = getWaitListPosition(course);
+                           return (
+                             <Box
+                               key={courseId}
+                               sx={{
+                                 display: "flex",
+                                 alignItems: "center",
+                                 gap: 1,
+                                 p: 0.75,
+                                 backgroundColor: isOnWaitList ? "#fff3e0" : "#e8f5e9",
+                                 borderRadius: 1,
+                               }}
+                             >
+                               {isOnWaitList ? (
+                                 <CancelIcon sx={{ color: "#ff9800", fontSize: 16 }} />
+                               ) : (
+                                 <CheckCircleIcon
+                                   sx={{ color: "#4caf50", fontSize: 16 }}
+                                 />
+                               )}
+                               <Box sx={{ flex: 1 }}>
+                                 <Typography sx={{ fontSize: "12px", fontWeight: 600, color: "#1a237e" }}>
+                                   {course.name}
+                                 </Typography>
+                                 <Typography sx={{ fontSize: "11px", color: "#555" }}>
+                                   {courseId} | {course.creditHours} CR
+                                   {isOnWaitList && ` (Waitlisted #${waitListPosition})`}
+                                 </Typography>
+                               </Box>
+                             </Box>
+                           );
+                         })}
+                     </Box>
+                   )}
 
                   {/* Unregistered courses list */}
                   {registeredCourses.length < plannedFullCourses.length && (

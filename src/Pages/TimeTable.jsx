@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 
 // Custom Hooks & Components
 import { useTheme } from "../contexts/ThemeContext";
-import CourseCard, { CourseDetailsDialog } from "../components/Cart"; 
+import CourseCard, { CourseDetailsDialog } from "../components/Cart";
 import Button from "../components/Button";
 
 // Data
@@ -182,27 +182,26 @@ function TimeTable({
     (course) => course.semester === selectedSemester
   );
 
-   const compulsoryCourses = filteredCourses.filter((c) => c.compulsory === true);
-   const nonCompulsoryCourses = filteredCourses.filter((c) => c.compulsory === false);
+  const compulsoryCourses = filteredCourses.filter((c) => c.compulsory === true);
+  const nonCompulsoryCourses = filteredCourses.filter((c) => c.compulsory === false);
 
-   // Split compulsory courses into those with met and unmet prerequisites
-   const compulsoryCoursesMet = [];
-   const compulsoryCoursesUnmet = []; // each element will be { course, failedCourses }
-   compulsoryCourses.forEach((course) => {
-     const prereqResult = checkPrerequisites(course);
-     if (prereqResult.passed) {
-       compulsoryCoursesMet.push(course);
-     } else {
-       compulsoryCoursesUnmet.push({ course, failedCourses: prereqResult.failedCourses });
-     }
-   });
+  const compulsoryCoursesMet = [];
+  const compulsoryCoursesUnmet = [];
+  compulsoryCourses.forEach((course) => {
+    const prereqResult = checkPrerequisites(course);
+    if (prereqResult.passed) {
+      compulsoryCoursesMet.push(course);
+    } else {
+      compulsoryCoursesUnmet.push({ course, failedCourses: prereqResult.failedCourses });
+    }
+  });
 
-   const baseTimetable = [...StudentsData.timetable, ...additionalTimetable];
+  const baseTimetable = [...StudentsData.timetable, ...additionalTimetable];
 
-   const compulsoryCourseIdsMet = compulsoryCoursesMet.map((c) => c.courseId);
-   const compulsoryTimetableEntries = baseTimetable.filter((entry) =>
-     compulsoryCourseIdsMet.includes(entry.subjectId)
-   );
+  const compulsoryCourseIdsMet = compulsoryCoursesMet.map((c) => c.courseId);
+  const compulsoryTimetableEntries = baseTimetable.filter((entry) =>
+    compulsoryCourseIdsMet.includes(entry.subjectId)
+  );
 
   const filteredTimetable =
     selectedSchedule?.name === selectedSchedule?.term
@@ -216,38 +215,38 @@ function TimeTable({
           )
       : plannedTimetable[selectedSchedule?.name] || [];
 
-   useEffect(() => {
-      if (!selectedSchedule) return;
-      const scheduleKey = selectedSchedule.name;
-      if (initializedSchedulesRef?.current?.has(scheduleKey)) return;
-      initializedSchedulesRef?.current?.add(scheduleKey);
-  
-      if (isCurrentOrLatestSemester) {
-       const cIds = compulsoryCoursesMet.map((c) => c.courseId);
-       const cEntries = baseTimetable.filter((entry) =>
-         cIds.includes(entry.subjectId)
-       );
-       setPlannedCourses((prev) => ({
-         ...prev,
-         [scheduleKey]: [...(prev[scheduleKey] || []), ...cIds],
-       }));
-       setPlannedTimetable((prev) => ({
-         ...prev,
-         [scheduleKey]: [...(prev[scheduleKey] || []), ...cEntries],
-       }));
-     } else {
-       setPlannedCourses((prev) => ({
-         ...prev,
-         [scheduleKey]: filteredCourses.map((c) => c.courseId),
-       }));
-     }
-   }, [
-     selectedSchedule,
-     isCurrentOrLatestSemester,
-     compulsoryCoursesMet,
-     baseTimetable,
-     filteredCourses,
-   ]);
+  useEffect(() => {
+    if (!selectedSchedule) return;
+    const scheduleKey = selectedSchedule.name;
+    if (initializedSchedulesRef?.current?.has(scheduleKey)) return;
+    initializedSchedulesRef?.current?.add(scheduleKey);
+
+    if (isCurrentOrLatestSemester) {
+      const cIds = compulsoryCoursesMet.map((c) => c.courseId);
+      const cEntries = baseTimetable.filter((entry) =>
+        cIds.includes(entry.subjectId)
+      );
+      setPlannedCourses((prev) => ({
+        ...prev,
+        [scheduleKey]: [...(prev[scheduleKey] || []), ...cIds],
+      }));
+      setPlannedTimetable((prev) => ({
+        ...prev,
+        [scheduleKey]: [...(prev[scheduleKey] || []), ...cEntries],
+      }));
+    } else {
+      setPlannedCourses((prev) => ({
+        ...prev,
+        [scheduleKey]: filteredCourses.map((c) => c.courseId),
+      }));
+    }
+  }, [
+    selectedSchedule,
+    isCurrentOrLatestSemester,
+    compulsoryCoursesMet,
+    baseTimetable,
+    filteredCourses,
+  ]);
 
   const times = [
     "08:00-09:00",
@@ -374,11 +373,15 @@ function TimeTable({
     setIsInstructorSearchDialogOpen(false);
   };
 
-  // ✅ Row click handler — opens CourseDetailsDialog
+  // Row click handler — opens CourseDetailsDialog + fills inputs
   const openCourseDetails = (course) => {
     const tt = baseTimetable.filter((e) => e.subjectId === course.courseId);
     setSelectedResultCourse(course);
     setSelectedResultTimetable(tt);
+    // ✅ Inputs fill karo jese pehle Select button karta tha
+    setCourseCode(course.courseId);
+    setCourseName(course.name);
+    setInstructorName(course.teacherName);
   };
 
   return (
@@ -644,70 +647,67 @@ function TimeTable({
                     overflowY: "auto",
                   }}
                 >
-                   {compulsoryCoursesMet.length > 0 && (
-                     <>
-                       
-                       {compulsoryCoursesMet.map((course) => {
-                         const timetable = baseTimetable.filter(
-                           (entry) => entry.subjectId === course.courseId
-                         );
-                         return (
-                           <div key={course.courseId} style={{ marginBottom: "8px" }}>
-                             <CourseCard
-                               course={course}
-                               color={
-                                 selectedCourseId === course.courseId
-                                   ? subjectColors[course.courseId]
-                                   : lightenColor(subjectColors[course.courseId], 40)
-                               }
-                               selected={selectedCourseId === course.courseId}
-                               timetable={timetable}
-                               onAdd={null}
-                               isAdded={true}
-                               onSelect={() => setSelectedCourseId(course.courseId)}
-                               department={user.department}
-                               user={user}
-                               StudentsData={StudentsData}
-                             />
-                           </div>
-                         );
-                       })}
-                     </>
-                   )}
-                   {compulsoryCoursesUnmet.length > 0 && (
-                     <>
-                       
-                       {compulsoryCoursesUnmet.map(({ course, failedCourses }) => {
-                         const timetable = baseTimetable.filter(
-                           (entry) => entry.subjectId === course.courseId
-                         );
-                         return (
-                           <div key={course.courseId} style={{ marginBottom: "8px" }}>
-                             <CourseCard
-                               course={course}
-                               color={
-                                 selectedCourseId === course.courseId
-                                   ? subjectColors[course.courseId]
-                                   : lightenColor(subjectColors[course.courseId], 40)
-                               }
-                               selected={selectedCourseId === course.courseId}
-                               timetable={timetable}
-                               onAdd={null}
-                               isAdded={true}
-                               onSelect={() => setSelectedCourseId(course.courseId)}
-                               department={user.department}
-                               user={user}
-                               StudentsData={StudentsData}
-                             />
-                           </div>
-                         );
-                       })}
-                     </>
-                   )}
+                  {compulsoryCoursesMet.length > 0 && (
+                    <>
+                      {compulsoryCoursesMet.map((course) => {
+                        const timetable = baseTimetable.filter(
+                          (entry) => entry.subjectId === course.courseId
+                        );
+                        return (
+                          <div key={course.courseId} style={{ marginBottom: "8px" }}>
+                            <CourseCard
+                              course={course}
+                              color={
+                                selectedCourseId === course.courseId
+                                  ? subjectColors[course.courseId]
+                                  : lightenColor(subjectColors[course.courseId], 40)
+                              }
+                              selected={selectedCourseId === course.courseId}
+                              timetable={timetable}
+                              onAdd={null}
+                              isAdded={true}
+                              onSelect={() => setSelectedCourseId(course.courseId)}
+                              department={user.department}
+                              user={user}
+                              StudentsData={StudentsData}
+                            />
+                          </div>
+                        );
+                      })}
+                    </>
+                  )}
+                  {compulsoryCoursesUnmet.length > 0 && (
+                    <>
+                      {compulsoryCoursesUnmet.map(({ course, failedCourses }) => {
+                        const timetable = baseTimetable.filter(
+                          (entry) => entry.subjectId === course.courseId
+                        );
+                        return (
+                          <div key={course.courseId} style={{ marginBottom: "8px" }}>
+                            <CourseCard
+                              course={course}
+                              color={
+                                selectedCourseId === course.courseId
+                                  ? subjectColors[course.courseId]
+                                  : lightenColor(subjectColors[course.courseId], 40)
+                              }
+                              selected={selectedCourseId === course.courseId}
+                              timetable={timetable}
+                              onAdd={null}
+                              isAdded={true}
+                              onSelect={() => setSelectedCourseId(course.courseId)}
+                              department={user.department}
+                              user={user}
+                              StudentsData={StudentsData}
+                            />
+                          </div>
+                        );
+                      })}
+                    </>
+                  )}
 
                   {nonCompulsoryCourses.length > 0 && (
                     <>
-                      
                       {nonCompulsoryCourses.map((course) => {
                         const timetable = baseTimetable.filter(
                           (entry) => entry.subjectId === course.courseId
@@ -1184,8 +1184,9 @@ function TimeTable({
               sx={{ backgroundColor: "#1a237e", color: "white", fontWeight: 600 }}
             />
           </Box>
+          {/* ✅ Updated hint text — row click pe details dialog khulega */}
           <Typography variant="body2" sx={{ color: "black", mt: 0.5, fontSize: "13px" }}>
-            Click a row to view full course details, or use the Select button to add
+            Click a row to view full course details
           </Typography>
         </DialogTitle>
 
@@ -1194,70 +1195,40 @@ function TimeTable({
             <Table size="small">
               <TableHead>
                 <TableRow sx={{ backgroundColor: "#f0f2f8" }}>
+                  {/* ✅ Action column hata diya */}
                   <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>Course ID</TableCell>
                   <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>Course Name</TableCell>
                   <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>Instructor</TableCell>
                   <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>Credits</TableCell>
                   <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>Type</TableCell>
-                  <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "13px", py: 1.5 }}>Action</TableCell>
                 </TableRow>
               </TableHead>
               <TableBody>
-                {searchResults.map((course, idx) => {
-                  const prereqResult = checkPrerequisites(course);
-                  const prereqOk = prereqResult.passed;
-                  return (
-                    <TableRow
-                      key={course.courseId}
-                      hover
-                      onClick={() => openCourseDetails(course)}
-                      sx={{
-                        backgroundColor: idx % 2 === 0 ? "#fff" : "#fafafa",
-                        "&:hover": { backgroundColor: "#e8eaf6" },
-                        cursor: "pointer",
-                      }}
-                    >
-                      <TableCell sx={{ fontSize: "13px", fontWeight: 600, color: "#1a237e" }}>{course.courseId}</TableCell>
-                      <TableCell sx={{ fontSize: "13px" }}>{course.name}</TableCell>
-                      <TableCell sx={{ fontSize: "13px" }}>{course.teacherName}</TableCell>
-                      <TableCell sx={{ fontSize: "13px", textAlign: "center" }}>{course.creditHours}</TableCell>
-                      <TableCell>
-                        <Chip
-                          label={course.compulsory ? "Compulsory" : "Elective"}
-                          size="small"
-                          sx={{ backgroundColor: "white", color: "black", fontSize: "11px", height: "20px", border: "1px solid black" }}
-                        />
-                      </TableCell>
-                      <TableCell>
-                        <Button
-                          onClick={(e) => {
-                            e.stopPropagation(); // ✅ row click fire nahi hoga
-                            if (!prereqOk) {
-                              showPrereqAlert(prereqResult.failedCourses);
-                              return;
-                            }
-                            setCourseCode(course.courseId);
-                            setCourseName(course.name);
-                            setInstructorName(course.teacherName);
-                            setIsResultsDialogOpen(false);
-                          }}
-                          style={{
-                            color: "white",
-                            backgroundColor: prereqOk ? "#1a237e" : "#b81313ff",
-                            padding: "3px 12px",
-                            fontSize: "12px",
-                            borderRadius: "4px",
-                            border: "none",
-                            cursor: prereqOk ? "pointer" : "not-allowed",
-                            whiteSpace: "nowrap",
-                          }}
-                        >
-                          {prereqOk ? "Select" : "Locked"}
-                        </Button>
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
+                {searchResults.map((course, idx) => (
+                  <TableRow
+                    key={course.courseId}
+                    hover
+                    onClick={() => openCourseDetails(course)}
+                    sx={{
+                      backgroundColor: idx % 2 === 0 ? "#fff" : "#fafafa",
+                      "&:hover": { backgroundColor: "#e8eaf6" },
+                      cursor: "pointer",
+                    }}
+                  >
+                    {/* ✅ Action column ka TableCell bhi hata diya */}
+                    <TableCell sx={{ fontSize: "13px", fontWeight: 600, color: "#1a237e" }}>{course.courseId}</TableCell>
+                    <TableCell sx={{ fontSize: "13px" }}>{course.name}</TableCell>
+                    <TableCell sx={{ fontSize: "13px" }}>{course.teacherName}</TableCell>
+                    <TableCell sx={{ fontSize: "13px", textAlign: "center" }}>{course.creditHours}</TableCell>
+                    <TableCell>
+                      <Chip
+                        label={course.compulsory ? "Compulsory" : "Elective"}
+                        size="small"
+                        sx={{ backgroundColor: "white", color: "black", fontSize: "11px", height: "20px", border: "1px solid black" }}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))}
               </TableBody>
             </Table>
           </TableContainer>
@@ -1329,65 +1300,38 @@ function TimeTable({
                 <Table size="small" stickyHeader>
                   <TableHead>
                     <TableRow sx={{ backgroundColor: "#f0f2f8" }}>
+                      {/* ✅ Action column hata diya instructor search se bhi */}
                       <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "12px", py: 1, backgroundColor: "#f0f2f8" }}>Course ID</TableCell>
                       <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "12px", py: 1, backgroundColor: "#f0f2f8" }}>Course Name</TableCell>
                       <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "12px", py: 1, backgroundColor: "#f0f2f8" }}>Instructor</TableCell>
                       <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "12px", py: 1, backgroundColor: "#f0f2f8" }}>Type</TableCell>
-                      <TableCell sx={{ fontWeight: 700, color: "#1a237e", fontSize: "12px", py: 1, backgroundColor: "#f0f2f8" }}>Action</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
-                    {instructorSearchResults.map((course, idx) => {
-                      const prereqResult = checkPrerequisites(course);
-                      const prereqOk = prereqResult.passed;
-                      return (
-                        <TableRow
-                          key={course.courseId}
-                          hover
-                          onClick={() => openCourseDetails(course)}
-                          sx={{
-                            backgroundColor: idx % 2 === 0 ? "#fff" : "#fafafa",
-                            "&:hover": { backgroundColor: "#e8eaf6" },
-                            cursor: "pointer",
-                          }}
-                        >
-                          <TableCell sx={{ fontSize: "12px", fontWeight: 600, color: "#1a237e" }}>{course.courseId}</TableCell>
-                          <TableCell sx={{ fontSize: "12px" }}>{course.name}</TableCell>
-                          <TableCell sx={{ fontSize: "12px" }}>{course.teacherName}</TableCell>
-                          <TableCell>
-                            <Chip
-                              label={course.compulsory ? "Compulsory" : "Elective"}
-                              size="small"
-                              sx={{ backgroundColor: "white", color: "black", fontSize: "10px", height: "18px", border: "1px solid black" }}
-                            />
-                          </TableCell>
-                          <TableCell>
-                            <Button
-                              onClick={(e) => {
-                                e.stopPropagation(); // ✅ row click fire nahi hoga
-                                if (!prereqOk) {
-                                  showPrereqAlert(prereqResult.failedCourses);
-                                  return;
-                                }
-                                handleInstructorResultSelect(course);
-                              }}
-                              style={{
-                                color: "white",
-                                backgroundColor: prereqOk ? "#1a237e" : "#b81313ff",
-                                padding: "2px 10px",
-                                fontSize: "11px",
-                                borderRadius: "4px",
-                                border: "none",
-                                cursor: prereqOk ? "pointer" : "not-allowed",
-                                whiteSpace: "nowrap",
-                              }}
-                            >
-                              {prereqOk ? "Select" : "Locked"}
-                            </Button>
-                          </TableCell>
-                        </TableRow>
-                      );
-                    })}
+                    {instructorSearchResults.map((course, idx) => (
+                      <TableRow
+                        key={course.courseId}
+                        hover
+                        onClick={() => openCourseDetails(course)}
+                        sx={{
+                          backgroundColor: idx % 2 === 0 ? "#fff" : "#fafafa",
+                          "&:hover": { backgroundColor: "#e8eaf6" },
+                          cursor: "pointer",
+                        }}
+                      >
+                        {/* ✅ Action column ka TableCell bhi hata diya */}
+                        <TableCell sx={{ fontSize: "12px", fontWeight: 600, color: "#1a237e" }}>{course.courseId}</TableCell>
+                        <TableCell sx={{ fontSize: "12px" }}>{course.name}</TableCell>
+                        <TableCell sx={{ fontSize: "12px" }}>{course.teacherName}</TableCell>
+                        <TableCell>
+                          <Chip
+                            label={course.compulsory ? "Compulsory" : "Elective"}
+                            size="small"
+                            sx={{ backgroundColor: "white", color: "black", fontSize: "10px", height: "18px", border: "1px solid black" }}
+                          />
+                        </TableCell>
+                      </TableRow>
+                    ))}
                   </TableBody>
                 </Table>
               </TableContainer>
@@ -1415,7 +1359,7 @@ function TimeTable({
         </DialogActions>
       </Dialog>
 
-      {/* ✅ CourseDetailsDialog — Cart.jsx se import kiya, row click pe open hota hai */}
+      {/* ✅ CourseDetailsDialog — row click pe open, Add button se course add hoga */}
       <CourseDetailsDialog
         open={!!selectedResultCourse}
         onClose={() => setSelectedResultCourse(null)}
@@ -1424,6 +1368,39 @@ function TimeTable({
         department={user.department}
         user={user}
         StudentsData={StudentsData}
+        onAdd={() => {
+          if (!selectedResultCourse) return;
+          const prereqResult = checkPrerequisites(selectedResultCourse);
+          if (!prereqResult.passed) {
+            showPrereqAlert(prereqResult.failedCourses);
+            setSelectedResultCourse(null);
+            return;
+          }
+          setPlannedCourses((prev) => ({
+            ...prev,
+            [selectedSchedule.name]: [
+              ...(prev[selectedSchedule.name] || []),
+              selectedResultCourse.courseId,
+            ],
+          }));
+          const entries = baseTimetable.filter(
+            (e) => e.subjectId === selectedResultCourse.courseId
+          );
+          setPlannedTimetable((prev) => ({
+            ...prev,
+            [selectedSchedule.name]: [
+              ...(prev[selectedSchedule.name] || []),
+              ...entries,
+            ],
+          }));
+          setSelectedResultCourse(null);
+          setIsResultsDialogOpen(false);
+          setIsInstructorSearchDialogOpen(false);
+        }}
+        onPrereqFail={(failedCourses) => {
+          showPrereqAlert(failedCourses);
+          setSelectedResultCourse(null);
+        }}
       />
     </>
   );

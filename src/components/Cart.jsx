@@ -45,10 +45,9 @@ import Button from "./Button.jsx";
 // ─────────────────────────────────────────────────────────────
 // Shared exported component — used in CourseCard & TimeTable
 // ─────────────────────────────────────────────────────────────
-export function CourseDetailsDialog({ course, timetable = [], department, open, onClose, user, StudentsData }) {
+export function CourseDetailsDialog({ course, timetable = [], department, open, onClose, user, StudentsData, onAdd, onPrereqFail }) {
   if (!course) return null;
 
-  // Check prerequisites dynamically
   const checkPrerequisites = () => {
     if (!course.prerequisites || course.prerequisites.length === 0) {
       return { passed: true };
@@ -234,7 +233,7 @@ export function CourseDetailsDialog({ course, timetable = [], department, open, 
           </Table>
         </TableContainer>
 
-        {/* Prerequisites banner - Dynamic based on check */}
+        {/* Prerequisites banner */}
         {hasPrerequisites ? (
           <Box
             sx={{
@@ -318,11 +317,42 @@ export function CourseDetailsDialog({ course, timetable = [], department, open, 
           <Typography variant="body2">Commitment: _ _ _</Typography>
         </Box>
       </DialogContent>
-      <DialogActions sx={{ borderTop: "1px solid #e0e0e0", px: 2, py: 1.5 }}>
+
+      <DialogActions sx={{ borderTop: "1px solid #e0e0e0", px: 2, py: 1.5, gap: 1 }}>
+        {/* ✅ Add/Locked button — prereq check k saath */}
         <Button
-          style={{ color: "white", padding: "4px 16px", borderRadius: "4px", fontSize: "13px" }}
+          onClick={() => {
+            if (!prereqResult.passed) {
+              onPrereqFail?.(prereqResult.failedCourses);
+              onClose();
+            } else {
+              onAdd?.();
+            }
+          }}
+          style={{
+            color: "white",
+            backgroundColor: prereqResult.passed ? "#1a237e" : "#b81313ff",
+            padding: "4px 16px",
+            borderRadius: "4px",
+            fontSize: "13px",
+            border: "none",
+            cursor: "pointer",
+          }}
         >
-          Add
+          {prereqResult.passed ? "Add" : "Locked"}
+        </Button>
+        <Button
+          onClick={onClose}
+          style={{
+            color: "#1a237e",
+            border: "1px solid #1a237e",
+            padding: "4px 16px",
+            borderRadius: "4px",
+            backgroundColor: "transparent",
+            fontSize: "13px",
+          }}
+        >
+          Close
         </Button>
       </DialogActions>
     </Dialog>
