@@ -316,33 +316,40 @@ function TimeTable({
       return;
     }
 
-    const startTime = formatTime(fromHour, fromMin, fromAmpm);
-    const endTime = formatTime(toHour, toMin, toAmpm);
-    const timeString = `${startTime}-${endTime}`;
+    // Check if course is already added
+    const isAlreadyAdded = plannedCourses[selectedSchedule.name]?.includes(course.courseId);
 
-    setPlannedCourses((prev) => ({
-      ...prev,
-      [selectedSchedule.name]: [
-        ...(prev[selectedSchedule.name] || []),
-        course.courseId,
-      ],
-    }));
+    if (!isAlreadyAdded) {
+      // Add course to planned courses
+      setPlannedCourses((prev) => ({
+        ...prev,
+        [selectedSchedule.name]: [
+          ...(prev[selectedSchedule.name] || []),
+          course.courseId,
+        ],
+      }));
+    }
 
-    const newEntries = selectedDays.map((day) => ({
-      subjectId: course.courseId,
-      subject: course.name,
-      teacher: course.teacherName,
-      day: dayMap[day],
-      time: timeString,
-    }));
-
-    setPlannedTimetable((prev) => ({
-      ...prev,
-      [selectedSchedule.name]: [
-        ...(prev[selectedSchedule.name] || []),
-        ...newEntries,
-      ],
-    }));
+    // If days are selected, add timetable entries
+    if (selectedDays.length > 0) {
+      const startTime = formatTime(fromHour, fromMin, fromAmpm);
+      const endTime = formatTime(toHour, toMin, toAmpm);
+      const timeString = `${startTime}-${endTime}`;
+      const newEntries = selectedDays.map((day) => ({
+        subjectId: course.courseId,
+        subject: course.name,
+        teacher: course.teacherName,
+        day: dayMap[day],
+        time: timeString,
+      }));
+      setPlannedTimetable((prev) => ({
+        ...prev,
+        [selectedSchedule.name]: [
+          ...(prev[selectedSchedule.name] || []),
+          ...newEntries,
+        ],
+      }));
+    }
 
     resetSearchFields();
     setIsSearchDialogOpen(false);
@@ -1376,6 +1383,7 @@ function TimeTable({
             setSelectedResultCourse(null);
             return;
           }
+          // Add course immediately - days selection is optional
           setPlannedCourses((prev) => ({
             ...prev,
             [selectedSchedule.name]: [
@@ -1383,19 +1391,31 @@ function TimeTable({
               selectedResultCourse.courseId,
             ],
           }));
-          const entries = baseTimetable.filter(
-            (e) => e.subjectId === selectedResultCourse.courseId
-          );
-          setPlannedTimetable((prev) => ({
-            ...prev,
-            [selectedSchedule.name]: [
-              ...(prev[selectedSchedule.name] || []),
-              ...entries,
-            ],
-          }));
+          // If days are selected, add timetable entries
+          if (selectedDays.length > 0) {
+            const startTime = formatTime(fromHour, fromMin, fromAmpm);
+            const endTime = formatTime(toHour, toMin, toAmpm);
+            const timeString = `${startTime}-${endTime}`;
+            const newEntries = selectedDays.map((day) => ({
+              subjectId: selectedResultCourse.courseId,
+              subject: selectedResultCourse.name,
+              teacher: selectedResultCourse.teacherName,
+              day: dayMap[day],
+              time: timeString,
+            }));
+            setPlannedTimetable((prev) => ({
+              ...prev,
+              [selectedSchedule.name]: [
+                ...(prev[selectedSchedule.name] || []),
+                ...newEntries,
+              ],
+            }));
+          }
+          // Close dialogs but keep search dialog open for day selection
           setSelectedResultCourse(null);
           setIsResultsDialogOpen(false);
           setIsInstructorSearchDialogOpen(false);
+          // Don't reset search fields - user can still select days
         }}
         onPrereqFail={(failedCourses) => {
           showPrereqAlert(failedCourses);

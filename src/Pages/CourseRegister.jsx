@@ -239,9 +239,8 @@ function CourseRegister({
           };
         }
       }
-      
-      setRegisteredCourses((prev) => [...prev, course.courseId]);
-      const position = getWaitListPosition(course) + 1;
+
+      const position = getWaitListPosition(course);
       showSnackbar(
         `Course is full! You have been added to the waitlist for ${course.name} (${course.courseId}). Your position: #${position}`,
         "warning"
